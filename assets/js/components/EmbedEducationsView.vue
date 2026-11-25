@@ -68,6 +68,15 @@
 
             </template>
 
+            <div class="embed-educations-view-sidebar-meta" v-if="education?.createdAt">
+                <p>
+                    {{ $t('Erfasst am', locale)}}: {{ $helpers.formatDate(education.createdAt) }}
+                    <template v-if="education?.updatedAt">
+                        <br>{{ $t('Zuletzt aktualisiert am', locale)}}: {{ $helpers.formatDate(education.updatedAt) }}
+                    </template>
+                </p>
+            </div>
+
         </div>
 
         <transition name="embed-educations-view-lightbox" mode="out-in">

@@ -68,6 +68,15 @@
 
             </template>
 
+            <div class="embed-jobs-view-sidebar-meta" v-if="job?.createdAt">
+                <p>
+                    {{ $t('Erfasst am', locale)}}: {{ $helpers.formatDate(job.createdAt) }}
+                    <template v-if="job?.updatedAt">
+                        <br>{{ $t('Zuletzt aktualisiert am', locale)}}: {{ $helpers.formatDate(job.updatedAt) }}
+                    </template>
+                </p>
+            </div>
+
         </div>
 
         <transition name="embed-jobs-view-lightbox" mode="out-in">
