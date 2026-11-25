@@ -895,6 +895,19 @@
                 padding-left: 1.5em;
             }
         }
+
+        &-meta {
+            background: var(--#{$instance-id}-grey-ultralight);
+            padding: 1em;
+            font-size: .75em;
+            font-style: italic;
+            margin-top: 2em;
+            margin-bottom: 2em;
+
+            p {
+                margin: 0;
+            }
+        }
     }
 
     &-links {

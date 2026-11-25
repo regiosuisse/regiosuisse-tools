@@ -155,6 +155,15 @@
                    target="_blank">Drucken</a>
             </div>
 
+            <div class="embed-financial-supports-view-sidebar-meta" v-if="financialSupport?.createdAt">
+                <p>
+                    {{ $t('Erfasst am', locale)}}: {{ $helpers.formatDate(financialSupport.createdAt) }}
+                    <template v-if="financialSupport?.updatedAt">
+                        <br>{{ $t('Zuletzt aktualisiert am', locale)}}: {{ $helpers.formatDate(financialSupport.updatedAt) }}
+                    </template>
+                </p>
+            </div>
+
         </div>
 
         <transition name="embed-financial-supports-view-lightbox" mode="out-in">
