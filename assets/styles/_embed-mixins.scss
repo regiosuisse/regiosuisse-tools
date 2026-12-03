@@ -845,6 +845,20 @@
             }
         }
 
+        &-meta {
+            background: var(--#{$instance-id}-grey-ultralight);
+            padding: 1em;
+            font-size: 0.75em;
+            font-style: italic;
+            margin-top: 4em;
+            margin-bottom: 2.5em;
+            width: fit-content;
+
+            p {
+                margin-bottom: 0;
+            }
+        }
+
     }
 
     &-sidebar {

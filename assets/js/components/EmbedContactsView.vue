@@ -136,6 +136,15 @@
 
                 </div>
 
+                <div class="embed-contacts-view-content-meta" v-if="contact?.createdAt">
+                    <p>
+                        {{ $t('Erfasst am', locale)}}: {{ $helpers.formatDate(contact.createdAt) }}
+                        <template v-if="contact?.updatedAt">
+                            <br>{{ $t('Zuletzt aktualisiert am', locale)}}: {{ $helpers.formatDate(contact.updatedAt) }}
+                        </template>
+                    </p>
+                </div>
+
                 <div class="embed-contacts-view-content-text">
 
                     <button type="button" class="embed-contacts-button" @click="clickDownloadVCard">{{ $t('Als Kontakt speichern', locale) }}</button>
