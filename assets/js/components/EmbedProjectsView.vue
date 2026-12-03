@@ -138,7 +138,7 @@
 
             <div class="embed-projects-view-sidebar-meta" v-if="project?.createdAt">
                 <p>
-                    {{ $t('Erfasst am', locale)}}: {{ $helpers.formatDate(project.createdAt) }}
+                    {{ $t('Erfasst von regiosuisse am', locale)}}: {{ $helpers.formatDate(project.createdAt) }}
                     <template v-if="project?.updatedAt">
                         <br>{{ $t('Zuletzt aktualisiert am', locale)}}: {{ $helpers.formatDate(project.updatedAt) }}
                     </template>
