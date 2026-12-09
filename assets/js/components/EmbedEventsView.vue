@@ -139,7 +139,7 @@
 
             <div class="embed-events-view-sidebar-meta" v-if="event?.createdAt">
                 <p>
-                    {{ $t('Erfasst am', locale)}}: {{ $helpers.formatDate(event.createdAt) }}
+                    {{ $t('Erfasst von regiosuisse am', locale)}}: {{ $helpers.formatDate(event.createdAt) }}
                     <template v-if="event?.updatedAt">
                         <br>{{ $t('Zuletzt aktualisiert am', locale)}}: {{ $helpers.formatDate(event.updatedAt) }}
                     </template>

@@ -70,7 +70,7 @@
 
             <div class="embed-educations-view-sidebar-meta" v-if="education?.createdAt">
                 <p>
-                    {{ $t('Erfasst am', locale)}}: {{ $helpers.formatDate(education.createdAt) }}
+                    {{ $t('Erfasst von regiosuisse am', locale)}}: {{ $helpers.formatDate(education.createdAt) }}
                     <template v-if="education?.updatedAt">
                         <br>{{ $t('Zuletzt aktualisiert am', locale)}}: {{ $helpers.formatDate(education.updatedAt) }}
                     </template>

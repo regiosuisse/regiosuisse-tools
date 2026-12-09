@@ -157,7 +157,7 @@
 
             <div class="embed-financial-supports-view-sidebar-meta" v-if="financialSupport?.createdAt">
                 <p>
-                    {{ $t('Erfasst am', locale)}}: {{ $helpers.formatDate(financialSupport.createdAt) }}
+                    {{ $t('Erfasst von regiosuisse am', locale)}}: {{ $helpers.formatDate(financialSupport.createdAt) }}
                     <template v-if="financialSupport?.updatedAt">
                         <br>{{ $t('Zuletzt aktualisiert am', locale)}}: {{ $helpers.formatDate(financialSupport.updatedAt) }}
                     </template>
