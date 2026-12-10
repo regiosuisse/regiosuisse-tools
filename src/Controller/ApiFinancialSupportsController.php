@@ -578,6 +578,7 @@ class ApiFinancialSupportsController extends AbstractController
         $fileName = $translator->trans('Finanzhilfen')
             .' - '.PvTrans::translate($financialSupport, 'name', $request->getLocale())
             .'.'.$extension;
+        $fileName = str_replace(['/', '\\'], '-', $fileName);
 
         $tmpFile = tempnam(sys_get_temp_dir(), 'fs'.$financialSupport->getId());
 
