@@ -137,6 +137,12 @@
 
             </div>
 
+            <div class="embed-events-view-sidebar-section" v-if="event.id">
+                <a :href="$env.HOST+'/api/v1/events/export/'+event.id+'-'+locale+'.pdf'"
+                   class="embed-events-button"
+                   target="_blank">{{ $t('Drucken', locale) }}</a>
+            </div>
+
             <div class="embed-events-view-sidebar-meta" v-if="event?.createdAt">
                 <p>
                     {{ $t('Erfasst von regiosuisse am', locale)}}: {{ $helpers.formatDate(event.createdAt) }}

@@ -2,7 +2,12 @@
 
 namespace App\Controller;
 
+use App\Entity\File;
 use App\Service\EventService;
+use App\Util\PvTrans;
+use Mpdf\Mpdf;
+use Symfony\Component\HttpFoundation\ResponseHeaderBag;
+use Symfony\Contracts\Translation\TranslatorInterface;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\EntityManagerInterface;
 use Nelmio\ApiDocBundle\Annotation\Model;
@@ -380,6 +385,102 @@ class ApiEventsController extends AbstractController
         return $this->json($result);
     }
     
+    #[Route(path: '/export/{id}-{_locale}.pdf', name: 'export_pdf', methods: ['GET'])]
+    #[OA\Response(
+        response: 200,
+        description: 'Returns a file',
+        content: new OA\MediaType(mediaType: 'application/pdf', schema: new OA\Schema(type: 'string', format: 'binary'))
+    )]
+    #[OA\Tag(name: 'Events')]
+    public function exportPdf(Request $request, EntityManagerInterface $em,
+                               TranslatorInterface $translator): Response
+    {
+        $event = $em->getRepository(Event::class)
+            ->find($request->get('id'));
+
+        if(!$event) {
+            throw $this->createNotFoundException();
+        }
+
+        if(!$event->getIsPublic() && !$this->isGranted('ROLE_EDITOR')) {
+            throw $this->createNotFoundException();
+        }
+
+        $mpdf = new Mpdf([
+            'fontDir' => [
+                __DIR__.'/../../assets/fonts/',
+            ],
+            'fontdata' => [
+                'helveticaneue' => [
+                    'R' => 'helveticaneue.ttf',
+                    'B' => 'helveticaneuebold.ttf',
+                ]
+            ],
+            'margin_left' => 20,
+            'margin_right' => 15,
+            'margin_top' => 20,
+            'margin_bottom' => 25,
+            'margin_header' => 10,
+            'margin_footer' => 10,
+            'default_font' => 'helveticaneue',
+        ]);
+
+        $mpdf->SetTitle(PvTrans::translate($event, 'title', $request->getLocale()));
+        $mpdf->SetDisplayMode('fullpage');
+        $mpdf->shrink_tables_to_fit = 1;
+
+        $image = PvTrans::translate($event, 'images', $request->getLocale())[0] ?? null;
+
+        $imageDescription = ($image['description'.strtoupper($request->getLocale())] ?? '') ?: ($image['description'] ?? '');
+        $copyright = $image['copyright'] ?? null;
+
+        $file = isset($image['id'])
+            ? $em->getRepository(File::class)->find($image['id'])
+            : null;
+        $image = null;
+
+        if($file) {
+            $imagick = new \Imagick();
+            $data = stream_get_contents($file->getData());
+            $data = count(explode(';base64,', $data)) >= 2 ? explode(';base64,', $data, 2)[1] : $data;
+            $imagick->readImageBlob(base64_decode($data));
+
+            $image = tempnam(sys_get_temp_dir(), 'event'.$file->getId());
+            file_put_contents($image, $imagick->getImageBlob());
+        }
+
+        try {
+            $mpdf->WriteHTML($this->renderView('pdf/event.html.twig', [
+                'event' => $event,
+                'image' => $image,
+                'imageDescription' => $imageDescription,
+                'copyright' => $copyright,
+            ]));
+        } finally {
+            if($image) {
+                unlink($image);
+            }
+        }
+
+        $extension = 'pdf';
+        $fileName = $translator->trans('Agenda')
+            .' - '.PvTrans::translate($event, 'title', $request->getLocale())
+            .'.'.$extension;
+        $fileName = str_replace(['/', '\\'], '-', $fileName);
+
+        $tmpFile = tempnam(sys_get_temp_dir(), 'event'.$event->getId());
+
+        $mpdf->Output($tmpFile, \Mpdf\Output\Destination::FILE);
+
+        $response = $this->file($tmpFile, $fileName, ResponseHeaderBag::DISPOSITION_INLINE);
+        $response->headers->set('Content-Type', 'application/pdf');
+
+        $response->deleteFileAfterSend(true);
+
+        return $response;
+
+    }
+
     #[Route(path: '/{_locale}/{id}.ics', name: 'ics', methods: ['GET'])]
     #[OA\Response(
         response: 200,
