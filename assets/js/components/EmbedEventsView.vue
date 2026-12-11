@@ -135,12 +135,12 @@
                     <a :href="$env.HOST+'/api/v1/events/'+locale+'/'+event.id+'.ics'" class="embed-events-view-button" download>{{ $t('In meine Agenda eintragen', locale) }}</a>
                 </p>
 
-            </div>
+                <p v-if="event.id">
+                    <a :href="$env.HOST+'/api/v1/events/export/'+event.id+'-'+locale+'.pdf'"
+                       class="embed-events-view-button"
+                       target="_blank">{{ $t('Drucken', locale) }}</a>
+                </p>
 
-            <div class="embed-events-view-sidebar-section" v-if="event.id">
-                <a :href="$env.HOST+'/api/v1/events/export/'+event.id+'-'+locale+'.pdf'"
-                   class="embed-events-button"
-                   target="_blank">{{ $t('Drucken', locale) }}</a>
             </div>
 
             <div class="embed-events-view-sidebar-meta" v-if="event?.createdAt">
