@@ -154,7 +154,7 @@
 <script>
 import { mapGetters, mapState } from 'vuex';
 import draggable from 'vuedraggable';
-import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
+import ClassicEditor from '../utils/ckeditor';
 import Modal from './Modal';
 import TagSelector from "./TagSelector.vue";
 

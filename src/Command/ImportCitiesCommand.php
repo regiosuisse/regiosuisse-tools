@@ -14,7 +14,7 @@ use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
-#[AsCommand(name: 'app:import:cities')]
+#[AsCommand(name: 'app:import:cities', description: 'Import cities')]
 class ImportCitiesCommand extends Command
 {
     protected ManagerRegistry $doctrine;
@@ -25,10 +25,9 @@ class ImportCitiesCommand extends Command
         $this->doctrine = $doctrine;
     }
 
-    protected function configure()
+    protected function configure(): void
     {
         $this
-            ->setDescription('Import cities')
             ->addArgument('xlsx', InputArgument::REQUIRED, 'XLSX to import')
             ->addOption('skip', null, InputOption::VALUE_OPTIONAL, 'Skip rows', 1)
             ->addOption('municipal-number-column', null, InputOption::VALUE_OPTIONAL, 'Column of the municipal number', 'A')
@@ -109,6 +108,6 @@ class ImportCitiesCommand extends Command
         $io->success(sprintf('Successfully updated %s cities :)', $updated));
         $io->success(sprintf('Successfully created %s cities :)', $created));
 
-        return 0;
+        return Command::SUCCESS;
     }
 }

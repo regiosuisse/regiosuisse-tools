@@ -5,7 +5,7 @@ namespace App\Controller;
 use App\Service\CommunitySubmissionService;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Routing\Attribute\Route;
 use App\Entity\CommunitySubmission;
 use Doctrine\ORM\EntityManagerInterface;
 

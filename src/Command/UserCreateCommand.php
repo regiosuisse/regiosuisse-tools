@@ -13,7 +13,7 @@ use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
-#[AsCommand(name: 'app:user:create')]
+#[AsCommand(name: 'app:user:create', description: 'Create new user.')]
 class UserCreateCommand extends Command
 {
     protected ManagerRegistry $doctrine;
@@ -26,10 +26,9 @@ class UserCreateCommand extends Command
         $this->passwordHasher = $passwordHasher;
     }
 
-    protected function configure()
+    protected function configure(): void
     {
         $this
-            ->setDescription('Create new user.')
             ->addOption('email', null, InputOption::VALUE_OPTIONAL, 'Set email.', null)
             ->addOption('password', null, InputOption::VALUE_OPTIONAL, 'Set password.', null)
             ->addOption('role', null, InputOption::VALUE_OPTIONAL, 'Set role.', null)
@@ -59,7 +58,7 @@ class UserCreateCommand extends Command
         if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
             $io->error(sprintf('Email is invalid.'));
 
-            return 1;
+            return Command::FAILURE;
         }
 
         $password = $input->getOption('password') ?: $io->askHidden('Enter a password', function ($value) {
@@ -73,7 +72,7 @@ class UserCreateCommand extends Command
         if(strlen(trim($password)) < 8) {
             $io->error(sprintf('Password must have at least 8 characters.'));
 
-            return 1;
+            return Command::FAILURE;
         }
 
         $roles = [
@@ -85,7 +84,7 @@ class UserCreateCommand extends Command
         if(!in_array($role, $roles)) {
             $io->error(sprintf('Role "%s" is not a valid role. Available: %s.', $role, implode(', ', $roles)));
 
-            return 1;
+            return Command::FAILURE;
         }
 
         $user = new User();
@@ -101,6 +100,6 @@ class UserCreateCommand extends Command
 
         $io->success(sprintf('User %s created successfully!', $user->getUserIdentifier()));
 
-        return 0;
+        return Command::SUCCESS;
     }
 }

@@ -9,19 +9,19 @@ use App\Util\PvTrans;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\EntityManagerInterface;
 use Mpdf\Mpdf;
-use Nelmio\ApiDocBundle\Annotation\Model;
-use Nelmio\ApiDocBundle\Annotation\Security;
+use Nelmio\ApiDocBundle\Attribute\Model;
+use Nelmio\ApiDocBundle\Attribute\Security;
 use OpenApi\Attributes as OA;
 use App\Entity\Inbox;
 use App\Entity\Project;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
-use Sensio\Bundle\FrameworkExtraBundle\Configuration\IsGranted;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\ResponseHeaderBag;
-use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
@@ -533,12 +533,12 @@ class ApiProjectsController extends AbstractController
 
         } else if ($request->get('randomize')) {
             $qb
-                ->addOrderBy('SUBSTRING(p.startDate, 1, 4)', 'DESC')
-                ->addOrderBy('p.random', 'DESC')
+                ->addOrderBy('SUBSTRING(p.startDate, 1, 4)', \SortDirection::Descending)
+                ->addOrderBy('p.random', \SortDirection::Descending)
             ;
         } else {
             $qb
-                ->addOrderBy('p.id', 'DESC')
+                ->addOrderBy('p.id', \SortDirection::Descending)
             ;
         }
         

@@ -13,7 +13,7 @@ class LogService {
     protected $requestStack;
     protected $security;
 
-    public function __construct(EntityManagerInterface $em, RequestStack $requestStack, Security $security)
+    public function __construct(EntityManagerInterface $em, RequestStack $requestStack, \Symfony\Bundle\SecurityBundle\Security $security)
     {
         $this->em = $em;
         $this->requestStack = $requestStack;

@@ -1,5 +1,5 @@
-const Encore = require('@symfony/webpack-encore');
-const {env, sassVariables, embedSassVariables} = require('./webpack.env');
+import Encore from '@symfony/webpack-encore';
+import {env, sassVariables, embedSassVariables, corejsVersion} from './webpack.env.mjs';
 
 // Manually configure the runtime environment if not already configured yet by the "encore" command.
 // It's useful when you use tools that rely on webpack.config.js file.
@@ -17,10 +17,10 @@ Encore
         options.__VUE_OPTIONS_API__ = true;
         options.__VUE_PROD_DEVTOOLS__ = false;
     })
-    .setOutputPath('public/embed/posts/')
-    .setPublicPath(env.HOST + '/embed/posts')
-    .setManifestKeyPrefix('embed/posts/')
-    .addEntry('embed-posts', './assets/js/embed-posts.js')
+    .setOutputPath('public/embed/contacts/')
+    .setPublicPath(env.HOST + '/embed/contacts')
+    .setManifestKeyPrefix('embed/contacts/')
+    .addEntry('embed-contacts', './assets/js/embed-contacts.js')
     .splitEntryChunks()
     .enableSingleRuntimeChunk()
     .cleanupOutputBeforeBuild()
@@ -29,11 +29,8 @@ Encore
     .enableSourceMaps(true)
     .enableVersioning(Encore.isProduction())
     .configureBabel((config) => {
-        config.plugins.push('@babel/plugin-proposal-class-properties');
-    })
-    .configureBabelPresetEnv((config) => {
-        config.useBuiltIns = 'usage';
-        config.corejs = 3;
+        // replaces preset-env's "useBuiltIns: usage" option, removed in babel 8
+        config.plugins.push(['polyfill-corejs3', { method: 'usage-global', version: corejsVersion }]);
     })
     .addRule({
         test: /\.ya?ml$/,
@@ -60,9 +57,9 @@ Encore
     })
 ;
 
-const embedPostsConfig = Encore.getWebpackConfig();
+const embedContactsConfig = await Encore.getWebpackConfig();
 
-embedPostsConfig.name = 'embed-posts';
+embedContactsConfig.name = 'embed-contacts';
 
 Encore.reset();
 
@@ -74,21 +71,18 @@ Encore
         options.__VUE_OPTIONS_API__ = true;
         options.__VUE_PROD_DEVTOOLS__ = false;
     })
-    .setOutputPath('public/embed/posts-latest/')
-    .setPublicPath(env.HOST + '/embed/posts-latest')
-    .setManifestKeyPrefix('embed/posts-latest/')
-    .addEntry('embed-posts-latest', './assets/js/embed-posts.js')
+    .setOutputPath('public/embed/contacts-latest/')
+    .setPublicPath(env.HOST + '/embed/contacts-latest')
+    .setManifestKeyPrefix('embed/contacts-latest/')
+    .addEntry('embed-contacts-latest', './assets/js/embed-contacts.js')
     .disableSingleRuntimeChunk()
     .cleanupOutputBeforeBuild()
     .enableBuildNotifications()
     //.enableSourceMaps(!Encore.isProduction())
     .enableSourceMaps(true)
     .configureBabel((config) => {
-        config.plugins.push('@babel/plugin-proposal-class-properties');
-    })
-    .configureBabelPresetEnv((config) => {
-        config.useBuiltIns = 'usage';
-        config.corejs = 3;
+        // replaces preset-env's "useBuiltIns: usage" option, removed in babel 8
+        config.plugins.push(['polyfill-corejs3', { method: 'usage-global', version: corejsVersion }]);
     })
     .addRule({
         test: /\.ya?ml$/,
@@ -115,12 +109,12 @@ Encore
     })
 ;
 
-const embedPostsLatestConfig = Encore.getWebpackConfig();
+const embedContactsLatestConfig = await Encore.getWebpackConfig();
 
-embedPostsLatestConfig.name = 'embed-posts-latest';
+embedContactsLatestConfig.name = 'embed-contacts-latest';
 
 // export the final configuration as an array of multiple configurations
-module.exports = [
-    embedPostsConfig,
-    embedPostsLatestConfig,
+export default [
+    embedContactsConfig,
+    embedContactsLatestConfig,
 ];

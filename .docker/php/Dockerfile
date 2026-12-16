@@ -1,101 +1,63 @@
-FROM php:8.1.18-fpm
+FROM php:8.5-fpm
 
-RUN printf '%s\n' \
-    'deb [check-valid-until=no] https://archive.debian.org/debian bullseye main' \
-    'deb [check-valid-until=no] https://archive.debian.org/debian bullseye-updates main' \
-    'deb [check-valid-until=no] https://archive.debian.org/debian-security bullseye-security main' \
-    > /etc/apt/sources.list \
-    && rm -f /etc/apt/sources.list.d/debian.sources \
-    && rm -rf /var/lib/apt/lists/*
-
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends curl wget git \
-    && rm -rf /var/lib/apt/lists/*
+# PHP extension installer (handles build deps for imagick, gd, intl, ...)
+COPY --from=mlocati/php-extension-installer /usr/bin/install-php-extensions /usr/local/bin/
 
 # install basic dependencies
 RUN apt-get update && \
-    apt-get install -y --no-install-recommends vim curl debconf subversion git apt-transport-https apt-utils \
-    build-essential locales acl mailutils wget zip unzip \
-    gnupg gnupg1 gnupg2 \
-    zlib1g-dev \
+    apt-get install -y --no-install-recommends \
+    vim nano curl wget git subversion ca-certificates apt-transport-https \
+    build-essential locales acl mailutils zip unzip \
+    gnupg \
     sudo \
-    python \
-    nano \
+    python3 \
     ghostscript \
     binutils \
     libproj-dev \
-    gdal-bin
+    gdal-bin \
+    default-mysql-client \
+    && rm -rf /var/lib/apt/lists/*
 
-# install node
-RUN curl -sL https://deb.nodesource.com/setup_16.x | bash - && apt-get install -y nodejs
-
-# install yarn
-RUN wget --quiet -O - /tmp/pubkey.gpg https://dl.yarnpkg.com/debian/pubkey.gpg | sudo apt-key add - && \
-    echo "deb https://dl.yarnpkg.com/debian/ stable main" | sudo tee /etc/apt/sources.list.d/yarn.list && \
-    apt-get update && \
-    apt-get install -y yarn
-
-# set timezone
-RUN printf '[PHP]\ndate.timezone = "Europe/Vienna"\n' > /usr/local/etc/php/conf.d/tzone.ini
-
-# set memory_limit
-RUN printf '[PHP]\nmemory_limit = 1G\n' > /usr/local/etc/php/conf.d/memory_limit.ini
-
-# install pdo
-RUN docker-php-ext-install pdo pdo_mysql
-
-# install imagick
-RUN apt-get update && apt-get install -y \
-    libmagickwand-dev --no-install-recommends \
-    && pecl install imagick \
-	&& docker-php-ext-enable imagick
+# install php extensions
+RUN install-php-extensions pdo_mysql imagick zip intl gd opcache @composer
 
 # allow imagick pdf execution
-RUN s='<policy domain="coder" rights="none" pattern="PDF" />' \
-    && r='<policy domain="coder" rights="read|write" pattern="PDF" />' \
-    && sed -i -e "s@$s@$r@" /etc/ImageMagick-6/policy.xml
+RUN for f in /etc/ImageMagick-*/policy.xml; do \
+        sed -i -e 's@<policy domain="coder" rights="none" pattern="PDF" />@<policy domain="coder" rights="read|write" pattern="PDF" />@' "$f"; \
+    done
 
-# install zip
-RUN apt-get update -y && apt-get install -y zlib1g-dev libzip-dev
-RUN docker-php-ext-install zip
+# install node (LTS) and yarn
+ARG NODE_MAJOR=24
+RUN curl -fsSL https://deb.nodesource.com/setup_${NODE_MAJOR}.x | bash - \
+    && apt-get install -y --no-install-recommends nodejs \
+    && npm install -g corepack \
+    && corepack enable \
+    && corepack prepare yarn@1.22.22 --activate \
+    && rm -rf /var/lib/apt/lists/*
 
-# install intl
-RUN apt-get update -y && apt-get install -y libicu-dev && docker-php-ext-configure intl && docker-php-ext-install intl
+# install symfony cli
+RUN curl -1sLf 'https://dl.cloudsmith.io/public/symfony/stable/setup.deb.sh' | bash \
+    && apt-get install -y --no-install-recommends symfony-cli \
+    && rm -rf /var/lib/apt/lists/*
 
-# install gd
-RUN apt-get update -y && apt-get install -y libwebp-dev libjpeg62-turbo-dev libpng-dev libxpm-dev libfreetype6-dev zlib1g-dev && \
-    docker-php-ext-configure gd && docker-php-ext-install gd
-
-RUN curl -sSk https://getcomposer.org/installer | php -- --disable-tls && \
-	mv composer.phar /usr/local/bin/composer
-
-RUN curl -1sLf 'https://dl.cloudsmith.io/public/symfony/stable/setup.deb.sh' | sudo -E bash && \
-    sudo apt install symfony-cli
+# php configuration
+RUN printf '[PHP]\ndate.timezone = "Europe/Vienna"\n' > /usr/local/etc/php/conf.d/tzone.ini \
+    && printf '[PHP]\nmemory_limit = 1G\n' > /usr/local/etc/php/conf.d/memory_limit.ini
 
 RUN git config --global user.email "you@example.com" && git config --global user.name "Your Name"
 
-RUN wget --no-check-certificate https://phar.phpunit.de/phpunit-6.5.3.phar && \
-    mv phpunit*.phar phpunit.phar && \
-    chmod +x phpunit.phar && \
-    mv phpunit.phar /usr/local/bin/phpunit
+RUN mkdir -p /home/wwwroot/regiosuisse-tools/var \
+    && chown -R www-data:www-data /home/wwwroot/regiosuisse-tools/var
 
-# install mysql client
-RUN apt-get update --allow-releaseinfo-change -y && apt-get install -y default-mysql-client
+RUN groupadd dev -g 999 \
+    && useradd dev -g dev -d /home/dev -m \
+    && passwd -d dev \
+    && echo "dev ALL=(ALL) ALL" > /etc/sudoers
 
-RUN mkdir -p /home/wwwroot/regiosuisse-tools/var
-RUN chown -R www-data:www-data /home/wwwroot/regiosuisse-tools/var
-
-RUN groupadd dev -g 999
-RUN useradd dev -g dev -d /home/dev -m
-RUN passwd -d dev
-
-RUN rm -rf /var/lib/apt/lists/*
 RUN echo "en_US.UTF-8 UTF-8" > /etc/locale.gen && \
     echo "fr_FR.UTF-8 UTF-8" >> /etc/locale.gen && \
     echo "de_DE.UTF-8 UTF-8" >> /etc/locale.gen && \
     locale-gen
-
-RUN echo "dev ALL=(ALL) ALL" > /etc/sudoers
 
 WORKDIR /home/wwwroot/regiosuisse-tools/
 

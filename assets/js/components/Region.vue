@@ -131,7 +131,7 @@ import TagSelector from './TagSelector';
 //import EmbedRegionsView from "./EmbedRegionsView";
 import Modal from './Modal';
 import {translateField} from '../utils/filters';
-import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
+import ClassicEditor from '../utils/ckeditor';
 
 export default {
     data() {

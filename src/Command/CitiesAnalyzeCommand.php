@@ -15,7 +15,7 @@ use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
-#[AsCommand(name: 'app:cities:analyze')]
+#[AsCommand(name: 'app:cities:analyze', description: 'Migrate cities')]
 class CitiesAnalyzeCommand extends Command
 {
     protected ManagerRegistry $doctrine;
@@ -24,13 +24,6 @@ class CitiesAnalyzeCommand extends Command
     {
         parent::__construct();
         $this->doctrine = $doctrine;
-    }
-
-    protected function configure()
-    {
-        $this
-            ->setDescription('Migrate cities')
-        ;
     }
 
     protected function execute(InputInterface $input, OutputInterface $output): int
@@ -85,7 +78,7 @@ class CitiesAnalyzeCommand extends Command
         }
 
         if(!count($unknownCities) && !count($unknownGeojsonCities)) {
-            return 0;
+            return Command::SUCCESS;
         }
 
         $regions = $this->doctrine->getRepository(Region::class)->findAll();
@@ -115,7 +108,7 @@ class CitiesAnalyzeCommand extends Command
             return [$feature['properties']['GMDNR'], $feature['properties']['GMDNAME']];
         }, $unknownGeojsonCities));
 
-        return 0;
+        return Command::SUCCESS;
 
     }
 }

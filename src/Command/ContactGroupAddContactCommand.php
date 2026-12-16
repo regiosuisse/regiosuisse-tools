@@ -13,7 +13,7 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
-#[AsCommand(name: 'app:contact-group:add-contact')]
+#[AsCommand(name: 'app:contact-group:add-contact', description: 'Adds all contacts to contact groups regioS print according to set language.')]
 class ContactGroupAddContactCommand extends Command
 {
     private ManagerRegistry $doctrine;
@@ -22,11 +22,6 @@ class ContactGroupAddContactCommand extends Command
     {
         parent::__construct();
         $this->doctrine = $doctrine;
-    }
-
-    protected function configure(): void
-    {
-        $this->setDescription('Adds all contacts to contact groups regioS print according to set language.');
     }
 
     protected function execute(InputInterface $input, OutputInterface $output): int

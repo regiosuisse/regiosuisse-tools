@@ -15,7 +15,7 @@ services:
     - php
 
   mysql:
-    image: mariadb:10.3.32
+    image: mariadb:11.4
     container_name: "regiosuisse-tools_mysql"
     command: --max_allowed_packet=1073741824
     ports:
@@ -25,10 +25,11 @@ services:
     networks:
     - regiosuisse-tools
     environment:
-      MYSQL_ROOT_PASSWORD: root
-      MYSQL_DATABASE: "regiosuisse-tools"
-      MYSQL_USER: "regiosuisse-tools"
-      MYSQL_PASSWORD: "regiosuisse-tools"
+      MARIADB_ROOT_PASSWORD: root
+      MARIADB_DATABASE: "regiosuisse-tools"
+      MARIADB_USER: "regiosuisse-tools"
+      MARIADB_PASSWORD: "regiosuisse-tools"
+      MARIADB_AUTO_UPGRADE: "1"
 
   php:
     build: .docker/php
@@ -45,7 +46,7 @@ services:
     - mysql
 
   phpmyadmin:
-    image: phpmyadmin/phpmyadmin
+    image: phpmyadmin:latest
     container_name: "regiosuisse-tools_phpmyadmin"
     environment:
       PMA_HOST: mysql
@@ -55,13 +56,16 @@ services:
     - regiosuisse-tools
     ports:
     - '8080:80'
-    links:
+    depends_on:
     - mysql
 
   maildev:
-    image: djfarrelly/maildev
+    image: maildev/maildev:latest
     container_name: "regiosuisse-tools_maildev"
-    command: bin/maildev --web 80 --smtp 25 --hide-extensions STARTTLS
+    environment:
+      MAILDEV_WEB_PORT: 80
+      MAILDEV_SMTP_PORT: 25
+      MAILDEV_HIDE_EXTENSIONS: STARTTLS
     networks:
     - regiosuisse-tools
     ports:

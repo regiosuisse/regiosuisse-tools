@@ -1,0 +1,4 @@
+# Session based CSRF protection: the backend login form submits a token rendered via csrf_token('authenticate').
+# Stateless tokens (the recipe default) would additionally need the csrf_protection Stimulus controller.
+framework:
+    csrf_protection: true

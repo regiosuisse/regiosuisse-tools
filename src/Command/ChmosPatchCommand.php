@@ -17,7 +17,7 @@ use Symfony\Component\Mailer\MailerInterface;
 use Symfony\Component\Mime\Email;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
-#[AsCommand(name: 'app:chmos:patch')]
+#[AsCommand(name: 'app:chmos:patch', description: 'Patch projects with chmos data.')]
 class ChmosPatchCommand extends Command
 {
     protected ManagerRegistry $doctrine;
@@ -36,10 +36,9 @@ class ChmosPatchCommand extends Command
         $this->host = $host;
     }
 
-    protected function configure()
+    protected function configure(): void
     {
         $this
-            ->setDescription('Patch projects with chmos data.')
             ->addOption('ids', null, InputOption::VALUE_OPTIONAL, 'Ids of projects to patch.')
             ->addOption('properties', null, InputOption::VALUE_REQUIRED, 'Comma separated list of properties to patch.')
             ->addOption('force', null, InputOption::VALUE_NONE, 'Whether properties should be overwritten.')
@@ -73,7 +72,7 @@ class ChmosPatchCommand extends Command
 
         if(!$input->getOption('properties')) {
             $io->error('You must provide at least one property.');
-            return 1;
+            return Command::FAILURE;
         }
 
         $properties = array_map('trim', explode(',', $input->getOption('properties')));
@@ -97,11 +96,11 @@ class ChmosPatchCommand extends Command
         if($errorCount > 0) {
             $io->warning(sprintf('CHMOS patch partially failed. %s of %s projects were patched, while %s failed to patch successfully.', $count, count($projects), $errorCount));
 
-            return 1;
+            return Command::FAILURE;
         }
 
         $io->success(sprintf('CHMOS patch completed. %s of %s projects were patched.', $count, count($projects)));
 
-        return 0;
+        return Command::SUCCESS;
     }
 }

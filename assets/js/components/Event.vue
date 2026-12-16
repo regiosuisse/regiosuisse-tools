@@ -823,7 +823,7 @@
 <script>
     import { mapState } from 'vuex';
     import draggable from 'vuedraggable';
-    import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
+    import ClassicEditor from '../utils/ckeditor';
     import TagSelector from './TagSelector';
     import ImageSelector from './ImageSelector';
     import FileSelector from './FileSelector';

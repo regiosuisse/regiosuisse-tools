@@ -1,5 +1,5 @@
-const Encore = require('@symfony/webpack-encore');
-const {env, sassVariables, embedSassVariables} = require('./webpack.env');
+import Encore from '@symfony/webpack-encore';
+import {env, sassVariables, embedSassVariables, corejsVersion} from './webpack.env.mjs';
 
 // Manually configure the runtime environment if not already configured yet by the "encore" command.
 // It's useful when you use tools that rely on webpack.config.js file.
@@ -17,10 +17,10 @@ Encore
         options.__VUE_OPTIONS_API__ = true;
         options.__VUE_PROD_DEVTOOLS__ = false;
     })
-    .setOutputPath('public/embed/circular-economy-projects/')
-    .setPublicPath(env.HOST + '/embed/circular-economy-projects')
-    .setManifestKeyPrefix('embed/circular-economy-projects/')
-    .addEntry('embed-circular-economy-projects', './assets/js/embed-circular-economy-projects.js')
+    .setOutputPath('public/embed/educations/')
+    .setPublicPath(env.HOST + '/embed/educations')
+    .setManifestKeyPrefix('embed/educations/')
+    .addEntry('embed-educations', './assets/js/embed-educations.js')
     .splitEntryChunks()
     .enableSingleRuntimeChunk()
     .cleanupOutputBeforeBuild()
@@ -29,11 +29,8 @@ Encore
     .enableSourceMaps(true)
     .enableVersioning(Encore.isProduction())
     .configureBabel((config) => {
-        config.plugins.push('@babel/plugin-proposal-class-properties');
-    })
-    .configureBabelPresetEnv((config) => {
-        config.useBuiltIns = 'usage';
-        config.corejs = 3;
+        // replaces preset-env's "useBuiltIns: usage" option, removed in babel 8
+        config.plugins.push(['polyfill-corejs3', { method: 'usage-global', version: corejsVersion }]);
     })
     .addRule({
         test: /\.ya?ml$/,
@@ -60,9 +57,9 @@ Encore
     })
 ;
 
-const embedCircularEconomyProjectsConfig = Encore.getWebpackConfig();
+const embedEducationsConfig = await Encore.getWebpackConfig();
 
-embedCircularEconomyProjectsConfig.name = 'embed-circular-economy-projects';
+embedEducationsConfig.name = 'embed-educations';
 
 Encore.reset();
 
@@ -74,21 +71,18 @@ Encore
         options.__VUE_OPTIONS_API__ = true;
         options.__VUE_PROD_DEVTOOLS__ = false;
     })
-    .setOutputPath('public/embed/circular-economy-projects-latest/')
-    .setPublicPath(env.HOST + '/embed/circular-economy-projects-latest')
-    .setManifestKeyPrefix('embed/circular-economy-projects-latest/')
-    .addEntry('embed-circular-economy-projects-latest', './assets/js/embed-circular-economy-projects.js')
+    .setOutputPath('public/embed/educations-latest/')
+    .setPublicPath(env.HOST + '/embed/educations-latest')
+    .setManifestKeyPrefix('embed/educations-latest/')
+    .addEntry('embed-educations-latest', './assets/js/embed-educations.js')
     .disableSingleRuntimeChunk()
     .cleanupOutputBeforeBuild()
     .enableBuildNotifications()
     //.enableSourceMaps(!Encore.isProduction())
     .enableSourceMaps(true)
     .configureBabel((config) => {
-        config.plugins.push('@babel/plugin-proposal-class-properties');
-    })
-    .configureBabelPresetEnv((config) => {
-        config.useBuiltIns = 'usage';
-        config.corejs = 3;
+        // replaces preset-env's "useBuiltIns: usage" option, removed in babel 8
+        config.plugins.push(['polyfill-corejs3', { method: 'usage-global', version: corejsVersion }]);
     })
     .addRule({
         test: /\.ya?ml$/,
@@ -115,12 +109,12 @@ Encore
     })
 ;
 
-const embedCircularEconomyProjectsLatestConfig = Encore.getWebpackConfig();
+const embedEducationsLatestConfig = await Encore.getWebpackConfig();
 
-embedCircularEconomyProjectsLatestConfig.name = 'embed-circular-economy-projects-latest';
+embedEducationsLatestConfig.name = 'embed-educations-latest';
 
 // export the final configuration as an array of multiple configurations
-module.exports = [
-    embedCircularEconomyProjectsConfig,
-    embedCircularEconomyProjectsLatestConfig,
+export default [
+    embedEducationsConfig,
+    embedEducationsLatestConfig,
 ];

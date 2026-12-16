@@ -16,7 +16,7 @@ use Symfony\Component\Mailer\MailerInterface;
 use Symfony\Component\Mime\Email;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
-#[AsCommand(name: 'app:chmos:import')]
+#[AsCommand(name: 'app:chmos:import', description: 'Import chmos data.')]
 class ChmosImportCommand extends Command
 {
     protected ManagerRegistry $doctrine;
@@ -35,10 +35,9 @@ class ChmosImportCommand extends Command
         $this->host = $host;
     }
 
-    protected function configure()
+    protected function configure(): void
     {
         $this
-            ->setDescription('Import chmos data.')
             ->addOption('since', null, InputOption::VALUE_OPTIONAL, 'Import changes since (YYYY-MM-DD).')
             ->addOption('till', null, InputOption::VALUE_OPTIONAL, 'Import changes till (YYYY-MM-DD).')
             ->addOption('merge', null, InputOption::VALUE_NONE, 'Instantly merge new entries.')
@@ -99,7 +98,7 @@ class ChmosImportCommand extends Command
 
             $io->success(sprintf('CHMOS sync completed. %s items were updated.', count($projectCodes)));
 
-            return 0;
+            return Command::SUCCESS;
 
         }
 
@@ -163,6 +162,6 @@ class ChmosImportCommand extends Command
 
         $io->success(sprintf('CHMOS sync completed at %s. %s new items were found. %s exceptions occurred.', (new \DateTime())->format('Y-m-d H:i:s'), count($result['inboxItems']), count($result['exceptions'])));
 
-        return 0;
+        return Command::SUCCESS;
     }
 }

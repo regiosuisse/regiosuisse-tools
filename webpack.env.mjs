@@ -1,10 +1,13 @@
-const dotenv = require('dotenv');
+import dotenv from 'dotenv';
+import { createRequire } from 'node:module';
+
+const corejsVersion = createRequire(import.meta.url)('core-js/package.json').version;
 
 const loadEnv = function () {
 
-    let result = { ...dotenv.config({ path: '.env' }).parsed };
+    let result = { ...dotenv.config({ path: '.env', quiet: true }).parsed };
 
-    let envLocal = dotenv.config({ path: '.env.local' });
+    let envLocal = dotenv.config({ path: '.env.local', quiet: true });
 
     if (envLocal.error) {
         return result;
@@ -49,8 +52,9 @@ const embedSassVariables = `
 
 `;
 
-module.exports = {
+export {
     env,
+    corejsVersion,
     sassVariables,
     embedSassVariables,
 };

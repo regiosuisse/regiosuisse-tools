@@ -984,7 +984,7 @@
 
 <script>
 import { mapState, mapGetters } from "vuex";
-import ClassicEditor from "@ckeditor/ckeditor5-build-classic";
+import ClassicEditor from '../utils/ckeditor';
 import TagSelector from "./TagSelector";
 import SingleSelector from "./SingleSelector";
 import Modal from "./Modal";

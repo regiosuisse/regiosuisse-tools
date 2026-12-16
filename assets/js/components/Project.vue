@@ -1563,7 +1563,7 @@
     import FileSelector from './FileSelector';
     import moment from 'moment';
     import { DatePicker } from 'v-calendar';
-    import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
+    import ClassicEditor from '../utils/ckeditor';
     import Modal from './Modal';
     import EmbedProjectsView from './EmbedProjectsView';
     import TranslationFieldActions from './TranslationFieldActions';

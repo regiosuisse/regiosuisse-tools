@@ -10,8 +10,8 @@ use Symfony\Component\HttpFoundation\ResponseHeaderBag;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\EntityManagerInterface;
-use Nelmio\ApiDocBundle\Annotation\Model;
-use Nelmio\ApiDocBundle\Annotation\Security;
+use Nelmio\ApiDocBundle\Attribute\Model;
+use Nelmio\ApiDocBundle\Attribute\Security;
 use OpenApi\Attributes as OA;
 use Jsvrcek\ICS\CalendarExport;
 use Jsvrcek\ICS\CalendarStream;
@@ -20,9 +20,9 @@ use Jsvrcek\ICS\Model\CalendarEvent;
 use Jsvrcek\ICS\Model\Description\Location;
 use Jsvrcek\ICS\Utility\Formatter;
 use App\Entity\Event;
-use Sensio\Bundle\FrameworkExtraBundle\Configuration\IsGranted;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -157,7 +157,7 @@ class ApiEventsController extends AbstractController
             $qb
                 ->andWhere('e.endDate < :endDate')
                 ->setParameter('endDate', new \DateTime(), Types::DATETIME_MUTABLE)
-                ->addOrderBy('e.startDate', 'DESC')
+                ->addOrderBy('e.startDate', \SortDirection::Descending)
             ;
         }
 
@@ -165,7 +165,7 @@ class ApiEventsController extends AbstractController
             $qb
                 ->andWhere('e.endDate >= :endDate')
                 ->setParameter('endDate', new \DateTime(), Types::DATETIME_MUTABLE)
-                ->addOrderBy('e.startDate', 'ASC')
+                ->addOrderBy('e.startDate', \SortDirection::Ascending)
             ;
         }
 
@@ -238,7 +238,7 @@ class ApiEventsController extends AbstractController
 
         } else {
             $qb
-                ->addOrderBy('e.startDate', 'DESC')
+                ->addOrderBy('e.startDate', \SortDirection::Descending)
             ;
         }
 

@@ -14,7 +14,7 @@ use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
-#[AsCommand(name: 'app:projects:randomize')]
+#[AsCommand(name: 'app:projects:randomize', description: 'Randomize projects order')]
 class ProjectsRandomizeCommand extends Command
 {
     protected ManagerRegistry $doctrine;
@@ -23,13 +23,6 @@ class ProjectsRandomizeCommand extends Command
     {
         parent::__construct();
         $this->doctrine = $doctrine;
-    }
-
-    protected function configure()
-    {
-        $this
-            ->setDescription('Randomize projects order')
-        ;
     }
 
     protected function execute(InputInterface $input, OutputInterface $output): int
@@ -49,7 +42,7 @@ class ProjectsRandomizeCommand extends Command
             $qb
                 ->select('p')
                 ->from(Project::class, 'p')
-                ->addOrderBy('p.id', 'ASC')
+                ->addOrderBy('p.id', \SortDirection::Ascending)
                 ->setMaxResults($limit)
                 ->setFirstResult($offset)
             ;
@@ -75,6 +68,6 @@ class ProjectsRandomizeCommand extends Command
 
         $io->success(sprintf('Successfully randomized %s projects :)', $count));
 
-        return 0;
+        return Command::SUCCESS;
     }
 }

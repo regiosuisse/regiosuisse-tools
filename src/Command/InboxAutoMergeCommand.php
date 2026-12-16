@@ -17,7 +17,7 @@ use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
-#[AsCommand(name: 'app:inbox:auto-merge')]
+#[AsCommand(name: 'app:inbox:auto-merge', description: 'Auto merge inbox entries with no changes.')]
 class InboxAutoMergeCommand extends Command
 {
     protected ManagerRegistry $doctrine;
@@ -28,11 +28,9 @@ class InboxAutoMergeCommand extends Command
         $this->doctrine = $doctrine;
     }
 
-    protected function configure()
+    protected function configure(): void
     {
         $this
-            ->setName('app:inbox:auto-merge')
-            ->setDescription('Auto merge inbox entries with no changes.')
             ->addOption('merge-topics', null, InputOption::VALUE_NONE, 'Use new topics.')
         ;
     }
@@ -162,6 +160,6 @@ class InboxAutoMergeCommand extends Command
 
         $io->success(sprintf('%s inbox entries were auto merged.', $count));
 
-        return 0;
+        return Command::SUCCESS;
     }
 }

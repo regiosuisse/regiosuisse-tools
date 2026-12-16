@@ -15,7 +15,7 @@ use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
-#[AsCommand(name: 'app:projects:update-search-index')]
+#[AsCommand(name: 'app:projects:update-search-index', description: 'Update projects search index')]
 class ProjectsUpdateSearchIndexCommand extends Command
 {
     protected ManagerRegistry $doctrine;
@@ -28,10 +28,9 @@ class ProjectsUpdateSearchIndexCommand extends Command
         $this->projectService = $projectService;
     }
 
-    protected function configure()
+    protected function configure(): void
     {
         $this
-            ->setDescription('Update projects search index')
             ->addOption('limit', null, InputOption::VALUE_OPTIONAL, 'Set limit.', 100)
         ;
     }
@@ -49,7 +48,7 @@ class ProjectsUpdateSearchIndexCommand extends Command
             ->select('p')
             ->from(Project::class, 'p')
             ->andWhere('p.searchIndex IS NULL')
-            ->addOrderBy('p.id', 'ASC')
+            ->addOrderBy('p.id', \SortDirection::Ascending)
             ->setMaxResults($limit)
         ;
 
@@ -57,7 +56,7 @@ class ProjectsUpdateSearchIndexCommand extends Command
 
         if(!count($projects)) {
             $io->info(sprintf('Search index is up to date'));
-            return 0;
+            return Command::SUCCESS;
         }
 
         $io->info(sprintf('Updating search index for %s projects...', count($projects)));
@@ -75,6 +74,6 @@ class ProjectsUpdateSearchIndexCommand extends Command
 
         $io->success(sprintf('Successfully updated search index for %s projects :)', $count));
 
-        return 0;
+        return Command::SUCCESS;
     }
 }

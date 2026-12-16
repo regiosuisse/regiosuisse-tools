@@ -15,7 +15,7 @@ use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
-#[AsCommand(name: 'app:import:regions')]
+#[AsCommand(name: 'app:import:regions', description: 'Import regions')]
 class ImportRegionsCommand extends Command
 {
     protected ManagerRegistry $doctrine;
@@ -26,10 +26,9 @@ class ImportRegionsCommand extends Command
         $this->doctrine = $doctrine;
     }
 
-    protected function configure()
+    protected function configure(): void
     {
         $this
-            ->setDescription('Import regions')
             ->addArgument('xlsx', InputArgument::REQUIRED, 'XLSX to import')
             ->addOption('skip', null, InputOption::VALUE_OPTIONAL, 'Skip rows', 1)
             ->addOption('municipal-number-column', null, InputOption::VALUE_OPTIONAL, 'Column of the municipal number', 'A')
@@ -260,6 +259,6 @@ class ImportRegionsCommand extends Command
 
         $io->success(sprintf('Successfully connected %s cities :)', $count));
 
-        return 0;
+        return Command::SUCCESS;
     }
 }

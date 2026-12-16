@@ -18,7 +18,7 @@ use Symfony\Component\Mailer\MailerInterface;
 use Symfony\Component\Mime\Email;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
-#[AsCommand(name: 'app:projects:patch-tags')]
+#[AsCommand(name: 'app:projects:patch-tags', description: 'Update projects tags to attribute.')]
 class ProjectsPatchTagsCommand extends Command
 {
     protected ManagerRegistry $doctrine;
@@ -29,10 +29,9 @@ class ProjectsPatchTagsCommand extends Command
         $this->doctrine = $doctrine;
     }
 
-    protected function configure()
+    protected function configure(): void
     {
         $this
-            ->setDescription('Update projects tags to attribute.')
             ->addOption('ids', null, InputOption::VALUE_OPTIONAL, 'Ids of projects to patch.')
             ->addOption('type', null, InputOption::VALUE_REQUIRED, 'Type of the attribute.')
             ->addOption('from', null, InputOption::VALUE_REQUIRED, 'Name of the tag.')
@@ -61,7 +60,7 @@ class ProjectsPatchTagsCommand extends Command
 
         if(!$tagName || !$attributeType || !$attributeName) {
             $io->error('Please specify the tag name, attribute name and attribute type.');
-            return 1;
+            return Command::FAILURE;
         }
 
         if($input->getOption('ids'))  {
@@ -113,11 +112,11 @@ class ProjectsPatchTagsCommand extends Command
         if($errorCount > 0) {
             $io->warning(sprintf('Tag patch partially failed. %s of %s projects were patched, while %s failed to patch successfully.', $count, count($projects), $errorCount));
 
-            return 1;
+            return Command::FAILURE;
         }
 
         $io->success(sprintf('Tag patch completed. %s of %s projects were patched.', $count, count($projects)));
 
-        return 0;
+        return Command::SUCCESS;
     }
 }

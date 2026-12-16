@@ -40,7 +40,7 @@ class ContactTypePerson extends AbstractType
         return $this->translator->trans($id, $parameters, $domain, $this->locale);
     }
 
-    public function buildForm(FormBuilderInterface $builder, array $options)
+    public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $this->locale = $options['locale'];
 
@@ -94,12 +94,14 @@ class ContactTypePerson extends AbstractType
                 'mapped' => false,
                 'required' => false,
                 'data' => $options['data']->getLinkedIn(),
+                'default_protocol' => 'http',
             ])
             ->add('website', UrlType::class, [
                 'label' => 'Website',
                 'mapped' => false,
                 'required' => false,
                 'data' => $options['data']->getWebsite(),
+                'default_protocol' => 'http',
             ])
             // Address Information
             ->add('street', TextType::class, [
@@ -164,6 +166,7 @@ class ContactTypePerson extends AbstractType
                 'mapped' => false,
                 'required' => false,
                 'data' => $options['data']->getTranslations()['fr']['website'] ?? '',
+                'default_protocol' => 'http',
             ])
             ->add('translations_fr_city', TextType::class, [
                 'label' => 'Stadt (FR)',
@@ -183,6 +186,7 @@ class ContactTypePerson extends AbstractType
                 'mapped' => false,
                 'required' => false,
                 'data' => $options['data']->getTranslations()['it']['website'] ?? '',
+                'default_protocol' => 'http',
             ])
             ->add('translations_it_city', TextType::class, [
                 'label' => 'Stadt (IT)',
