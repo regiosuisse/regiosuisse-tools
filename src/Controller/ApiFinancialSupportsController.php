@@ -557,9 +557,12 @@ class ApiFinancialSupportsController extends AbstractController
 
         $logo = PvTrans::translate($financialSupport, 'logo', $request->getLocale());
 
-        if($logo) {
-            $file = $em->getRepository(File::class)
-                ->find($logo['id']);
+        $file = isset($logo['id'])
+            ? $em->getRepository(File::class)->find($logo['id'])
+            : null;
+        $logo = null;
+
+        if($file) {
             $imagick = new \Imagick();
             $data = stream_get_contents($file->getData());
             $data = count(explode(';base64,', $data)) >= 2 ? explode(';base64,', $data, 2)[1] : $data;
@@ -569,15 +572,22 @@ class ApiFinancialSupportsController extends AbstractController
             file_put_contents($logo, $imagick->getImageBlob());
         }
 
-        $mpdf->WriteHTML($this->renderView('pdf/financial-support.html.twig', [
-            'financialSupport' => $financialSupport,
-            'logo' => $logo,
-        ]));
+        try {
+            $mpdf->WriteHTML($this->renderView('pdf/financial-support.html.twig', [
+                'financialSupport' => $financialSupport,
+                'logo' => $logo,
+            ]));
+        } finally {
+            if($logo) {
+                unlink($logo);
+            }
+        }
 
         $extension = 'pdf';
         $fileName = $translator->trans('Finanzhilfen')
             .' - '.PvTrans::translate($financialSupport, 'name', $request->getLocale())
             .'.'.$extension;
+        $fileName = str_replace(['/', '\\'], '-', $fileName);
 
         $tmpFile = tempnam(sys_get_temp_dir(), 'fs'.$financialSupport->getId());
 

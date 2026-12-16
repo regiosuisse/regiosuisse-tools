@@ -149,15 +149,15 @@
                 </p>
             </div>
 
-            <div class="embed-financial-supports-view-sidebar-section">
-                <a :href="'https://tools.regiosuisse.ch/api/v1/financial-supports/export/'+financialSupport.id+'-'+locale+'.pdf'"
+            <div class="embed-financial-supports-view-sidebar-section" v-if="financialSupport.id">
+                <a :href="$env.HOST+'/api/v1/financial-supports/export/'+financialSupport.id+'-'+locale+'.pdf'"
                    class="embed-financial-supports-button"
-                   target="_blank">Drucken</a>
+                   target="_blank">{{ $t('Drucken', locale) }}</a>
             </div>
 
             <div class="embed-financial-supports-view-sidebar-meta" v-if="financialSupport?.createdAt">
                 <p>
-                    {{ $t('Erfasst am', locale)}}: {{ $helpers.formatDate(financialSupport.createdAt) }}
+                    {{ $t('Erfasst von regiosuisse am', locale)}}: {{ $helpers.formatDate(financialSupport.createdAt) }}
                     <template v-if="financialSupport?.updatedAt">
                         <br>{{ $t('Zuletzt aktualisiert am', locale)}}: {{ $helpers.formatDate(financialSupport.updatedAt) }}
                     </template>

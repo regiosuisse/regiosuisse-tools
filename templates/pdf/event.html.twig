@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+
+    <head>
+
+        <style>
+            body {
+                font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+                font-size: 14px;
+                font-weight: normal;
+                color: rgb(75, 75, 75);
+            }
+
+            h1 {
+                font-size: 38px;
+                color: #9C0F06;
+            }
+
+            h2 {
+                font-size: 18px;
+                margin-top: 40px;
+            }
+
+            .event-sidebar h2 {
+                margin-top: 28px;
+            }
+
+            .event-sidebar.no-image h2:first-of-type {
+                margin-top: 0;
+            }
+
+            h3 {
+                font-size: 14px;
+            }
+
+            h1,
+            h2,
+            h3 {
+                font-weight: bold;
+            }
+
+            p {
+                margin-bottom: 10px;
+            }
+
+            a {
+                color: rgb(75, 75, 75);
+                text-decoration: none;
+            }
+
+            ul {
+                padding: 0;
+                margin-left: 22px;
+            }
+
+            li,
+            .list-item {
+                margin-bottom: 10px;
+            }
+        </style>
+
+    </head>
+
+    <body>
+        <h1>{{ pv_trans(event, 'title', app.request.locale) }}</h1>
+        {% if event.startDate %}
+            <p>
+                {{ event.startDate|date('d.m.Y H:i') }}
+                {% if event.endDate and event.endDate != event.startDate %}
+                    –
+                    {% if event.endDate|date('Y-m-d') == event.startDate|date('Y-m-d') %}
+                        {{ event.endDate|date('H:i') }}
+                    {% else %}
+                        {{ event.endDate|date('d.m.Y H:i') }}
+                    {% endif %}
+                {% endif %}
+            </p>
+        {% endif %}
+
+        <div style="width: 100%;">
+            <div style="float: left; width: 60%;">
+                {{ pv_trans(event, 'text', app.request.locale) | raw }}
+
+                {% for program in event.programs %}
+                    <h2 style="margin-top: 28px; margin-bottom: 24px;">{{ pv_trans(program, 'title', app.request.locale) }}</h2>
+                    {% for unit in program.units|default([]) %}
+                        <h3 style="font-size: 16px; margin-top: {{ loop.first ? '0' : '30px' }};">{{ pv_trans(unit, 'time', app.request.locale) }}</h3>
+                        {% for description in unit.descriptions|default([]) %}
+                            {{ pv_trans(description, 'value', app.request.locale) | raw }}
+                        {% endfor %}
+                    {% endfor %}
+                {% endfor %}
+            </div>
+
+            <div class="event-sidebar{{ image ? '' : ' no-image' }}" style="float: right; width: 30%;">
+                {% if image %}
+                    <img style="width: 100%;margin-top:10px" src="{{ image }}" alt="{{ imageDescription }}">
+                    {% if copyright %}
+                        <p style="margin-top: .25em; margin-bottom: 1em; font-size: .75em; font-style: italic; text-align: right;">© {{ copyright }}</p>
+                    {% endif %}
+                {% endif %}
+
+                {% for field, label in {'location': 'Terminort', 'organizer': 'Veranstalter', 'contact': 'Kontakt'} %}
+                    {% set value = pv_trans(event, field, app.request.locale) %}
+                    {% if value %}
+                        <h2>{{ label|trans }}</h2>
+                        <div class="list">
+                            <div class="list-item">{{ value|nl2br }}</div>
+                        </div>
+                    {% endif %}
+                {% endfor %}
+
+                {% if event.languages|length %}
+                    <h2>{{ 'Durchführungssprache'|trans }}</h2>
+                    <div class="list">
+                        <div class="list-item">
+                            {% for language in event.languages %}{{ pv_trans(language, 'name', app.request.locale) }}{% if not loop.last %}, {% endif %}{% endfor %}
+                        </div>
+                    </div>
+                {% endif %}
+
+                {% set links = pv_trans(event, 'links', app.request.locale) %}
+                {% if links %}
+                    <h2>{{ 'Links'|trans }}</h2>
+                    <div class="list">
+                        {% for link in links %}
+                            <div class="list-item"><a href="{{ link.value }}" target="_blank">{{ link.label|default(link.value) }}</a></div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+            </div>
+        </div>
+    </body>
+</html>

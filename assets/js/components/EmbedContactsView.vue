@@ -138,7 +138,7 @@
 
                 <div class="embed-contacts-view-content-meta" v-if="contact?.createdAt">
                     <p>
-                        {{ $t('Erfasst am', locale)}}: {{ $helpers.formatDate(contact.createdAt) }}
+                        {{ $t('Erfasst von regiosuisse am', locale)}}: {{ $helpers.formatDate(contact.createdAt) }}
                         <template v-if="contact?.updatedAt">
                             <br>{{ $t('Zuletzt aktualisiert am', locale)}}: {{ $helpers.formatDate(contact.updatedAt) }}
                         </template>

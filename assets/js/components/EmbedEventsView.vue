@@ -135,11 +135,17 @@
                     <a :href="$env.HOST+'/api/v1/events/'+locale+'/'+event.id+'.ics'" class="embed-events-view-button" download>{{ $t('In meine Agenda eintragen', locale) }}</a>
                 </p>
 
+                <p v-if="event.id">
+                    <a :href="$env.HOST+'/api/v1/events/export/'+event.id+'-'+locale+'.pdf'"
+                       class="embed-events-view-button"
+                       target="_blank">{{ $t('Drucken', locale) }}</a>
+                </p>
+
             </div>
 
             <div class="embed-events-view-sidebar-meta" v-if="event?.createdAt">
                 <p>
-                    {{ $t('Erfasst am', locale)}}: {{ $helpers.formatDate(event.createdAt) }}
+                    {{ $t('Erfasst von regiosuisse am', locale)}}: {{ $helpers.formatDate(event.createdAt) }}
                     <template v-if="event?.updatedAt">
                         <br>{{ $t('Zuletzt aktualisiert am', locale)}}: {{ $helpers.formatDate(event.updatedAt) }}
                     </template>

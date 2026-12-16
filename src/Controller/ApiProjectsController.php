@@ -1449,6 +1449,7 @@ class ApiProjectsController extends AbstractController
         $fileName = $translator->trans('Projekte')
             .' - '.PvTrans::translate($project, 'title', $request->getLocale())
             .'.'.$extension;
+        $fileName = str_replace(['/', '\\'], '-', $fileName);
 
         $tmpFile = tempnam(sys_get_temp_dir(), 'project'.$project->getId());
 
