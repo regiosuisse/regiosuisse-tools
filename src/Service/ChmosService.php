@@ -41,7 +41,7 @@ class ChmosService {
     public function performUpdate ($since = null, $till = null, $autoMerge = false)
     {
         $since = $since ?: new \DateTime('-3 years');
-        $endpoint = $this->url.'/project/1/list?updatedSince='.$since->format('d.m.Y');
+        $endpoint = $this->url.'/project/2?updatedSince='.$since->format('d.m.Y');
         $response = $this->client->request('GET', $endpoint, [
             'cert' => $this->certificate
         ]);
@@ -56,7 +56,7 @@ class ChmosService {
 
         if($till) {
 
-            $endpoint = $this->url.'/project/1/list?updatedSince='.$till->format('d.m.Y');
+            $endpoint = $this->url.'/project/2?updatedSince='.$till->format('d.m.Y');
             $response = $this->client->request('GET', $endpoint, [
                 'cert' => $this->certificate
             ]);
@@ -107,7 +107,7 @@ class ChmosService {
 
     public function performProjectUpdate ($id, $autoMerge = false)
     {
-        $endpoint = $this->url.'/project/1/'.$id;
+        $endpoint = $this->url.'/project/2/'.$id;
         $response = $this->client->request('GET', $endpoint, [
             'cert' => $this->certificate
         ]);
@@ -243,7 +243,7 @@ class ChmosService {
             return false;
         }
 
-        $endpoint = $this->url.'/project/1/'.$project->getProjectCode();
+        $endpoint = $this->url.'/project/2/'.$project->getProjectCode();
         $response = $this->client->request('GET', $endpoint, [
             'cert' => $this->certificate
         ]);
@@ -539,7 +539,7 @@ class ChmosService {
 
     public function normalizeMalformedData($chmosProject)
     {
-        switch($chmosProject['instrument']['textDe']) {
+        switch($chmosProject['instrument']['textDe'] ?? null) {
             case 'Pilotmassnahmen für die Berggebiete - àfp':
                 $chmosProject['programm'] = 'NRP-Pilotmassnahmen Berggebiete';
         }
@@ -555,20 +555,20 @@ class ChmosService {
             'id'                => $chmosProject['id'],
             'isPublic'          => true,
             'status'            => 'new',
-            'title'             => $chmosProject['titel'] ?: '',
+            'title'             => ($chmosProject['titel'] ?? '') ?: '',
             'keywords'          => '',
-            'description'       => html_entity_decode($chmosProject['beschreibung']) ?: '',
-            'attachments'       => $chmosProject['attachments'] ?: [],
-            'projectCode'       => $chmosProject['codeKurz'],
-            'projectCosts'      => $chmosProject['projektkosten'],
+            'description'       => html_entity_decode($chmosProject['beschreibung'] ?? '') ?: '',
+            'attachments'       => $chmosProject['attachments'] ?? [],
+            'projectCode'       => $chmosProject['codeKurz'] ?? null,
+            'projectCosts'      => $chmosProject['projektkosten'] ?? null,
             'financing'         => [],
             'topics'            => [],
-            'programs'          => [$this->normalizeProgram($chmosProject['programm'])],
-            'instruments'       => [$this->normalizeInstrument($chmosProject['instrument'])],
+            'programs'          => [$this->normalizeProgram($chmosProject['programm'] ?? null)],
+            'instruments'       => [$this->normalizeInstrument($chmosProject['instrument'] ?? null)],
             'countries'         => [$this->normalizeCountry('Schweiz')],
-            'states'            => $this->normalizeStates($chmosProject['kanton']),
-            'startDate'         => (new \DateTime($chmosProject['start']))->format(\DateTimeInterface::ATOM),
-            'endDate'           => (new \DateTime($chmosProject['ende']))->format(\DateTimeInterface::ATOM),
+            'states'            => $this->normalizeStates($chmosProject['kanton'] ?? []),
+            'startDate'         => (new \DateTime($chmosProject['start'] ?? 'now'))->format(\DateTimeInterface::ATOM),
+            'endDate'           => (new \DateTime($chmosProject['ende'] ?? 'now'))->format(\DateTimeInterface::ATOM),
             'dates'             => [],
             'contacts'          => [],
             'links'             => [],
@@ -583,22 +583,22 @@ class ChmosService {
             'lng'               => null,
         ];
 
-        if(in_array('Programm San Gottardo', $chmosProject['kanton'])) {
+        if(in_array('Programm San Gottardo', $chmosProject['kanton'] ?? [])) {
             $normalizedProject['programs'] = array_merge($normalizedProject['programs'], [$this->normalizeProgram('NRP-San Gottardo')]);
             $normalizedProject['states'] = array_values(array_filter($normalizedProject['states'], function ($p) {
                 return $p['name'] !== 'Programm San Gottardo';
             }));
         }
 
-        foreach($chmosProject['attachments'] as $attachment) {
+        foreach($chmosProject['attachments'] ?? [] as $attachment) {
 
-            if(!$attachment['oeffentlich']) {
+            if(!($attachment['oeffentlich'] ?? false)) {
                 continue;
             }
 
             try {
 
-                $endpoint = $this->url.str_replace('/project', '/project/1', $attachment['url']);
+                $endpoint = $this->url.str_replace('/project', '/project/2', $attachment['url']);
                 $response = $this->client->request('GET', $endpoint, [
                     'cert' => $this->certificate
                 ]);
@@ -612,7 +612,7 @@ class ChmosService {
 
                 $extension = 'file';
 
-                switch($attachment['type']) {
+                switch($attachment['type'] ?? null) {
                     case 'image/jpeg':
                     case 'image/jpg':
                         $extension = 'jpg';
@@ -635,7 +635,7 @@ class ChmosService {
                         ->setCreatedAt(new \DateTime())
                         ->setData($data)
                         ->setHash($hash)
-                        ->setMimeType($attachment['type'])
+                        ->setMimeType($attachment['type'] ?? null)
                         ->setExtension($extension)
                     ;
 
@@ -647,16 +647,16 @@ class ChmosService {
                     $normalizedProject['images'][] = [
                         'id' => $file->getId(),
                         'extension' => $file->getExtension(),
-                        'mimeType' => $attachment['type'],
-                        'copyright' => $attachment['copyright'],
+                        'mimeType' => $attachment['type'] ?? null,
+                        'copyright' => $attachment['copyright'] ?? null,
                         'description' => '',
                     ];
                 } else {
                     $normalizedProject['files'][] = [
                         'id' => $file->getId(),
                         'extension' => $file->getExtension(),
-                        'mimeType' => $attachment['type'],
-                        'copyright' => $attachment['copyright'],
+                        'mimeType' => $attachment['type'] ?? null,
+                        'copyright' => $attachment['copyright'] ?? null,
                         'description' => '',
                     ];
                 }
@@ -704,21 +704,21 @@ class ChmosService {
             }
         }
 
-        foreach($chmosProject['institutionen'] as $chmosContact) {
+        foreach($chmosProject['institutionen'] ?? [] as $chmosContact) {
             $contact = [
-                'foreignId' => $chmosContact['id'],
-                'email' => $chmosContact['kontEmail'],
-                'role' => $chmosContact['kontFunktion'],
-                'phoneMobile' => $chmosContact['kontMobil'],
-                'phone' => $chmosContact['kontTel'],
-                'public' => !!$chmosContact['oeffentlich'],
-                'name' => $chmosContact['name'],
-                'lastName' => $chmosContact['kontNachname'],
-                'firstName' => $chmosContact['kontVorname'],
-                'country' => $chmosContact['land'],
-                'zipCode' => $chmosContact['plz'],
-                'city' => $chmosContact['ort'],
-                'street' => $chmosContact['strasse'],
+                'foreignId' => $chmosContact['id'] ?? null,
+                'email' => $chmosContact['kontEmail'] ?? null,
+                'role' => $chmosContact['kontFunktion'] ?? null,
+                'phoneMobile' => $chmosContact['kontMobil'] ?? null,
+                'phone' => $chmosContact['kontTel'] ?? null,
+                'public' => !!($chmosContact['oeffentlich'] ?? false),
+                'name' => $chmosContact['name'] ?? null,
+                'lastName' => $chmosContact['kontNachname'] ?? null,
+                'firstName' => $chmosContact['kontVorname'] ?? null,
+                'country' => $chmosContact['land'] ?? null,
+                'zipCode' => $chmosContact['plz'] ?? null,
+                'city' => $chmosContact['ort'] ?? null,
+                'street' => $chmosContact['strasse'] ?? null,
             ];
 
             if(!$contact['name'] && !$contact['firstName'] && !$contact['lastName']) {
@@ -735,9 +735,9 @@ class ChmosService {
             ];
         }
 
-        foreach($chmosProject['institutionen'] as $chmosContact) {
-            $lat = $chmosContact['n'] ? strval($chmosContact['n']) : null;
-            $lng = $chmosContact['e'] ? strval($chmosContact['e']) : null;
+        foreach($chmosProject['institutionen'] ?? [] as $chmosContact) {
+            $lat = !empty($chmosContact['n']) ? strval($chmosContact['n']) : null;
+            $lng = !empty($chmosContact['e']) ? strval($chmosContact['e']) : null;
 
             if(!$lat) {
                 continue;
@@ -812,14 +812,14 @@ class ChmosService {
             return [
                 'id'   => $topic->getId(),
                 'name' => $topic->getName(),
-                'foreignId' => $chmosTopic['id']
+                'foreignId' => $chmosTopic['id'] ?? null
             ];
         }
 
         return [
             'id'   => null,
             'name' => $chmosTopic['textDe'],
-            'foreignId' => $chmosTopic['id']
+            'foreignId' => $chmosTopic['id'] ?? null
         ];
     }
 
@@ -904,14 +904,14 @@ class ChmosService {
             return [
                 'id'   => $instrument->getId(),
                 'name' => $instrument->getName(),
-                'foreignId' => $chmosInstrument['id']
+                'foreignId' => $chmosInstrument['id'] ?? null
             ];
         }
 
         return [
             'id'   => null,
             'name' => $chmosInstrument['textDe'],
-            'foreignId' => $chmosInstrument['id']
+            'foreignId' => $chmosInstrument['id'] ?? null
         ];
     }
 

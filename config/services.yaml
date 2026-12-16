@@ -10,7 +10,6 @@ parameters:
     mailer_from: '%env(MAILER_FROM)%'
     chmos_url: '%env(CHMOS_URL)%'
     chmos_certificate: '%env(resolve:CHMOS_CERTIFICATE)%'
-    tpoint_url: '%env(TPOINT_URL)%'
     node_js: '%env(NODE_JS)%'
 
 services:
@@ -42,10 +41,6 @@ services:
         bind:
             $url: '%env(CHMOS_URL)%'
             $certificate: '%env(resolve:CHMOS_CERTIFICATE)%'
-
-    App\Service\TpointService:
-        bind:
-            $url: '%env(TPOINT_URL)%'
 
     App\Service\DeepLService:
         arguments:
