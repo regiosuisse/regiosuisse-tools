@@ -51,7 +51,7 @@ class ApiLocationsController extends AbstractController
     public function find(Request $request, EntityManagerInterface $em, NormalizerInterface $normalizer): JsonResponse
     {
         $location = $em->getRepository(Location::class)
-            ->find($request->get('id'));
+            ->find($request->attributes->get('id'));
 
         $result = $normalizer->normalize($location, null, [
             'groups' => ['id', 'location'],

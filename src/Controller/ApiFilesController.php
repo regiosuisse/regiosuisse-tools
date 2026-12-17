@@ -60,7 +60,7 @@ class ApiFilesController extends AbstractController
                          NormalizerInterface $normalizer): JsonResponse
     {
         $file = $em->getRepository(File::class)
-            ->find($request->get('id'));
+            ->find($request->attributes->get('id'));
 
         if(!$file) {
             throw $this->createNotFoundException();
@@ -123,8 +123,8 @@ class ApiFilesController extends AbstractController
     {
         $file = $em->getRepository(File::class)
             ->findOneBy([
-                'id' => $request->get('id'),
-                'extension' => $request->get('extension')
+                'id' => $request->attributes->get('id'),
+                'extension' => $request->attributes->get('extension')
             ]);
 
         if(!$file) {
@@ -159,8 +159,8 @@ class ApiFilesController extends AbstractController
     {
         $file = $em->getRepository(File::class)
             ->findOneBy([
-                'id' => $request->get('id'),
-                'extension' => $request->get('extension')
+                'id' => $request->attributes->get('id'),
+                'extension' => $request->attributes->get('extension')
             ]);
 
         if(!$file) {
@@ -195,8 +195,8 @@ class ApiFilesController extends AbstractController
     {
         $file = $em->getRepository(File::class)
             ->findOneBy([
-                'id' => $request->get('id'),
-                'extension' => $request->get('extension')
+                'id' => $request->attributes->get('id'),
+                'extension' => $request->attributes->get('extension')
             ]);
 
         if(!$file) {
@@ -207,7 +207,7 @@ class ApiFilesController extends AbstractController
         $data = count(explode(';base64,', $data)) >= 2 ? explode(';base64,', $data, 2)[1] : $data;
         $content = base64_decode($data);
 
-        $filename = $request->get('id').'.'.$request->get('extension');
+        $filename = $request->attributes->get('id').'.'.$request->attributes->get('extension');
 
         if($file->getName()) {
             $filename = $file->getName();

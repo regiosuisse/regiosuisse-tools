@@ -24,6 +24,8 @@ use App\Entity\CommunitySubmission;
 #[Route(path: '/api/v1/publications', name: 'api_publications')]
 class ApiPublicationsController extends AbstractController
 {
+    use QueryParameterTrait;
+
     public function __construct(
         private PublicationService $publicationService,
         private CommunitySubmissionService $submissionService
@@ -109,14 +111,14 @@ class ApiPublicationsController extends AbstractController
             $qb->andWhere('e.isPublic = TRUE');
         }
 
-        if($request->get('term')) {
+        if($this->queryParam($request, 'term')) {
             $qb
                 ->andWhere('(e.title LIKE :term OR e.description LIKE :term OR e.keywords LIKE :term OR e.authors LIKE :term OR e.organizations LIKE :term OR e.rightsHolder LIKE :term OR e.url LIKE :term OR e.translations LIKE :term)')
-                ->setParameter('term', '%'.$request->get('term').'%');
+                ->setParameter('term', '%'.$this->queryParam($request, 'term').'%');
         }
 
-        if($request->get('topic') && is_array($request->get('topic')) && count($request->get('topic'))) {
-            foreach($request->get('topic') as $key => $topic) {
+        if($this->queryParam($request, 'topic') && is_array($this->queryParam($request, 'topic')) && count($this->queryParam($request, 'topic'))) {
+            foreach($this->queryParam($request, 'topic') as $key => $topic) {
                 $qb
                     ->leftJoin('e.topics', 'topic'.$key)
                     ->andWhere('topic'.$key.'.name = :topic'.$key.' OR topic'.$key.'.id = :topicId'.$key)
@@ -126,8 +128,8 @@ class ApiPublicationsController extends AbstractController
             }
         }
 
-        if($request->get('geographicRegion') && is_array($request->get('geographicRegion')) && count($request->get('geographicRegion'))) {
-            foreach($request->get('geographicRegion') as $key => $geographicRegion) {
+        if($this->queryParam($request, 'geographicRegion') && is_array($this->queryParam($request, 'geographicRegion')) && count($this->queryParam($request, 'geographicRegion'))) {
+            foreach($this->queryParam($request, 'geographicRegion') as $key => $geographicRegion) {
                 $qb
                     ->leftJoin('e.geographicRegions', 'geographicRegion'.$key)
                     ->andWhere('geographicRegion'.$key.'.name = :geographicRegion'.$key.' OR geographicRegion'.$key.'.id = :geographicRegionId'.$key)
@@ -137,8 +139,8 @@ class ApiPublicationsController extends AbstractController
             }
         }
 
-        if($request->get('language') && is_array($request->get('language')) && count($request->get('language'))) {
-            foreach($request->get('language') as $key => $language) {
+        if($this->queryParam($request, 'language') && is_array($this->queryParam($request, 'language')) && count($this->queryParam($request, 'language'))) {
+            foreach($this->queryParam($request, 'language') as $key => $language) {
                 $qb
                     ->leftJoin('e.languages', 'language'.$key)
                     ->andWhere('language'.$key.'.name = :language'.$key.' OR language'.$key.'.id = :languageId'.$key)
@@ -148,9 +150,9 @@ class ApiPublicationsController extends AbstractController
             }
         }
 
-        if($request->get('year') && is_array($request->get('year')) && count($request->get('year'))) {
+        if($this->queryParam($request, 'year') && is_array($this->queryParam($request, 'year')) && count($this->queryParam($request, 'year'))) {
 
-            $years = array_map(fn ($value) => intval($value), $request->get('year'));
+            $years = array_map(fn ($value) => intval($value), $this->queryParam($request, 'year'));
             $from = new \DateTime(min($years).'-01-01 00:00:00');
             $to = new \DateTime(max($years).'-12-31 23:59:59');
 
@@ -165,11 +167,11 @@ class ApiPublicationsController extends AbstractController
 
         }
 
-        if($request->get('type') && is_array($request->get('type')) && count($request->get('type'))) {
+        if($this->queryParam($request, 'type') && is_array($this->queryParam($request, 'type')) && count($this->queryParam($request, 'type'))) {
 
             $typeQuery = [];
 
-            foreach($request->get('type') as $key => $type) {
+            foreach($this->queryParam($request, 'type') as $key => $type) {
 
                 $typeQuery[] = 'e.type = :type'.$key;
 
@@ -184,11 +186,11 @@ class ApiPublicationsController extends AbstractController
 
         }
 
-        if($request->get('licenseType') && is_array($request->get('licenseType')) && count($request->get('licenseType'))) {
+        if($this->queryParam($request, 'licenseType') && is_array($this->queryParam($request, 'licenseType')) && count($this->queryParam($request, 'licenseType'))) {
 
             $licenseTypeQuery = [];
 
-            foreach($request->get('licenseType') as $key => $licenseType) {
+            foreach($this->queryParam($request, 'licenseType') as $key => $licenseType) {
 
                 $licenseTypeQuery[] = 'e.licenseType = :licenseType'.$key;
 
@@ -203,17 +205,17 @@ class ApiPublicationsController extends AbstractController
 
         }
 
-        if($request->get('limit')) {
-            $qb->setMaxResults($request->get('limit'));
+        if($this->queryParam($request, 'limit')) {
+            $qb->setMaxResults($this->queryParam($request, 'limit'));
         }
 
-        if($request->get('offset')) {
-            $qb->setFirstResult($request->get('offset'));
+        if($this->queryParam($request, 'offset')) {
+            $qb->setFirstResult($this->queryParam($request, 'offset'));
         }
 
-        if($request->get('orderBy') && is_array($request->get('orderBy')) && count($request->get('orderBy'))) {
+        if($this->queryParam($request, 'orderBy') && is_array($this->queryParam($request, 'orderBy')) && count($this->queryParam($request, 'orderBy'))) {
 
-            foreach($request->get('orderBy') as $key => $orderBy) {
+            foreach($this->queryParam($request, 'orderBy') as $key => $orderBy) {
 
                 if(!in_array($orderBy, ['id', 'createdAt', 'updatedAt', 'applicationDeadline'])) {
                     continue;
@@ -221,10 +223,10 @@ class ApiPublicationsController extends AbstractController
 
                 $direction = 'ASC';
 
-                if($request->get('orderDirection') && is_array($request->get('orderDirection')) &&
-                    count($request->get('orderDirection')) && array_key_exists($key, $request->get('orderDirection')) &&
-                    in_array($request->get('orderDirection')[$key], ['ASC', 'DESC'])) {
-                    $direction = $request->get('orderDirection')[$key];
+                if($this->queryParam($request, 'orderDirection') && is_array($this->queryParam($request, 'orderDirection')) &&
+                    count($this->queryParam($request, 'orderDirection')) && array_key_exists($key, $this->queryParam($request, 'orderDirection')) &&
+                    in_array($this->queryParam($request, 'orderDirection')[$key], ['ASC', 'DESC'])) {
+                    $direction = $this->queryParam($request, 'orderDirection')[$key];
                 }
 
                 $qb
@@ -267,7 +269,7 @@ class ApiPublicationsController extends AbstractController
                          NormalizerInterface $normalizer): JsonResponse
     {
         $publication = $em->getRepository(Publication::class)
-            ->find($request->get('id'));
+            ->find($request->attributes->get('id'));
 
         $groups = ['id', 'publication'];
 
@@ -332,7 +334,7 @@ class ApiPublicationsController extends AbstractController
                            NormalizerInterface $normalizer, PublicationService $publicationService): JsonResponse
     {
         $publication = $em->getRepository(Publication::class)
-            ->find($request->get('id'));
+            ->find($request->attributes->get('id'));
 
         $payload = json_decode($request->getContent(), true);
 
@@ -372,7 +374,7 @@ class ApiPublicationsController extends AbstractController
                            NormalizerInterface $normalizer, PublicationService $publicationService): JsonResponse
     {
         $publication = $em->getRepository(Publication::class)
-            ->find($request->get('id'));
+            ->find($request->attributes->get('id'));
 
         $publicationService->deletePublication($publication);
 

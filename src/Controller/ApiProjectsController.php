@@ -33,6 +33,8 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 #[Route(path: '/api/v1/projects', name: 'api_projects_')]
 class ApiProjectsController extends AbstractController
 {
+    use QueryParameterTrait;
+
     
     #[Route(path: '', name: 'index', methods: ['GET'])]
     #[OA\Parameter(
@@ -233,31 +235,31 @@ class ApiProjectsController extends AbstractController
             $qb->andWhere('p.isPublic = TRUE');
         }
 
-        if($request->get('ids') && !is_array($request->get('ids'))) {
+        if($this->queryParam($request, 'ids') && !is_array($this->queryParam($request, 'ids'))) {
             $qb
                 ->andWhere('p.id IN (:ids)')
-                ->setParameter('ids', array_map('trim', explode(',', $request->get('ids'))))
+                ->setParameter('ids', array_map('trim', explode(',', $this->queryParam($request, 'ids'))))
             ;
         }
 
-        if($request->get('ids') && is_array($request->get('ids'))) {
+        if($this->queryParam($request, 'ids') && is_array($this->queryParam($request, 'ids'))) {
             $qb
                 ->andWhere('p.id IN (:ids)')
-                ->setParameter('ids', $request->get('ids'))
+                ->setParameter('ids', $this->queryParam($request, 'ids'))
             ;
         }
         
-        if($request->get('term')) {
+        if($this->queryParam($request, 'term')) {
             $qb
                 ->andWhere('(p.searchIndex LIKE :term OR p.title LIKE :term OR p.description LIKE :term OR p.translations LIKE :term)')
-                ->setParameter('term', '%'.$request->get('term').'%');
+                ->setParameter('term', '%'.$this->queryParam($request, 'term').'%');
         }
         
-        if($request->get('startDate') && is_array($request->get('startDate')) && count($request->get('startDate'))) {
+        if($this->queryParam($request, 'startDate') && is_array($this->queryParam($request, 'startDate')) && count($this->queryParam($request, 'startDate'))) {
 
             $startDateQuery = [];
 
-            foreach($request->get('startDate') as $key => $startDate) {
+            foreach($this->queryParam($request, 'startDate') as $key => $startDate) {
                 $startDateFrom = new \DateTime($startDate);
                 $startDateTo = (new \DateTime($startDate))->modify('+1 year');
                 $startDateQuery[] = '(p.startDate >= :startDateFrom'.$key.' AND p.startDate < :startDateTo'.$key.')';
@@ -271,11 +273,11 @@ class ApiProjectsController extends AbstractController
 
         }
         
-        if($request->get('endDate') && is_array($request->get('endDate')) && count($request->get('endDate'))) {
+        if($this->queryParam($request, 'endDate') && is_array($this->queryParam($request, 'endDate')) && count($this->queryParam($request, 'endDate'))) {
 
             $endDateQuery = [];
 
-            foreach($request->get('endDate') as $key => $endDate) {
+            foreach($this->queryParam($request, 'endDate') as $key => $endDate) {
                 $endDateFrom = new \DateTime($endDate);
                 $endDateTo = (new \DateTime($endDate))->modify('+1 year');
                 $endDateQuery[] = '(p.endDate >= :endDateFrom'.$key.' AND p.endDate < :endDateTo'.$key.')';
@@ -289,7 +291,7 @@ class ApiProjectsController extends AbstractController
 
         }
         
-        if($request->get('cooperation') && is_array($request->get('cooperation')) && count($request->get('cooperation'))) {
+        if($this->queryParam($request, 'cooperation') && is_array($this->queryParam($request, 'cooperation')) && count($this->queryParam($request, 'cooperation'))) {
 
             $cooperationQuery = [];
 
@@ -297,7 +299,7 @@ class ApiProjectsController extends AbstractController
                 ->leftJoin('p.programs', 'programCooperation')
             ;
 
-            foreach($request->get('cooperation') as $key => $cooperation) {
+            foreach($this->queryParam($request, 'cooperation') as $key => $cooperation) {
 
                 if($cooperation === 'international') {
                     $cooperationQuery[] = 'programCooperation.name = :programInternationalCooperationA'.$key.' OR programCooperation.name = :programInternationalCooperationB'.$key;
@@ -325,8 +327,8 @@ class ApiProjectsController extends AbstractController
 
         }
         
-        if($request->get('state') && is_array($request->get('state')) && count($request->get('state'))) {
-            foreach($request->get('state') as $key => $state) {
+        if($this->queryParam($request, 'state') && is_array($this->queryParam($request, 'state')) && count($this->queryParam($request, 'state'))) {
+            foreach($this->queryParam($request, 'state') as $key => $state) {
                 $qb
                     ->leftJoin('p.states', 'state'.$key)
                     ->andWhere('state'.$key.'.name = :state'.$key.' OR state'.$key.'.id = :stateId'.$key)
@@ -336,8 +338,8 @@ class ApiProjectsController extends AbstractController
             }
         }
 
-        if ($request->get('excludeState') && is_array($request->get('excludeState')) && count($request->get('excludeState'))) {
-            $excludedStates = $request->get('excludeState');
+        if ($this->queryParam($request, 'excludeState') && is_array($this->queryParam($request, 'excludeState')) && count($this->queryParam($request, 'excludeState'))) {
+            $excludedStates = $this->queryParam($request, 'excludeState');
 
             $qb
                 ->leftJoin('p.states', 'excludeState')
@@ -346,8 +348,8 @@ class ApiProjectsController extends AbstractController
                 ->setParameter('excludedStates', $excludedStates);
         }
 
-        if($request->get('topic') && is_array($request->get('topic')) && count($request->get('topic'))) {
-            foreach($request->get('topic') as $key => $topic) {
+        if($this->queryParam($request, 'topic') && is_array($this->queryParam($request, 'topic')) && count($this->queryParam($request, 'topic'))) {
+            foreach($this->queryParam($request, 'topic') as $key => $topic) {
                 $qb
                     ->leftJoin('p.topics', 'topic'.$key)
                     ->andWhere('topic'.$key.'.name = :topic'.$key.' OR topic'.$key.'.id = :topicId'.$key)
@@ -357,8 +359,8 @@ class ApiProjectsController extends AbstractController
             }
         }
 
-        if ($request->get('excludeTopic') && is_array($request->get('excludeTopic')) && count($request->get('excludeTopic'))) {
-            $excludedTopics = $request->get('excludeTopic');
+        if ($this->queryParam($request, 'excludeTopic') && is_array($this->queryParam($request, 'excludeTopic')) && count($this->queryParam($request, 'excludeTopic'))) {
+            $excludedTopics = $this->queryParam($request, 'excludeTopic');
 
             $qb
                 ->leftJoin('p.topics', 'excludeTopic')
@@ -367,8 +369,8 @@ class ApiProjectsController extends AbstractController
                 ->setParameter('excludedTopics', $excludedTopics);
         }
 
-        if($request->get('tag') && is_array($request->get('tag')) && count($request->get('tag'))) {
-            foreach($request->get('tag') as $key => $topic) {
+        if($this->queryParam($request, 'tag') && is_array($this->queryParam($request, 'tag')) && count($this->queryParam($request, 'tag'))) {
+            foreach($this->queryParam($request, 'tag') as $key => $topic) {
                 $qb
                     ->leftJoin('p.tags', 'tag'.$key)
                     ->andWhere('tag'.$key.'.name = :tag'.$key.' OR tag'.$key.'.id = :tagId'.$key)
@@ -378,8 +380,8 @@ class ApiProjectsController extends AbstractController
             }
         }
 
-        if ($request->get('excludeTag') && is_array($request->get('excludeTag')) && count($request->get('excludeTag'))) {
-            $excludedTags = $request->get('excludeTag');
+        if ($this->queryParam($request, 'excludeTag') && is_array($this->queryParam($request, 'excludeTag')) && count($this->queryParam($request, 'excludeTag'))) {
+            $excludedTags = $this->queryParam($request, 'excludeTag');
 
             $qb
                 ->leftJoin('p.tags', 'excludeTag')
@@ -388,11 +390,11 @@ class ApiProjectsController extends AbstractController
                 ->setParameter('excludedTags', $excludedTags);
         }
 
-        if($request->get('program') && is_array($request->get('program')) && count($request->get('program'))) {
+        if($this->queryParam($request, 'program') && is_array($this->queryParam($request, 'program')) && count($this->queryParam($request, 'program'))) {
 
             $programQuery = [];
 
-            foreach($request->get('program') as $key => $program) {
+            foreach($this->queryParam($request, 'program') as $key => $program) {
 
                 $programQuery[] = 'program'.$key.'.name = :program'.$key.' OR program'.$key.'.id = :programId'.$key;
 
@@ -408,8 +410,8 @@ class ApiProjectsController extends AbstractController
             ;
         }
 
-        if ($request->get('excludeProgram') && is_array($request->get('excludeProgram')) && count($request->get('excludeProgram'))) {
-            $excludedPrograms = $request->get('excludeProgram');
+        if ($this->queryParam($request, 'excludeProgram') && is_array($this->queryParam($request, 'excludeProgram')) && count($this->queryParam($request, 'excludeProgram'))) {
+            $excludedPrograms = $this->queryParam($request, 'excludeProgram');
 
             $qb
                 ->leftJoin('p.programs', 'excludeProgram')
@@ -418,11 +420,11 @@ class ApiProjectsController extends AbstractController
                 ->setParameter('excludedPrograms', $excludedPrograms);
         }
 
-        if($request->get('instrument') && is_array($request->get('instrument')) && count($request->get('instrument'))) {
+        if($this->queryParam($request, 'instrument') && is_array($this->queryParam($request, 'instrument')) && count($this->queryParam($request, 'instrument'))) {
 
             $instrumentQuery = [];
 
-            foreach($request->get('instrument') as $key => $instrument) {
+            foreach($this->queryParam($request, 'instrument') as $key => $instrument) {
 
                 $instrumentQuery[] = 'instrument'.$key.'.name = :instrument'.$key.' OR instrument'.$key.'.id = :instrumentId'.$key;
 
@@ -438,8 +440,8 @@ class ApiProjectsController extends AbstractController
             ;
         }
 
-        if ($request->get('excludeInstrument') && is_array($request->get('excludeInstrument')) && count($request->get('excludeInstrument'))) {
-            $excludeInstruments = $request->get('excludeInstrument');
+        if ($this->queryParam($request, 'excludeInstrument') && is_array($this->queryParam($request, 'excludeInstrument')) && count($this->queryParam($request, 'excludeInstrument'))) {
+            $excludeInstruments = $this->queryParam($request, 'excludeInstrument');
 
             $qb
                 ->leftJoin('p.instruments', 'excludeInstrument')
@@ -448,8 +450,8 @@ class ApiProjectsController extends AbstractController
                 ->setParameter('excludeInstruments', $excludeInstruments);
         }
 
-        if($request->get('geographicRegion') && is_array($request->get('geographicRegion')) && count($request->get('geographicRegion'))) {
-            foreach($request->get('geographicRegion') as $key => $geographicRegion) {
+        if($this->queryParam($request, 'geographicRegion') && is_array($this->queryParam($request, 'geographicRegion')) && count($this->queryParam($request, 'geographicRegion'))) {
+            foreach($this->queryParam($request, 'geographicRegion') as $key => $geographicRegion) {
                 $qb
                     ->leftJoin('p.geographicRegions', 'geographicRegion'.$key)
                     ->andWhere('geographicRegion'.$key.'.name = :geographicRegion'.$key.' OR geographicRegion'.$key.'.id = :geographicRegionId'.$key)
@@ -459,8 +461,8 @@ class ApiProjectsController extends AbstractController
             }
         }
 
-        if ($request->get('excludeGeographicRegion') && is_array($request->get('excludeGeographicRegion')) && count($request->get('excludeGeographicRegion'))) {
-            $excludedGeographicRegions = $request->get('excludeGeographicRegion');
+        if ($this->queryParam($request, 'excludeGeographicRegion') && is_array($this->queryParam($request, 'excludeGeographicRegion')) && count($this->queryParam($request, 'excludeGeographicRegion'))) {
+            $excludedGeographicRegions = $this->queryParam($request, 'excludeGeographicRegion');
 
             $qb
                 ->leftJoin('p.geographicRegions', 'excludeGeographicRegion')
@@ -469,8 +471,8 @@ class ApiProjectsController extends AbstractController
                 ->setParameter('excludedRegions', $excludedGeographicRegions);
         }
 
-        if($request->get('businessSector') && is_array($request->get('businessSector')) && count($request->get('businessSector'))) {
-            foreach($request->get('businessSector') as $key => $businessSector) {
+        if($this->queryParam($request, 'businessSector') && is_array($this->queryParam($request, 'businessSector')) && count($this->queryParam($request, 'businessSector'))) {
+            foreach($this->queryParam($request, 'businessSector') as $key => $businessSector) {
                 $qb
                     ->leftJoin('p.businessSectors', 'businessSector'.$key)
                     ->andWhere('businessSector'.$key.'.name = :businessSector'.$key.' OR businessSector'.$key.'.id = :businessSectorId'.$key)
@@ -480,8 +482,8 @@ class ApiProjectsController extends AbstractController
             }
         }
 
-        if ($request->get('excludeBusinessSector') && is_array($request->get('excludeBusinessSector')) && count($request->get('excludeBusinessSector'))) {
-            $excludedBusinessSectors = $request->get('excludeBusinessSector');
+        if ($this->queryParam($request, 'excludeBusinessSector') && is_array($this->queryParam($request, 'excludeBusinessSector')) && count($this->queryParam($request, 'excludeBusinessSector'))) {
+            $excludedBusinessSectors = $this->queryParam($request, 'excludeBusinessSector');
 
             $qb
                 ->leftJoin('p.businessSectors', 'excludeBusinessSector')
@@ -490,11 +492,11 @@ class ApiProjectsController extends AbstractController
                 ->setParameter('excludedBusinessSectors', $excludedBusinessSectors);
         }
 
-        if($request->get('status') && is_array($request->get('status')) && count($request->get('status'))) {
+        if($this->queryParam($request, 'status') && is_array($this->queryParam($request, 'status')) && count($this->queryParam($request, 'status'))) {
 
             $statusQuery = [];
 
-            foreach($request->get('status') as $key => $status) {
+            foreach($this->queryParam($request, 'status') as $key => $status) {
 
                 $statusQuery[] = 'p.isPublic = :isPublic'.$key;
 
@@ -509,9 +511,9 @@ class ApiProjectsController extends AbstractController
 
         }
 
-        if($request->get('orderBy') && is_array($request->get('orderBy')) && count($request->get('orderBy'))) {
+        if($this->queryParam($request, 'orderBy') && is_array($this->queryParam($request, 'orderBy')) && count($this->queryParam($request, 'orderBy'))) {
 
-            foreach($request->get('orderBy') as $key => $orderBy) {
+            foreach($this->queryParam($request, 'orderBy') as $key => $orderBy) {
 
                 if(!in_array($orderBy, ['id', 'createdAt', 'updatedAt', 'startDate', 'endDate'])) {
                     continue;
@@ -519,10 +521,10 @@ class ApiProjectsController extends AbstractController
 
                 $direction = 'ASC';
 
-                if($request->get('orderDirection') && is_array($request->get('orderDirection')) &&
-                    count($request->get('orderDirection')) && array_key_exists($key, $request->get('orderDirection')) &&
-                    in_array($request->get('orderDirection')[$key], ['ASC', 'DESC'])) {
-                        $direction = $request->get('orderDirection')[$key];
+                if($this->queryParam($request, 'orderDirection') && is_array($this->queryParam($request, 'orderDirection')) &&
+                    count($this->queryParam($request, 'orderDirection')) && array_key_exists($key, $this->queryParam($request, 'orderDirection')) &&
+                    in_array($this->queryParam($request, 'orderDirection')[$key], ['ASC', 'DESC'])) {
+                        $direction = $this->queryParam($request, 'orderDirection')[$key];
                 }
 
                 $qb
@@ -531,7 +533,7 @@ class ApiProjectsController extends AbstractController
 
             }
 
-        } else if ($request->get('randomize')) {
+        } else if ($this->queryParam($request, 'randomize')) {
             $qb
                 ->addOrderBy('SUBSTRING(p.startDate, 1, 4)', \SortDirection::Descending)
                 ->addOrderBy('p.random', \SortDirection::Descending)
@@ -542,12 +544,12 @@ class ApiProjectsController extends AbstractController
             ;
         }
         
-        if($request->get('limit')) {
-            $qb->setMaxResults($request->get('limit'));
+        if($this->queryParam($request, 'limit')) {
+            $qb->setMaxResults($this->queryParam($request, 'limit'));
         }
         
-        if($request->get('offset')) {
-            $qb->setFirstResult($request->get('offset'));
+        if($this->queryParam($request, 'offset')) {
+            $qb->setFirstResult($this->queryParam($request, 'offset'));
         }
         
         $projects = $qb->getQuery()->getResult();
@@ -571,7 +573,7 @@ class ApiProjectsController extends AbstractController
     public function find(Request $request, EntityManagerInterface $em, NormalizerInterface $normalizer): JsonResponse
     {
         $project = $em->getRepository(Project::class)
-            ->find($request->get('id'));
+            ->find($request->attributes->get('id'));
 
         $result = $normalizer->normalize($project, null, [
             'groups' => ['id', 'project', 'topic', 'program', 'instrument', 'state', 'country', 'geographic_region', 'business_sector'],
@@ -662,7 +664,7 @@ class ApiProjectsController extends AbstractController
                            ProjectService $projectService): JsonResponse
     {
         $project = $em->getRepository(Project::class)
-            ->find($request->get('id'));
+            ->find($request->attributes->get('id'));
 
         $payload = json_decode($request->getContent(), true);
 
@@ -684,7 +686,7 @@ class ApiProjectsController extends AbstractController
                 $inbox->setUpdatedAt(new \DateTime());
             }
 
-            $inbox->setInternalId($request->get('id'));
+            $inbox->setInternalId($request->attributes->get('id'));
             $inbox->setTitle($payload['title']);
             $inbox->setData($payload);
 
@@ -734,7 +736,7 @@ class ApiProjectsController extends AbstractController
     public function delete(Request $request, EntityManagerInterface $em, NormalizerInterface $normalizer, ProjectService $projectService): JsonResponse
     {
         $project = $em->getRepository(Project::class)
-            ->find($request->get('id'));
+            ->find($request->attributes->get('id'));
 
         $projectService->deleteProject($project);
 
@@ -1091,17 +1093,17 @@ class ApiProjectsController extends AbstractController
                 ->setParameter('isPublic', true)
             ;
 
-            if($request->get('term')) {
+            if($this->queryParam($request, 'term')) {
                 $qb
                     ->andWhere('(p.searchIndex LIKE :term OR p.title LIKE :term OR p.description LIKE :term OR p.translations LIKE :term)')
-                    ->setParameter('term', '%'.$request->get('term').'%');
+                    ->setParameter('term', '%'.$this->queryParam($request, 'term').'%');
             }
 
-            if($request->get('startDate') && is_array($request->get('startDate')) && count($request->get('startDate'))) {
+            if($this->queryParam($request, 'startDate') && is_array($this->queryParam($request, 'startDate')) && count($this->queryParam($request, 'startDate'))) {
 
                 $startDateQuery = [];
 
-                foreach($request->get('startDate') as $key => $startDate) {
+                foreach($this->queryParam($request, 'startDate') as $key => $startDate) {
                     $startDateFrom = new \DateTime($startDate);
                     $startDateTo = (new \DateTime($startDate))->modify('+1 year');
                     $startDateQuery[] = '(p.startDate >= :startDateFrom'.$key.' AND p.startDate < :startDateTo'.$key.')';
@@ -1115,11 +1117,11 @@ class ApiProjectsController extends AbstractController
 
             }
 
-            if($request->get('endDate') && is_array($request->get('endDate')) && count($request->get('endDate'))) {
+            if($this->queryParam($request, 'endDate') && is_array($this->queryParam($request, 'endDate')) && count($this->queryParam($request, 'endDate'))) {
 
                 $endDateQuery = [];
 
-                foreach($request->get('endDate') as $key => $endDate) {
+                foreach($this->queryParam($request, 'endDate') as $key => $endDate) {
                     $endDateFrom = new \DateTime($endDate);
                     $endDateTo = (new \DateTime($endDate))->modify('+1 year');
                     $endDateQuery[] = '(p.endDate >= :endDateFrom'.$key.' AND p.endDate < :endDateTo'.$key.')';
@@ -1133,7 +1135,7 @@ class ApiProjectsController extends AbstractController
 
             }
 
-            if($request->get('cooperation') && is_array($request->get('cooperation')) && count($request->get('cooperation'))) {
+            if($this->queryParam($request, 'cooperation') && is_array($this->queryParam($request, 'cooperation')) && count($this->queryParam($request, 'cooperation'))) {
 
                 $cooperationQuery = [];
 
@@ -1141,7 +1143,7 @@ class ApiProjectsController extends AbstractController
                     ->leftJoin('p.programs', 'programCooperation')
                 ;
 
-                foreach($request->get('cooperation') as $key => $cooperation) {
+                foreach($this->queryParam($request, 'cooperation') as $key => $cooperation) {
 
                     if($cooperation === 'international') {
                         $cooperationQuery[] = 'programCooperation.name = :programInternationalCooperationA'.$key.' OR programCooperation.name = :programInternationalCooperationB'.$key;
@@ -1172,8 +1174,8 @@ class ApiProjectsController extends AbstractController
 
             }
 
-            if($request->get('state') && is_array($request->get('state')) && count($request->get('state'))) {
-                foreach($request->get('state') as $key => $state) {
+            if($this->queryParam($request, 'state') && is_array($this->queryParam($request, 'state')) && count($this->queryParam($request, 'state'))) {
+                foreach($this->queryParam($request, 'state') as $key => $state) {
                     $qb
                         ->leftJoin('p.states', 'state'.$key)
                         ->andWhere('state'.$key.'.name = :state'.$key.' OR state'.$key.'.id = :stateId'.$key)
@@ -1183,8 +1185,8 @@ class ApiProjectsController extends AbstractController
                 }
             }
 
-            if($request->get('topic') && is_array($request->get('topic')) && count($request->get('topic'))) {
-                foreach($request->get('topic') as $key => $topic) {
+            if($this->queryParam($request, 'topic') && is_array($this->queryParam($request, 'topic')) && count($this->queryParam($request, 'topic'))) {
+                foreach($this->queryParam($request, 'topic') as $key => $topic) {
                     $qb
                         ->leftJoin('p.topics', 'topic'.$key)
                         ->andWhere('topic'.$key.'.name = :topic'.$key.' OR topic'.$key.'.id = :topicId'.$key)
@@ -1194,8 +1196,8 @@ class ApiProjectsController extends AbstractController
                 }
             }
 
-            if($request->get('tag') && is_array($request->get('tag')) && count($request->get('tag'))) {
-                foreach($request->get('tag') as $key => $topic) {
+            if($this->queryParam($request, 'tag') && is_array($this->queryParam($request, 'tag')) && count($this->queryParam($request, 'tag'))) {
+                foreach($this->queryParam($request, 'tag') as $key => $topic) {
                     $qb
                         ->leftJoin('p.tags', 'tag'.$key)
                         ->andWhere('tag'.$key.'.name = :tag'.$key.' OR tag'.$key.'.id = :tagId'.$key)
@@ -1205,11 +1207,11 @@ class ApiProjectsController extends AbstractController
                 }
             }
 
-            if($request->get('program') && is_array($request->get('program')) && count($request->get('program'))) {
+            if($this->queryParam($request, 'program') && is_array($this->queryParam($request, 'program')) && count($this->queryParam($request, 'program'))) {
 
                 $programQuery = [];
 
-                foreach($request->get('program') as $key => $program) {
+                foreach($this->queryParam($request, 'program') as $key => $program) {
 
                     $programQuery[] = 'program'.$key.'.name = :program'.$key.' OR program'.$key.'.id = :programId'.$key;
 
@@ -1225,11 +1227,11 @@ class ApiProjectsController extends AbstractController
                 ;
             }
 
-            if($request->get('instrument') && is_array($request->get('instrument')) && count($request->get('instrument'))) {
+            if($this->queryParam($request, 'instrument') && is_array($this->queryParam($request, 'instrument')) && count($this->queryParam($request, 'instrument'))) {
 
                 $instrumentQuery = [];
 
-                foreach($request->get('instrument') as $key => $instrument) {
+                foreach($this->queryParam($request, 'instrument') as $key => $instrument) {
 
                     $instrumentQuery[] = 'instrument'.$key.'.name = :instrument'.$key.' OR instrument'.$key.'.id = :instrumentId'.$key;
 
@@ -1245,8 +1247,8 @@ class ApiProjectsController extends AbstractController
                 ;
             }
 
-            if($request->get('geographicRegion') && is_array($request->get('geographicRegion')) && count($request->get('geographicRegion'))) {
-                foreach($request->get('geographicRegion') as $key => $geographicRegion) {
+            if($this->queryParam($request, 'geographicRegion') && is_array($this->queryParam($request, 'geographicRegion')) && count($this->queryParam($request, 'geographicRegion'))) {
+                foreach($this->queryParam($request, 'geographicRegion') as $key => $geographicRegion) {
                     $qb
                         ->leftJoin('p.geographicRegions', 'geographicRegion'.$key)
                         ->andWhere('geographicRegion'.$key.'.name = :geographicRegion'.$key.' OR geographicRegion'.$key.'.id = :geographicRegionId'.$key)
@@ -1256,8 +1258,8 @@ class ApiProjectsController extends AbstractController
                 }
             }
 
-            if($request->get('businessSector') && is_array($request->get('businessSector')) && count($request->get('businessSector'))) {
-                foreach($request->get('businessSector') as $key => $businessSector) {
+            if($this->queryParam($request, 'businessSector') && is_array($this->queryParam($request, 'businessSector')) && count($this->queryParam($request, 'businessSector'))) {
+                foreach($this->queryParam($request, 'businessSector') as $key => $businessSector) {
                     $qb
                         ->leftJoin('p.businessSectors', 'businessSector'.$key)
                         ->andWhere('businessSector'.$key.'.name = :businessSector'.$key.' OR businessSector'.$key.'.id = :businessSectorId'.$key)
@@ -1354,7 +1356,7 @@ class ApiProjectsController extends AbstractController
     {
         try {
 
-            $inboxItem = $chmosService->performProjectUpdate($request->get('id'), false);
+            $inboxItem = $chmosService->performProjectUpdate($request->attributes->get('id'), false);
 
             if(!$inboxItem) {
                 return $this->json([], 404);
@@ -1386,7 +1388,7 @@ class ApiProjectsController extends AbstractController
                               TranslatorInterface $translator): Response
     {
         $project = $em->getRepository(Project::class)
-            ->find($request->get('id'));
+            ->find($request->attributes->get('id'));
 
         if(!$project) {
             throw $this->createNotFoundException();

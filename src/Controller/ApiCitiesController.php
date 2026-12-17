@@ -51,7 +51,7 @@ class ApiCitiesController extends AbstractController
     public function find(Request $request, EntityManagerInterface $em, NormalizerInterface $normalizer): JsonResponse
     {
         $city = $em->getRepository(City::class)
-            ->find($request->get('id'));
+            ->find($request->attributes->get('id'));
 
         $result = $normalizer->normalize($city, null, [
             'groups' => ['id', 'city'],

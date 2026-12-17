@@ -24,6 +24,8 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 #[Route(path: '/api/v1/financial-supports', name: 'api_financial_supports_')]
 class ApiFinancialSupportsController extends AbstractController
 {
+    use QueryParameterTrait;
+
     
     #[Route(path: '', name: 'index', methods: ['GET'])]
     #[OA\Parameter(
@@ -195,28 +197,28 @@ class ApiFinancialSupportsController extends AbstractController
             $qb->andWhere('p.isPublic = TRUE');
         }
 
-        if($request->get('ids') && !is_array($request->get('ids'))) {
+        if($this->queryParam($request, 'ids') && !is_array($this->queryParam($request, 'ids'))) {
             $qb
                 ->andWhere('p.id IN (:ids)')
-                ->setParameter('ids', array_map('trim', explode(',', $request->get('ids'))))
+                ->setParameter('ids', array_map('trim', explode(',', $this->queryParam($request, 'ids'))))
             ;
         }
 
-        if($request->get('ids') && is_array($request->get('ids'))) {
+        if($this->queryParam($request, 'ids') && is_array($this->queryParam($request, 'ids'))) {
             $qb
                 ->andWhere('p.id IN (:ids)')
-                ->setParameter('ids', $request->get('ids'))
+                ->setParameter('ids', $this->queryParam($request, 'ids'))
             ;
         }
 
-        if($request->get('term')) {
+        if($this->queryParam($request, 'term')) {
             $qb
                 ->andWhere('(p.name LIKE :term OR p.description LIKE :term OR p.additionalInformation LIKE :term OR p.inclusionCriteria LIKE :term OR p.financingRatio LIKE :term OR p.application LIKE :term OR p.translations LIKE :term)')
-                ->setParameter('term', '%'.$request->get('term').'%');
+                ->setParameter('term', '%'.$this->queryParam($request, 'term').'%');
         }
 
-        if($request->get('projectType') && is_array($request->get('projectType')) && count($request->get('projectType'))) {
-            foreach($request->get('projectType') as $key => $projectType) {
+        if($this->queryParam($request, 'projectType') && is_array($this->queryParam($request, 'projectType')) && count($this->queryParam($request, 'projectType'))) {
+            foreach($this->queryParam($request, 'projectType') as $key => $projectType) {
                 $qb
                     ->leftJoin('p.projectTypes', 'projectType'.$key)
                     ->andWhere('projectType'.$key.'.name = :projectType'.$key.' OR projectType'.$key.'.id = :projectTypeId'.$key)
@@ -226,8 +228,8 @@ class ApiFinancialSupportsController extends AbstractController
             }
         }
 
-        if ($request->get('excludeProjectType') && is_array($request->get('excludeProjectType')) && count($request->get('excludeProjectType'))) {
-            $excludedProjectTypes = $request->get('excludeProjectType');
+        if ($this->queryParam($request, 'excludeProjectType') && is_array($this->queryParam($request, 'excludeProjectType')) && count($this->queryParam($request, 'excludeProjectType'))) {
+            $excludedProjectTypes = $this->queryParam($request, 'excludeProjectType');
 
             $qb
                 ->leftJoin('p.projectTypes', 'excludeProjectType')
@@ -236,8 +238,8 @@ class ApiFinancialSupportsController extends AbstractController
                 ->setParameter('excludedRegions', $excludedProjectTypes);
         }
 
-        if($request->get('beneficiary') && is_array($request->get('beneficiary')) && count($request->get('beneficiary'))) {
-            foreach($request->get('beneficiary') as $key => $beneficiary) {
+        if($this->queryParam($request, 'beneficiary') && is_array($this->queryParam($request, 'beneficiary')) && count($this->queryParam($request, 'beneficiary'))) {
+            foreach($this->queryParam($request, 'beneficiary') as $key => $beneficiary) {
                 $qb
                     ->leftJoin('p.beneficiaries', 'beneficiary'.$key)
                     ->andWhere('beneficiary'.$key.'.name = :beneficiary'.$key.' OR beneficiary'.$key.'.id = :beneficiaryId'.$key)
@@ -247,8 +249,8 @@ class ApiFinancialSupportsController extends AbstractController
             }
         }
 
-        if ($request->get('excludeBeneficiary') && is_array($request->get('excludeBeneficiary')) && count($request->get('excludeBeneficiary'))) {
-            $excludedBeneficiaries = $request->get('excludeBeneficiary');
+        if ($this->queryParam($request, 'excludeBeneficiary') && is_array($this->queryParam($request, 'excludeBeneficiary')) && count($this->queryParam($request, 'excludeBeneficiary'))) {
+            $excludedBeneficiaries = $this->queryParam($request, 'excludeBeneficiary');
 
             $qb
                 ->leftJoin('p.beneficiaries', 'excludeBeneficiary')
@@ -257,8 +259,8 @@ class ApiFinancialSupportsController extends AbstractController
                 ->setParameter('excludedBeneficiaries', $excludedBeneficiaries);
         }
 
-        if($request->get('topic') && is_array($request->get('topic')) && count($request->get('topic'))) {
-            foreach($request->get('topic') as $key => $topic) {
+        if($this->queryParam($request, 'topic') && is_array($this->queryParam($request, 'topic')) && count($this->queryParam($request, 'topic'))) {
+            foreach($this->queryParam($request, 'topic') as $key => $topic) {
                 $qb
                     ->leftJoin('p.topics', 'topic'.$key)
                     ->andWhere('topic'.$key.'.name = :topic'.$key.' OR topic'.$key.'.id = :topicId'.$key)
@@ -268,8 +270,8 @@ class ApiFinancialSupportsController extends AbstractController
             }
         }
 
-        if ($request->get('excludeTopic') && is_array($request->get('excludeTopic')) && count($request->get('excludeTopic'))) {
-            $excludedTopics = $request->get('excludeTopic');
+        if ($this->queryParam($request, 'excludeTopic') && is_array($this->queryParam($request, 'excludeTopic')) && count($this->queryParam($request, 'excludeTopic'))) {
+            $excludedTopics = $this->queryParam($request, 'excludeTopic');
 
             $qb
                 ->leftJoin('p.topics', 'excludeTopic')
@@ -278,8 +280,8 @@ class ApiFinancialSupportsController extends AbstractController
                 ->setParameter('excludedTopics', $excludedTopics);
         }
 
-        if($request->get('instrument') && is_array($request->get('instrument')) && count($request->get('instrument'))) {
-            foreach($request->get('instrument') as $key => $instrument) {
+        if($this->queryParam($request, 'instrument') && is_array($this->queryParam($request, 'instrument')) && count($this->queryParam($request, 'instrument'))) {
+            foreach($this->queryParam($request, 'instrument') as $key => $instrument) {
                 $qb
                     ->leftJoin('p.instruments', 'instrument'.$key)
                     ->andWhere('instrument'.$key.'.name = :instrument'.$key.' OR instrument'.$key.'.id = :instrumentId'.$key)
@@ -289,8 +291,8 @@ class ApiFinancialSupportsController extends AbstractController
             }
         }
 
-        if ($request->get('excludeInstrument') && is_array($request->get('excludeInstrument')) && count($request->get('excludeInstrument'))) {
-            $excludedInstruments = $request->get('excludeInstrument');
+        if ($this->queryParam($request, 'excludeInstrument') && is_array($this->queryParam($request, 'excludeInstrument')) && count($this->queryParam($request, 'excludeInstrument'))) {
+            $excludedInstruments = $this->queryParam($request, 'excludeInstrument');
 
             $qb
                 ->leftJoin('p.instruments', 'excludeInstrument')
@@ -299,8 +301,8 @@ class ApiFinancialSupportsController extends AbstractController
                 ->setParameter('excludedInstruments', $excludedInstruments);
         }
 
-        if($request->get('geographicRegion') && is_array($request->get('geographicRegion')) && count($request->get('geographicRegion'))) {
-            foreach($request->get('geographicRegion') as $key => $geographicRegion) {
+        if($this->queryParam($request, 'geographicRegion') && is_array($this->queryParam($request, 'geographicRegion')) && count($this->queryParam($request, 'geographicRegion'))) {
+            foreach($this->queryParam($request, 'geographicRegion') as $key => $geographicRegion) {
                 $qb
                     ->leftJoin('p.geographicRegions', 'geographicRegion'.$key)
                     ->andWhere('geographicRegion'.$key.'.name = :geographicRegion'.$key.' OR geographicRegion'.$key.'.id = :geographicRegionId'.$key)
@@ -310,8 +312,8 @@ class ApiFinancialSupportsController extends AbstractController
             }
         }
 
-        if ($request->get('excludeGeographicRegion') && is_array($request->get('excludeGeographicRegion')) && count($request->get('excludeGeographicRegion'))) {
-            $excludedGeographicRegions = $request->get('excludeGeographicRegion');
+        if ($this->queryParam($request, 'excludeGeographicRegion') && is_array($this->queryParam($request, 'excludeGeographicRegion')) && count($this->queryParam($request, 'excludeGeographicRegion'))) {
+            $excludedGeographicRegions = $this->queryParam($request, 'excludeGeographicRegion');
 
             $qb
                 ->leftJoin('p.geographicRegions', 'excludeGeographicRegion')
@@ -320,8 +322,8 @@ class ApiFinancialSupportsController extends AbstractController
                 ->setParameter('excludedRegions', $excludedGeographicRegions);
         }
 
-        if($request->get('state') && is_array($request->get('state')) && count($request->get('state'))) {
-            foreach($request->get('state') as $key => $state) {
+        if($this->queryParam($request, 'state') && is_array($this->queryParam($request, 'state')) && count($this->queryParam($request, 'state'))) {
+            foreach($this->queryParam($request, 'state') as $key => $state) {
                 $qb
                     ->leftJoin('p.states', 'state'.$key)
                     ->andWhere('state'.$key.'.name = :state'.$key.' OR state'.$key.'.id = :stateId'.$key.' OR state'.$key.' IS NULL')
@@ -331,8 +333,8 @@ class ApiFinancialSupportsController extends AbstractController
             }
         }
 
-        if ($request->get('excludeState') && is_array($request->get('excludeState')) && count($request->get('excludeState'))) {
-            $excludedStates = $request->get('excludeState');
+        if ($this->queryParam($request, 'excludeState') && is_array($this->queryParam($request, 'excludeState')) && count($this->queryParam($request, 'excludeState'))) {
+            $excludedStates = $this->queryParam($request, 'excludeState');
 
             $qb
                 ->leftJoin('p.states', 'excludeState')
@@ -341,11 +343,11 @@ class ApiFinancialSupportsController extends AbstractController
                 ->setParameter('excludedStates', $excludedStates);
         }
 
-        if($request->get('status') && is_array($request->get('status')) && count($request->get('status'))) {
+        if($this->queryParam($request, 'status') && is_array($this->queryParam($request, 'status')) && count($this->queryParam($request, 'status'))) {
 
             $statusQuery = [];
 
-            foreach($request->get('status') as $key => $status) {
+            foreach($this->queryParam($request, 'status') as $key => $status) {
 
                 $statusQuery[] = 'p.isPublic = :isPublic'.$key;
 
@@ -360,9 +362,9 @@ class ApiFinancialSupportsController extends AbstractController
 
         }
 
-        if($request->get('orderBy') && is_array($request->get('orderBy')) && count($request->get('orderBy'))) {
+        if($this->queryParam($request, 'orderBy') && is_array($this->queryParam($request, 'orderBy')) && count($this->queryParam($request, 'orderBy'))) {
 
-            foreach($request->get('orderBy') as $key => $orderBy) {
+            foreach($this->queryParam($request, 'orderBy') as $key => $orderBy) {
 
                 if(!in_array($orderBy, ['id', 'createdAt', 'updatedAt', 'position'])) {
                     continue;
@@ -370,10 +372,10 @@ class ApiFinancialSupportsController extends AbstractController
 
                 $direction = 'ASC';
 
-                if($request->get('orderDirection') && is_array($request->get('orderDirection')) &&
-                    count($request->get('orderDirection')) && array_key_exists($key, $request->get('orderDirection')) &&
-                    in_array($request->get('orderDirection')[$key], ['ASC', 'DESC'])) {
-                    $direction = $request->get('orderDirection')[$key];
+                if($this->queryParam($request, 'orderDirection') && is_array($this->queryParam($request, 'orderDirection')) &&
+                    count($this->queryParam($request, 'orderDirection')) && array_key_exists($key, $this->queryParam($request, 'orderDirection')) &&
+                    in_array($this->queryParam($request, 'orderDirection')[$key], ['ASC', 'DESC'])) {
+                    $direction = $this->queryParam($request, 'orderDirection')[$key];
                 }
 
                 $qb
@@ -388,12 +390,12 @@ class ApiFinancialSupportsController extends AbstractController
             ;
         }
 
-        if($request->get('limit')) {
-            $qb->setMaxResults($request->get('limit'));
+        if($this->queryParam($request, 'limit')) {
+            $qb->setMaxResults($this->queryParam($request, 'limit'));
         }
 
-        if($request->get('offset')) {
-            $qb->setFirstResult($request->get('offset'));
+        if($this->queryParam($request, 'offset')) {
+            $qb->setFirstResult($this->queryParam($request, 'offset'));
         }
 
         $financialSupports = $qb->getQuery()->getResult();
@@ -417,7 +419,7 @@ class ApiFinancialSupportsController extends AbstractController
     public function find(Request $request, EntityManagerInterface $em, NormalizerInterface $normalizer): JsonResponse
     {
         $financialSupport = $em->getRepository(FinancialSupport::class)
-            ->find($request->get('id'));
+            ->find($request->attributes->get('id'));
 
         $result = $normalizer->normalize($financialSupport, null, [
             'groups' => ['id', 'financial_support'],
@@ -470,7 +472,7 @@ class ApiFinancialSupportsController extends AbstractController
                            FinancialSupportService $financialSupportService): JsonResponse
     {
         $financialSupport = $em->getRepository(FinancialSupport::class)
-            ->find($request->get('id'));
+            ->find($request->attributes->get('id'));
         
         $payload = json_decode($request->getContent(), true);
         
@@ -504,7 +506,7 @@ class ApiFinancialSupportsController extends AbstractController
                            FinancialSupportService $financialSupportService): JsonResponse
     {
         $financialSupport = $em->getRepository(FinancialSupport::class)
-            ->find($request->get('id'));
+            ->find($request->attributes->get('id'));
         
         $financialSupportService->deleteFinancialSupport($financialSupport);
         
@@ -522,7 +524,7 @@ class ApiFinancialSupportsController extends AbstractController
                                TranslatorInterface $translator): Response
     {
         $financialSupport = $em->getRepository(FinancialSupport::class)
-            ->find($request->get('id'));
+            ->find($request->attributes->get('id'));
 
         if(!$financialSupport) {
             throw $this->createNotFoundException();

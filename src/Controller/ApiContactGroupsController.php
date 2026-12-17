@@ -26,6 +26,8 @@ use App\Service\CommunitySubmissionService;
 #[Route(path: '/api/v1/contact-groups', name: 'api_contact_groups')]
 class ApiContactGroupsController extends AbstractController
 {
+    use QueryParameterTrait;
+
     public function __construct(
         private CommunitySubmissionService $submissionService
     ) {}
@@ -99,31 +101,31 @@ class ApiContactGroupsController extends AbstractController
             ->from(ContactGroup::class, 'c')
         ;
 
-        if($request->get('ids') && !is_array($request->get('ids'))) {
+        if($this->queryParam($request, 'ids') && !is_array($this->queryParam($request, 'ids'))) {
             $qb
                 ->andWhere('c.id IN (:ids)')
-                ->setParameter('ids', array_map('trim', explode(',', $request->get('ids'))))
+                ->setParameter('ids', array_map('trim', explode(',', $this->queryParam($request, 'ids'))))
             ;
         }
 
-        if($request->get('ids') && is_array($request->get('ids'))) {
+        if($this->queryParam($request, 'ids') && is_array($this->queryParam($request, 'ids'))) {
             $qb
                 ->andWhere('c.id IN (:ids)')
-                ->setParameter('ids', $request->get('ids'))
+                ->setParameter('ids', $this->queryParam($request, 'ids'))
             ;
         }
 
-        if($request->get('term')) {
+        if($this->queryParam($request, 'term')) {
             $qb
                 ->andWhere('(c.id LIKE :term OR c.name LIKE :term OR c.translations LIKE :term)')
-                ->setParameter('term', '%'.$request->get('term').'%');
+                ->setParameter('term', '%'.$this->queryParam($request, 'term').'%');
         }
 
-        if($request->get('status') && is_array($request->get('status')) && count($request->get('status'))) {
+        if($this->queryParam($request, 'status') && is_array($this->queryParam($request, 'status')) && count($this->queryParam($request, 'status'))) {
 
             $statusQuery = [];
 
-            foreach($request->get('status') as $key => $status) {
+            foreach($this->queryParam($request, 'status') as $key => $status) {
 
                 $statusQuery[] = 'c.isPublic = :isPublic'.$key;
 
@@ -138,17 +140,17 @@ class ApiContactGroupsController extends AbstractController
 
         }
 
-        if($request->get('limit')) {
-            $qb->setMaxResults($request->get('limit'));
+        if($this->queryParam($request, 'limit')) {
+            $qb->setMaxResults($this->queryParam($request, 'limit'));
         }
 
-        if($request->get('offset')) {
-            $qb->setFirstResult($request->get('offset'));
+        if($this->queryParam($request, 'offset')) {
+            $qb->setFirstResult($this->queryParam($request, 'offset'));
         }
 
-        if($request->get('orderBy') && is_array($request->get('orderBy')) && count($request->get('orderBy'))) {
+        if($this->queryParam($request, 'orderBy') && is_array($this->queryParam($request, 'orderBy')) && count($this->queryParam($request, 'orderBy'))) {
 
-            foreach($request->get('orderBy') as $key => $orderBy) {
+            foreach($this->queryParam($request, 'orderBy') as $key => $orderBy) {
 
                 if(!in_array($orderBy, ['id', 'createdAt', 'updatedAt', 'name', 'position'])) {
                     continue;
@@ -156,10 +158,10 @@ class ApiContactGroupsController extends AbstractController
 
                 $direction = 'ASC';
 
-                if($request->get('orderDirection') && is_array($request->get('orderDirection')) &&
-                    count($request->get('orderDirection')) && array_key_exists($key, $request->get('orderDirection')) &&
-                    in_array($request->get('orderDirection')[$key], ['ASC', 'DESC'])) {
-                    $direction = $request->get('orderDirection')[$key];
+                if($this->queryParam($request, 'orderDirection') && is_array($this->queryParam($request, 'orderDirection')) &&
+                    count($this->queryParam($request, 'orderDirection')) && array_key_exists($key, $this->queryParam($request, 'orderDirection')) &&
+                    in_array($this->queryParam($request, 'orderDirection')[$key], ['ASC', 'DESC'])) {
+                    $direction = $this->queryParam($request, 'orderDirection')[$key];
                 }
 
                 $qb
@@ -195,7 +197,7 @@ class ApiContactGroupsController extends AbstractController
     public function find(Request $request, EntityManagerInterface $em, NormalizerInterface $normalizer): JsonResponse
     {
         $contactGroup = $em->getRepository(ContactGroup::class)
-            ->find($request->get('id'));
+            ->find($request->attributes->get('id'));
 
         $result = $normalizer->normalize($contactGroup, null, [
             'groups' => ['id', 'contact_group'],
@@ -252,7 +254,7 @@ class ApiContactGroupsController extends AbstractController
                            NormalizerInterface $normalizer, ContactGroupService $contactGroupService): JsonResponse
     {
         $contactGroup = $em->getRepository(ContactGroup::class)
-            ->find($request->get('id'));
+            ->find($request->attributes->get('id'));
 
         $payload = json_decode($request->getContent(), true);
 
@@ -293,7 +295,7 @@ class ApiContactGroupsController extends AbstractController
                            NormalizerInterface $normalizer, ContactGroupService $contactGroupService): JsonResponse
     {
         $contactGroup = $em->getRepository(ContactGroup::class)
-            ->find($request->get('id'));
+            ->find($request->attributes->get('id'));
 
         $contactGroupService->deleteContactGroup($contactGroup);
 
@@ -346,7 +348,7 @@ class ApiContactGroupsController extends AbstractController
     #[OA\Tag(name: 'ContactGroups')]
     public function confirmOptIn(Request $request): Response
     {
-        $code = $request->get('code');
+        $code = $this->queryParam($request, 'code');
         
         $success = $this->submissionService->verifySubmission($code);
 

@@ -51,7 +51,7 @@ class ApiTopicsController extends AbstractController
     public function find(Request $request, EntityManagerInterface $em, NormalizerInterface $normalizer): JsonResponse
     {
         $topic = $em->getRepository(Topic::class)
-            ->find($request->get('id'));
+            ->find($request->attributes->get('id'));
 
         $result = $normalizer->normalize($topic, null, [
             'groups' => ['id', 'topic'],

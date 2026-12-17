@@ -45,7 +45,7 @@ class EmbedController extends AbstractController
     #[Route('/static/projects/{id}-{_locale}.html', name: 'static_project')]
     public function staticProject(Request $request, EntityManagerInterface $em): Response
     {
-        $project = $em->getRepository(Project::class)->find($request->get('id'));
+        $project = $em->getRepository(Project::class)->find($request->attributes->get('id'));
 
         if(!$project || !$project->getIsPublic()) {
             throw $this->createNotFoundException();
@@ -59,7 +59,7 @@ class EmbedController extends AbstractController
     #[Route('/static/projects/{id}-{_locale}/meta.html', name: 'static_project_meta')]
     public function staticProjectMeta(Request $request, EntityManagerInterface $em): Response
     {
-        $project = $em->getRepository(Project::class)->find($request->get('id'));
+        $project = $em->getRepository(Project::class)->find($request->attributes->get('id'));
 
         if(!$project || !$project->getIsPublic()) {
             throw $this->createNotFoundException();
@@ -119,7 +119,7 @@ class EmbedController extends AbstractController
     #[Route('/static/events/{id}-{_locale}.html', name: 'static_event')]
     public function staticEvent(Request $request, EntityManagerInterface $em): Response
     {
-        $event = $em->getRepository(Event::class)->find($request->get('id'));
+        $event = $em->getRepository(Event::class)->find($request->attributes->get('id'));
 
         if(!$event || !$event->getIsPublic()) {
             throw $this->createNotFoundException();
@@ -133,7 +133,7 @@ class EmbedController extends AbstractController
     #[Route('/static/events/{id}-{_locale}/meta.html', name: 'static_event_meta')]
     public function staticEventMeta(Request $request, EntityManagerInterface $em): Response
     {
-        $event = $em->getRepository(Event::class)->find($request->get('id'));
+        $event = $em->getRepository(Event::class)->find($request->attributes->get('id'));
 
         if(!$event || !$event->getIsPublic()) {
             throw $this->createNotFoundException();
@@ -193,7 +193,7 @@ class EmbedController extends AbstractController
     #[Route('/static/educations/{id}-{_locale}.html', name: 'static_education')]
     public function staticEducations(Request $request, EntityManagerInterface $em): Response
     {
-        $education = $em->getRepository(Education::class)->find($request->get('id'));
+        $education = $em->getRepository(Education::class)->find($request->attributes->get('id'));
 
         if(!$education || !$education->getIsPublic()) {
             throw $this->createNotFoundException();
@@ -207,7 +207,7 @@ class EmbedController extends AbstractController
     #[Route('/static/educations/{id}-{_locale}/meta.html', name: 'static_education_meta')]
     public function staticEducationMeta(Request $request, EntityManagerInterface $em): Response
     {
-        $education = $em->getRepository(Education::class)->find($request->get('id'));
+        $education = $em->getRepository(Education::class)->find($request->attributes->get('id'));
 
         if(!$education || !$education->getIsPublic()) {
             throw $this->createNotFoundException();
@@ -244,7 +244,7 @@ class EmbedController extends AbstractController
     #[Route('/static/jobs/{id}-{_locale}.html', name: 'static_job')]
     public function staticJobs(Request $request, EntityManagerInterface $em): Response
     {
-        $job = $em->getRepository(Job::class)->find($request->get('id'));
+        $job = $em->getRepository(Job::class)->find($request->attributes->get('id'));
 
         if(!$job || !$job->getIsPublic()) {
             throw $this->createNotFoundException();
@@ -258,7 +258,7 @@ class EmbedController extends AbstractController
     #[Route('/static/jobs/{id}-{_locale}/meta.html', name: 'static_job_meta')]
     public function staticJobMeta(Request $request, EntityManagerInterface $em): Response
     {
-        $job = $em->getRepository(Job::class)->find($request->get('id'));
+        $job = $em->getRepository(Job::class)->find($request->attributes->get('id'));
 
         if(!$job || !$job->getIsPublic()) {
             throw $this->createNotFoundException();
@@ -416,7 +416,7 @@ class EmbedController extends AbstractController
     #[Route('/static/financial-supports/{id}-{_locale}.html', name: 'static_financial-support')]
     public function staticFinancialSupports(Request $request, EntityManagerInterface $em): Response
     {
-        $financialSupport = $em->getRepository(FinancialSupport::class)->find($request->get('id'));
+        $financialSupport = $em->getRepository(FinancialSupport::class)->find($request->attributes->get('id'));
 
         if(!$financialSupport || !$financialSupport->getIsPublic()) {
             throw $this->createNotFoundException();
@@ -430,7 +430,7 @@ class EmbedController extends AbstractController
     #[Route('/static/financial-supports/{id}-{_locale}/meta.html', name: 'static_financial-support_meta')]
     public function staticFinancialSupportMeta(Request $request, EntityManagerInterface $em): Response
     {
-        $financialSupport = $em->getRepository(FinancialSupport::class)->find($request->get('id'));
+        $financialSupport = $em->getRepository(FinancialSupport::class)->find($request->attributes->get('id'));
 
         if(!$financialSupport || !$financialSupport->getIsPublic()) {
             throw $this->createNotFoundException();

@@ -107,7 +107,7 @@ class ApiInboxController extends AbstractController
     {
 
         $inboxItem = $em->getRepository(Inbox::class)
-            ->find($request->get('id'));
+            ->find($request->attributes->get('id'));
 
         $result = $normalizer->normalize($inboxItem, null, [
             'groups' => ['id', 'inbox'],
@@ -132,9 +132,9 @@ class ApiInboxController extends AbstractController
     public function delete(Request $request, EntityManagerInterface $em,
                            NormalizerInterface $normalizer): JsonResponse
     {
-        if($request->get('id')) {
+        if($request->attributes->get('id')) {
             $inboxItem = $em->getRepository(Inbox::class)
-            ->find($request->get('id'));
+            ->find($request->attributes->get('id'));
         
         $em->remove($inboxItem);
         $em->flush(); $this->json([]);

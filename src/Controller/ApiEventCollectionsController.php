@@ -55,7 +55,7 @@ class ApiEventCollectionsController extends AbstractController
                          NormalizerInterface $normalizer): JsonResponse
     {
         $eventCollection = $em->getRepository(EventCollection::class)
-            ->find($request->get('id'));
+            ->find($request->attributes->get('id'));
 
         $result = $normalizer->normalize($eventCollection, null, [
             'groups' => ['id', 'event_collection'],
@@ -108,7 +108,7 @@ class ApiEventCollectionsController extends AbstractController
                            EventCollectionService $eventCollectionService): JsonResponse
     {
         $eventCollection = $em->getRepository(EventCollection::class)
-            ->find($request->get('id'));
+            ->find($request->attributes->get('id'));
 
         $payload = json_decode($request->getContent(), true);
 
@@ -142,7 +142,7 @@ class ApiEventCollectionsController extends AbstractController
                            NormalizerInterface $normalizer, EventCollectionService $eventCollectionService): JsonResponse
     {
         $eventCollection = $em->getRepository(EventCollection::class)
-            ->find($request->get('id'));
+            ->find($request->attributes->get('id'));
 
         $eventCollectionService->deleteEventCollection($eventCollection);
 
@@ -171,7 +171,7 @@ class ApiEventCollectionsController extends AbstractController
     {
         $eventCollection = $em
             ->getRepository(EventCollection::class)
-            ->find($request->get('id'));
+            ->find($request->attributes->get('id'));
 
         if(!$eventCollection) {
             throw $this->createNotFoundException();

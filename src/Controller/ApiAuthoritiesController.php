@@ -51,7 +51,7 @@ class ApiAuthoritiesController extends AbstractController
     public function find(Request $request, EntityManagerInterface $em, NormalizerInterface $normalizer): JsonResponse
     {
         $authority = $em->getRepository(Authority::class)
-            ->find($request->get('id'));
+            ->find($request->attributes->get('id'));
 
         $result = $normalizer->normalize($authority, null, [
             'groups' => ['id', 'authority'],

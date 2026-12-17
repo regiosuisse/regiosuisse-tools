@@ -97,7 +97,7 @@ class ApiUsersController extends AbstractController
                          NormalizerInterface $normalizer): JsonResponse
     {
         $user = $em->getRepository(User::class)
-            ->find($request->get('id'));
+            ->find($request->attributes->get('id'));
 
         $result = $normalizer->normalize($user, null, [
             'groups' => ['id', 'user'],
@@ -150,7 +150,7 @@ class ApiUsersController extends AbstractController
                            NormalizerInterface $normalizer, UserService $userService): JsonResponse
     {
         $user = $em->getRepository(User::class)
-            ->find($request->get('id'));
+            ->find($request->attributes->get('id'));
 
         $payload = json_decode($request->getContent(), true);
 
@@ -184,7 +184,7 @@ class ApiUsersController extends AbstractController
                            NormalizerInterface $normalizer, UserService $userService): JsonResponse
     {
         $user = $em->getRepository(User::class)
-            ->find($request->get('id'));
+            ->find($request->attributes->get('id'));
 
         $userService->deleteUser($user);
 

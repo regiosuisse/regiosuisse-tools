@@ -51,7 +51,7 @@ class ApiCountriesController extends AbstractController
     public function find(Request $request, EntityManagerInterface $em, NormalizerInterface $normalizer): JsonResponse
     {
         $country = $em->getRepository(Country::class)
-            ->find($request->get('id'));
+            ->find($request->attributes->get('id'));
 
         $result = $normalizer->normalize($country, null, [
             'groups' => ['id', 'country'],

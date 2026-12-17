@@ -18,6 +18,8 @@ use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
 #[Route(path: '/api/v1/posts', name: 'api_posts_')]
 class ApiPostsController extends AbstractController
 {
+    use QueryParameterTrait;
+
     
     #[Route(path: '', name: 'index', methods: ['GET'])]
     #[OA\Parameter(
@@ -85,14 +87,14 @@ class ApiPostsController extends AbstractController
             $qb->andWhere('e.isPublic = TRUE');
         }
 
-        if($request->get('term')) {
+        if($this->queryParam($request, 'term')) {
             $qb
                 ->andWhere('(e.title LIKE :term OR e.description LIKE :term OR e.text LIKE :term OR e.translations LIKE :term)')
-                ->setParameter('term', '%'.$request->get('term').'%');
+                ->setParameter('term', '%'.$this->queryParam($request, 'term').'%');
         }
 
-        if($request->get('topic') && is_array($request->get('topic')) && count($request->get('topic'))) {
-            foreach($request->get('topic') as $key => $topic) {
+        if($this->queryParam($request, 'topic') && is_array($this->queryParam($request, 'topic')) && count($this->queryParam($request, 'topic'))) {
+            foreach($this->queryParam($request, 'topic') as $key => $topic) {
                 $qb
                     ->leftJoin('e.topics', 'topic'.$key)
                     ->andWhere('topic'.$key.'.name = :topic'.$key.' OR topic'.$key.'.id = :topicId'.$key)
@@ -102,17 +104,17 @@ class ApiPostsController extends AbstractController
             }
         }
 
-        if($request->get('limit')) {
-            $qb->setMaxResults($request->get('limit'));
+        if($this->queryParam($request, 'limit')) {
+            $qb->setMaxResults($this->queryParam($request, 'limit'));
         }
 
-        if($request->get('offset')) {
-            $qb->setFirstResult($request->get('offset'));
+        if($this->queryParam($request, 'offset')) {
+            $qb->setFirstResult($this->queryParam($request, 'offset'));
         }
 
-        if($request->get('orderBy') && is_array($request->get('orderBy')) && count($request->get('orderBy'))) {
+        if($this->queryParam($request, 'orderBy') && is_array($this->queryParam($request, 'orderBy')) && count($this->queryParam($request, 'orderBy'))) {
 
-            foreach($request->get('orderBy') as $key => $orderBy) {
+            foreach($this->queryParam($request, 'orderBy') as $key => $orderBy) {
 
                 if(!in_array($orderBy, ['id', 'createdAt', 'updatedAt'])) {
                     continue;
@@ -120,10 +122,10 @@ class ApiPostsController extends AbstractController
 
                 $direction = 'ASC';
 
-                if($request->get('orderDirection') && is_array($request->get('orderDirection')) &&
-                    count($request->get('orderDirection')) && array_key_exists($key, $request->get('orderDirection')) &&
-                    in_array($request->get('orderDirection')[$key], ['ASC', 'DESC'])) {
-                    $direction = $request->get('orderDirection')[$key];
+                if($this->queryParam($request, 'orderDirection') && is_array($this->queryParam($request, 'orderDirection')) &&
+                    count($this->queryParam($request, 'orderDirection')) && array_key_exists($key, $this->queryParam($request, 'orderDirection')) &&
+                    in_array($this->queryParam($request, 'orderDirection')[$key], ['ASC', 'DESC'])) {
+                    $direction = $this->queryParam($request, 'orderDirection')[$key];
                 }
 
                 $qb
@@ -161,7 +163,7 @@ class ApiPostsController extends AbstractController
                          NormalizerInterface $normalizer): JsonResponse
     {
         $post = $em->getRepository(Post::class)
-            ->find($request->get('id'));
+            ->find($request->attributes->get('id'));
 
         $result = $normalizer->normalize($post, null, [
             'groups' => ['id', 'post', 'topic'],
@@ -214,7 +216,7 @@ class ApiPostsController extends AbstractController
                            NormalizerInterface $normalizer, PostService $postService): JsonResponse
     {
         $post = $em->getRepository(Post::class)
-            ->find($request->get('id'));
+            ->find($request->attributes->get('id'));
 
         $payload = json_decode($request->getContent(), true);
 
@@ -248,7 +250,7 @@ class ApiPostsController extends AbstractController
                            NormalizerInterface $normalizer, PostService $postService): JsonResponse
     {
         $post = $em->getRepository(Post::class)
-            ->find($request->get('id'));
+            ->find($request->attributes->get('id'));
 
         $postService->deletePost($post);
 

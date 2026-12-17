@@ -18,6 +18,8 @@ use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
 #[Route(path: '/api/v1/employments', name: 'api_employments_')]
 class ApiEmploymentsController extends AbstractController
 {
+    use QueryParameterTrait;
+
     
     #[Route(path: '', name: 'index', methods: ['GET'])]
     #[OA\Parameter(
@@ -81,37 +83,37 @@ class ApiEmploymentsController extends AbstractController
             ->from(Employment::class, 'e')
         ;
 
-        if($request->get('ids') && !is_array($request->get('ids'))) {
+        if($this->queryParam($request, 'ids') && !is_array($this->queryParam($request, 'ids'))) {
             $qb
                 ->andWhere('e.id IN (:ids)')
-                ->setParameter('ids', array_map('trim', explode(',', $request->get('ids'))))
+                ->setParameter('ids', array_map('trim', explode(',', $this->queryParam($request, 'ids'))))
             ;
         }
 
-        if($request->get('ids') && is_array($request->get('ids'))) {
+        if($this->queryParam($request, 'ids') && is_array($this->queryParam($request, 'ids'))) {
             $qb
                 ->andWhere('e.id IN (:ids)')
-                ->setParameter('ids', $request->get('ids'))
+                ->setParameter('ids', $this->queryParam($request, 'ids'))
             ;
         }
 
-        if($request->get('term')) {
+        if($this->queryParam($request, 'term')) {
             $qb
                 ->andWhere('(e.role LIKE :term)')
-                ->setParameter('term', '%'.$request->get('term').'%');
+                ->setParameter('term', '%'.$this->queryParam($request, 'term').'%');
         }
 
-        if($request->get('limit')) {
-            $qb->setMaxResults($request->get('limit'));
+        if($this->queryParam($request, 'limit')) {
+            $qb->setMaxResults($this->queryParam($request, 'limit'));
         }
 
-        if($request->get('offset')) {
-            $qb->setFirstResult($request->get('offset'));
+        if($this->queryParam($request, 'offset')) {
+            $qb->setFirstResult($this->queryParam($request, 'offset'));
         }
 
-        if($request->get('orderBy') && is_array($request->get('orderBy')) && count($request->get('orderBy'))) {
+        if($this->queryParam($request, 'orderBy') && is_array($this->queryParam($request, 'orderBy')) && count($this->queryParam($request, 'orderBy'))) {
 
-            foreach($request->get('orderBy') as $key => $orderBy) {
+            foreach($this->queryParam($request, 'orderBy') as $key => $orderBy) {
 
                 if(!in_array($orderBy, ['id', 'createdAt', 'updatedAt'])) {
                     continue;
@@ -119,10 +121,10 @@ class ApiEmploymentsController extends AbstractController
 
                 $direction = 'ASC';
 
-                if($request->get('orderDirection') && is_array($request->get('orderDirection')) &&
-                    count($request->get('orderDirection')) && array_key_exists($key, $request->get('orderDirection')) &&
-                    in_array($request->get('orderDirection')[$key], ['ASC', 'DESC'])) {
-                    $direction = $request->get('orderDirection')[$key];
+                if($this->queryParam($request, 'orderDirection') && is_array($this->queryParam($request, 'orderDirection')) &&
+                    count($this->queryParam($request, 'orderDirection')) && array_key_exists($key, $this->queryParam($request, 'orderDirection')) &&
+                    in_array($this->queryParam($request, 'orderDirection')[$key], ['ASC', 'DESC'])) {
+                    $direction = $this->queryParam($request, 'orderDirection')[$key];
                 }
 
                 $qb
@@ -159,7 +161,7 @@ class ApiEmploymentsController extends AbstractController
                          NormalizerInterface $normalizer): JsonResponse
     {
         $employment = $em->getRepository(Employment::class)
-            ->find($request->get('id'));
+            ->find($request->attributes->get('id'));
 
         $result = $normalizer->normalize($employment, null, [
             'groups' => ['id', 'employment'],
@@ -212,7 +214,7 @@ class ApiEmploymentsController extends AbstractController
                            NormalizerInterface $normalizer, EmploymentService $employmentService): JsonResponse
     {
         $employment = $em->getRepository(Employment::class)
-            ->find($request->get('id'));
+            ->find($request->attributes->get('id'));
 
         $payload = json_decode($request->getContent(), true);
 
@@ -246,7 +248,7 @@ class ApiEmploymentsController extends AbstractController
                            NormalizerInterface $normalizer, EmploymentService $employmentService): JsonResponse
     {
         $employment = $em->getRepository(Employment::class)
-            ->find($request->get('id'));
+            ->find($request->attributes->get('id'));
 
         $employmentService->deleteEmployment($employment);
 

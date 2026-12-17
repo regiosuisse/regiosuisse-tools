@@ -24,6 +24,8 @@ use App\Entity\CommunitySubmission;
 #[Route(path: '/api/v1/jobs', name: 'api_jobs')]
 class ApiJobsController extends AbstractController
 {
+    use QueryParameterTrait;
+
     public function __construct(
         private JobService $jobService,
         private CommunitySubmissionService $submissionService
@@ -109,28 +111,28 @@ class ApiJobsController extends AbstractController
             $qb->andWhere('e.isPublic = TRUE');
         }
 
-        if($request->get('term')) {
+        if($this->queryParam($request, 'term')) {
             $qb
                 ->andWhere('(e.name LIKE :term OR e.description LIKE :term OR e.translations LIKE :term)')
-                ->setParameter('term', '%'.$request->get('term').'%');
+                ->setParameter('term', '%'.$this->queryParam($request, 'term').'%');
         }
         
-        if($request->get('archive')) {
+        if($this->queryParam($request, 'archive')) {
             $qb
                 ->andWhere('e.applicationDeadline < :applicationDeadline')
                 ->setParameter('applicationDeadline', new \DateTime(), Types::DATETIME_MUTABLE)
             ;
         }
 
-        if($request->get('archive') === '0') {
+        if($this->queryParam($request, 'archive') === '0') {
             $qb
                 ->andWhere('(e.applicationDeadline IS NULL OR e.applicationDeadline >= :applicationDeadline)')
                 ->setParameter('applicationDeadline', new \DateTime(), Types::DATETIME_MUTABLE)
             ;
         }
 
-        if($request->get('location') && is_array($request->get('location')) && count($request->get('location'))) {
-            foreach($request->get('location') as $key => $location) {
+        if($this->queryParam($request, 'location') && is_array($this->queryParam($request, 'location')) && count($this->queryParam($request, 'location'))) {
+            foreach($this->queryParam($request, 'location') as $key => $location) {
                 $qb
                     ->leftJoin('e.locations', 'location'.$key)
                     ->andWhere('location'.$key.'.name = :location'.$key.' OR location'.$key.'.id = :locationId'.$key)
@@ -140,8 +142,8 @@ class ApiJobsController extends AbstractController
             }
         }
 
-        if($request->get('stint') && is_array($request->get('stint')) && count($request->get('stint'))) {
-            foreach($request->get('stint') as $key => $stint) {
+        if($this->queryParam($request, 'stint') && is_array($this->queryParam($request, 'stint')) && count($this->queryParam($request, 'stint'))) {
+            foreach($this->queryParam($request, 'stint') as $key => $stint) {
                 $qb
                     ->leftJoin('e.stints', 'stint'.$key)
                     ->andWhere('stint'.$key.'.name = :stint'.$key.' OR stint'.$key.'.id = :stintId'.$key)
@@ -151,17 +153,17 @@ class ApiJobsController extends AbstractController
             }
         }
 
-        if($request->get('limit')) {
-            $qb->setMaxResults($request->get('limit'));
+        if($this->queryParam($request, 'limit')) {
+            $qb->setMaxResults($this->queryParam($request, 'limit'));
         }
 
-        if($request->get('offset')) {
-            $qb->setFirstResult($request->get('offset'));
+        if($this->queryParam($request, 'offset')) {
+            $qb->setFirstResult($this->queryParam($request, 'offset'));
         }
 
-        if($request->get('orderBy') && is_array($request->get('orderBy')) && count($request->get('orderBy'))) {
+        if($this->queryParam($request, 'orderBy') && is_array($this->queryParam($request, 'orderBy')) && count($this->queryParam($request, 'orderBy'))) {
 
-            foreach($request->get('orderBy') as $key => $orderBy) {
+            foreach($this->queryParam($request, 'orderBy') as $key => $orderBy) {
 
                 if(!in_array($orderBy, ['id', 'createdAt', 'updatedAt', 'applicationDeadline'])) {
                     continue;
@@ -169,10 +171,10 @@ class ApiJobsController extends AbstractController
 
                 $direction = 'ASC';
 
-                if($request->get('orderDirection') && is_array($request->get('orderDirection')) &&
-                    count($request->get('orderDirection')) && array_key_exists($key, $request->get('orderDirection')) &&
-                    in_array($request->get('orderDirection')[$key], ['ASC', 'DESC'])) {
-                    $direction = $request->get('orderDirection')[$key];
+                if($this->queryParam($request, 'orderDirection') && is_array($this->queryParam($request, 'orderDirection')) &&
+                    count($this->queryParam($request, 'orderDirection')) && array_key_exists($key, $this->queryParam($request, 'orderDirection')) &&
+                    in_array($this->queryParam($request, 'orderDirection')[$key], ['ASC', 'DESC'])) {
+                    $direction = $this->queryParam($request, 'orderDirection')[$key];
                 }
 
                 $qb
@@ -209,7 +211,7 @@ class ApiJobsController extends AbstractController
                          NormalizerInterface $normalizer): JsonResponse
     {
         $job = $em->getRepository(Job::class)
-            ->find($request->get('id'));
+            ->find($request->attributes->get('id'));
 
         $result = $normalizer->normalize($job, null, [
             'groups' => ['id', 'job', 'location'],
@@ -262,7 +264,7 @@ class ApiJobsController extends AbstractController
                            NormalizerInterface $normalizer, JobService $jobService): JsonResponse
     {
         $job = $em->getRepository(Job::class)
-            ->find($request->get('id'));
+            ->find($request->attributes->get('id'));
 
         $payload = json_decode($request->getContent(), true);
 
@@ -296,7 +298,7 @@ class ApiJobsController extends AbstractController
                            NormalizerInterface $normalizer, JobService $jobService): JsonResponse
     {
         $job = $em->getRepository(Job::class)
-            ->find($request->get('id'));
+            ->find($request->attributes->get('id'));
 
         $jobService->deleteJob($job);
 

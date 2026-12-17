@@ -51,7 +51,7 @@ class ApiTagsController extends AbstractController
     public function find(Request $request, EntityManagerInterface $em, NormalizerInterface $normalizer): JsonResponse
     {
         $tag = $em->getRepository(Tag::class)
-            ->find($request->get('id'));
+            ->find($request->attributes->get('id'));
 
         $result = $normalizer->normalize($tag, null, [
             'groups' => ['id', 'tag'],

@@ -34,6 +34,8 @@ use App\Entity\CommunitySubmission;
 #[Route(path: '/api/v1/events', name: 'api_events_')]
 class ApiEventsController extends AbstractController
 {
+    use QueryParameterTrait;
+
     public function __construct(
         private EventService $eventService,
         private CommunitySubmissionService $submissionService
@@ -133,27 +135,27 @@ class ApiEventsController extends AbstractController
             $qb->andWhere('e.isPublic = TRUE');
         }
 
-        if($request->get('term')) {
+        if($this->queryParam($request, 'term')) {
             $qb
                 ->andWhere('(e.title LIKE :term OR e.description LIKE :term OR e.text LIKE :term OR e.translations LIKE :term)')
-                ->setParameter('term', '%'.$request->get('term').'%');
+                ->setParameter('term', '%'.$this->queryParam($request, 'term').'%');
         }
 
-        if($request->get('type') && !is_array($request->get('type'))) {
+        if($this->queryParam($request, 'type') && !is_array($this->queryParam($request, 'type'))) {
             $qb
                 ->andWhere('e.type = :type')
-                ->setParameter('type', $request->get('type'))
+                ->setParameter('type', $this->queryParam($request, 'type'))
             ;
         }
 
-        if($request->get('type') && is_array($request->get('type'))) {
+        if($this->queryParam($request, 'type') && is_array($this->queryParam($request, 'type'))) {
             $qb
                 ->andWhere('e.type IN (:types)')
-                ->setParameter('types', $request->get('type'))
+                ->setParameter('types', $this->queryParam($request, 'type'))
             ;
         }
 
-        if($request->get('archive')) {
+        if($this->queryParam($request, 'archive')) {
             $qb
                 ->andWhere('e.endDate < :endDate')
                 ->setParameter('endDate', new \DateTime(), Types::DATETIME_MUTABLE)
@@ -161,7 +163,7 @@ class ApiEventsController extends AbstractController
             ;
         }
 
-        if($request->get('archive') === '0') {
+        if($this->queryParam($request, 'archive') === '0') {
             $qb
                 ->andWhere('e.endDate >= :endDate')
                 ->setParameter('endDate', new \DateTime(), Types::DATETIME_MUTABLE)
@@ -169,8 +171,8 @@ class ApiEventsController extends AbstractController
             ;
         }
 
-        if($request->get('language') && is_array($request->get('language')) && count($request->get('language'))) {
-            foreach($request->get('language') as $key => $language) {
+        if($this->queryParam($request, 'language') && is_array($this->queryParam($request, 'language')) && count($this->queryParam($request, 'language'))) {
+            foreach($this->queryParam($request, 'language') as $key => $language) {
                 $qb
                     ->leftJoin('e.languages', 'language'.$key)
                     ->andWhere('language'.$key.'.name = :language'.$key.' OR language'.$key.'.id = :languageId'.$key)
@@ -180,8 +182,8 @@ class ApiEventsController extends AbstractController
             }
         }
 
-        if($request->get('location') && is_array($request->get('location')) && count($request->get('location'))) {
-            foreach($request->get('location') as $key => $location) {
+        if($this->queryParam($request, 'location') && is_array($this->queryParam($request, 'location')) && count($this->queryParam($request, 'location'))) {
+            foreach($this->queryParam($request, 'location') as $key => $location) {
                 $qb
                     ->leftJoin('e.locations', 'location'.$key)
                     ->andWhere('location'.$key.'.name = :location'.$key.' OR location'.$key.'.id = :locationId'.$key)
@@ -191,9 +193,9 @@ class ApiEventsController extends AbstractController
             }
         }
 
-        if($request->get('topic') && is_array($request->get('topic')) && count($request->get('topic'))) {
+        if($this->queryParam($request, 'topic') && is_array($this->queryParam($request, 'topic')) && count($this->queryParam($request, 'topic'))) {
 
-            foreach($request->get('topic') as $key => $topic) {
+            foreach($this->queryParam($request, 'topic') as $key => $topic) {
 
                 $qb
                     ->leftJoin('e.topics', 'topic'.$key)
@@ -206,17 +208,17 @@ class ApiEventsController extends AbstractController
 
         }
 
-        if($request->get('limit')) {
-            $qb->setMaxResults($request->get('limit'));
+        if($this->queryParam($request, 'limit')) {
+            $qb->setMaxResults($this->queryParam($request, 'limit'));
         }
 
-        if($request->get('offset')) {
-            $qb->setFirstResult($request->get('offset'));
+        if($this->queryParam($request, 'offset')) {
+            $qb->setFirstResult($this->queryParam($request, 'offset'));
         }
 
-        if($request->get('orderBy') && is_array($request->get('orderBy')) && count($request->get('orderBy'))) {
+        if($this->queryParam($request, 'orderBy') && is_array($this->queryParam($request, 'orderBy')) && count($this->queryParam($request, 'orderBy'))) {
 
-            foreach($request->get('orderBy') as $key => $orderBy) {
+            foreach($this->queryParam($request, 'orderBy') as $key => $orderBy) {
 
                 if(!in_array($orderBy, ['id', 'createdAt', 'updatedAt', 'startDate', 'endDate'])) {
                     continue;
@@ -224,10 +226,10 @@ class ApiEventsController extends AbstractController
 
                 $direction = 'ASC';
 
-                if($request->get('orderDirection') && is_array($request->get('orderDirection')) &&
-                    count($request->get('orderDirection')) && array_key_exists($key, $request->get('orderDirection')) &&
-                    in_array($request->get('orderDirection')[$key], ['ASC', 'DESC'])) {
-                    $direction = $request->get('orderDirection')[$key];
+                if($this->queryParam($request, 'orderDirection') && is_array($this->queryParam($request, 'orderDirection')) &&
+                    count($this->queryParam($request, 'orderDirection')) && array_key_exists($key, $this->queryParam($request, 'orderDirection')) &&
+                    in_array($this->queryParam($request, 'orderDirection')[$key], ['ASC', 'DESC'])) {
+                    $direction = $this->queryParam($request, 'orderDirection')[$key];
                 }
 
                 $qb
@@ -264,7 +266,7 @@ class ApiEventsController extends AbstractController
                          NormalizerInterface $normalizer): JsonResponse
     {
         $event = $em->getRepository(Event::class)
-            ->find($request->get('id'));
+            ->find($request->attributes->get('id'));
 
         $result = $normalizer->normalize($event, null, [
             'groups' => ['id', 'event', 'topic', 'language', 'location'],
@@ -317,7 +319,7 @@ class ApiEventsController extends AbstractController
                            NormalizerInterface $normalizer, EventService $eventService): JsonResponse
     {
         $event = $em->getRepository(Event::class)
-            ->find($request->get('id'));
+            ->find($request->attributes->get('id'));
 
         $payload = json_decode($request->getContent(), true);
 
@@ -351,7 +353,7 @@ class ApiEventsController extends AbstractController
                            NormalizerInterface $normalizer, EventService $eventService): JsonResponse
     {
         $event = $em->getRepository(Event::class)
-            ->find($request->get('id'));
+            ->find($request->attributes->get('id'));
 
         $eventService->deleteEvent($event);
 
@@ -372,7 +374,7 @@ class ApiEventsController extends AbstractController
     {
         $event = $em
             ->getRepository(Event::class)
-            ->find($request->get('id'));
+            ->find($request->attributes->get('id'));
 
         if(!$event) {
             throw $this->createNotFoundException();
@@ -396,7 +398,7 @@ class ApiEventsController extends AbstractController
                                TranslatorInterface $translator): Response
     {
         $event = $em->getRepository(Event::class)
-            ->find($request->get('id'));
+            ->find($request->attributes->get('id'));
 
         if(!$event) {
             throw $this->createNotFoundException();
@@ -493,7 +495,7 @@ class ApiEventsController extends AbstractController
         /** @var Event $event */
         $event = $em
             ->getRepository(Event::class)
-            ->find($request->get('id'));
+            ->find($request->attributes->get('id'));
 
         if(!$event || (!$event->getIsPublic() && !$this->isGranted('ROLE_ADMIN'))) {
             throw $this->createNotFoundException();

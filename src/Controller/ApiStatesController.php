@@ -51,7 +51,7 @@ class ApiStatesController extends AbstractController
     public function find(Request $request, EntityManagerInterface $em, NormalizerInterface $normalizer): JsonResponse
     {
         $state = $em->getRepository(State::class)
-            ->find($request->get('id'));
+            ->find($request->attributes->get('id'));
 
         $result = $normalizer->normalize($state, null, [
             'groups' => ['id', 'state'],

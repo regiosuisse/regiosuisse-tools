@@ -51,7 +51,7 @@ class ApiEducationTypesController extends AbstractController
     public function find(Request $request, EntityManagerInterface $em, NormalizerInterface $normalizer): JsonResponse
     {
         $educationType = $em->getRepository(EducationType::class)
-            ->find($request->get('id'));
+            ->find($request->attributes->get('id'));
 
         $result = $normalizer->normalize($educationType, null, [
             'groups' => ['id', 'education_type'],

@@ -51,7 +51,7 @@ class ApiInstrumentsController extends AbstractController
     public function find(Request $request, EntityManagerInterface $em, NormalizerInterface $normalizer): JsonResponse
     {
         $instrument = $em->getRepository(Instrument::class)
-            ->find($request->get('id'));
+            ->find($request->attributes->get('id'));
 
         $result = $normalizer->normalize($instrument, null, [
             'groups' => ['id', 'instrument'],

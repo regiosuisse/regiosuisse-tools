@@ -52,7 +52,7 @@ class ApiInteractiveGraphicsController extends AbstractController
     public function find(Request $request, EntityManagerInterface $em, NormalizerInterface $normalizer): JsonResponse
     {
         $interactiveGraphic = $em->getRepository(InteractiveGraphic::class)
-            ->find($request->get('id'));
+            ->find($request->attributes->get('id'));
 
         $result = $normalizer->normalize($interactiveGraphic, null, [
             'groups' => ['id', 'interactive_graphic'],
@@ -105,7 +105,7 @@ class ApiInteractiveGraphicsController extends AbstractController
                            InteractiveGraphicService $interactiveGraphicService): JsonResponse
     {
         $interactiveGraphic = $em->getRepository(InteractiveGraphic::class)
-            ->find($request->get('id'));
+            ->find($request->attributes->get('id'));
 
         $payload = json_decode($request->getContent(), true);
 
@@ -139,7 +139,7 @@ class ApiInteractiveGraphicsController extends AbstractController
                            InteractiveGraphicService $interactiveGraphicService): JsonResponse
     {
         $interactiveGraphic = $em->getRepository(InteractiveGraphic::class)
-            ->find($request->get('id'));
+            ->find($request->attributes->get('id'));
 
         $interactiveGraphicService->deleteInteractiveGraphic($interactiveGraphic);
 
@@ -159,7 +159,7 @@ class ApiInteractiveGraphicsController extends AbstractController
     {
         $interactiveGraphic = $em
             ->getRepository(InteractiveGraphic::class)
-            ->find($request->get('id'));
+            ->find($request->attributes->get('id'));
 
         if(!$interactiveGraphic) {
             throw $this->createNotFoundException();

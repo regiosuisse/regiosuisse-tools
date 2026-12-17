@@ -51,7 +51,7 @@ class ApiProjectTypesController extends AbstractController
     public function find(Request $request, EntityManagerInterface $em, NormalizerInterface $normalizer): JsonResponse
     {
         $projectType = $em->getRepository(ProjectType::class)
-            ->find($request->get('id'));
+            ->find($request->attributes->get('id'));
 
         $result = $normalizer->normalize($projectType, null, [
             'groups' => ['id', 'project_type'],

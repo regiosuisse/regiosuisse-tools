@@ -30,6 +30,8 @@ use Symfony\Contracts\Cache\ItemInterface;
 #[Route(path: '/api/v1/regions', name: 'api_regions_')]
 class ApiRegionsController extends AbstractController
 {
+    use QueryParameterTrait;
+
     
     #[Route(path: '', name: 'index', methods: ['GET'])]
     #[OA\Parameter(
@@ -93,17 +95,17 @@ class ApiRegionsController extends AbstractController
             ->from(Region::class, 'r')
         ;
 
-        if($request->get('term')) {
+        if($this->queryParam($request, 'term')) {
             $qb
                 ->andWhere('(r.name LIKE :term OR r.translations LIKE :term)')
-                ->setParameter('term', '%'.$request->get('term').'%');
+                ->setParameter('term', '%'.$this->queryParam($request, 'term').'%');
         }
 
-        if($request->get('type') && is_array($request->get('type')) && count($request->get('type'))) {
+        if($this->queryParam($request, 'type') && is_array($this->queryParam($request, 'type')) && count($this->queryParam($request, 'type'))) {
 
             $typeQuery = [];
 
-            foreach($request->get('type') as $key => $type) {
+            foreach($this->queryParam($request, 'type') as $key => $type) {
 
                 $typeQuery[] = 'r.type = :type'.$key;
 
@@ -118,17 +120,17 @@ class ApiRegionsController extends AbstractController
 
         }
 
-        if($request->get('limit')) {
-            $qb->setMaxResults($request->get('limit'));
+        if($this->queryParam($request, 'limit')) {
+            $qb->setMaxResults($this->queryParam($request, 'limit'));
         }
 
-        if($request->get('offset')) {
-            $qb->setFirstResult($request->get('offset'));
+        if($this->queryParam($request, 'offset')) {
+            $qb->setFirstResult($this->queryParam($request, 'offset'));
         }
 
-        if($request->get('orderBy') && is_array($request->get('orderBy')) && count($request->get('orderBy'))) {
+        if($this->queryParam($request, 'orderBy') && is_array($this->queryParam($request, 'orderBy')) && count($this->queryParam($request, 'orderBy'))) {
 
-            foreach($request->get('orderBy') as $key => $orderBy) {
+            foreach($this->queryParam($request, 'orderBy') as $key => $orderBy) {
 
                 if(!in_array($orderBy, ['id', 'createdAt', 'updatedAt'])) {
                     continue;
@@ -136,10 +138,10 @@ class ApiRegionsController extends AbstractController
 
                 $direction = 'ASC';
 
-                if($request->get('orderDirection') && is_array($request->get('orderDirection')) &&
-                    count($request->get('orderDirection')) && array_key_exists($key, $request->get('orderDirection')) &&
-                    in_array($request->get('orderDirection')[$key], ['ASC', 'DESC'])) {
-                    $direction = $request->get('orderDirection')[$key];
+                if($this->queryParam($request, 'orderDirection') && is_array($this->queryParam($request, 'orderDirection')) &&
+                    count($this->queryParam($request, 'orderDirection')) && array_key_exists($key, $this->queryParam($request, 'orderDirection')) &&
+                    in_array($this->queryParam($request, 'orderDirection')[$key], ['ASC', 'DESC'])) {
+                    $direction = $this->queryParam($request, 'orderDirection')[$key];
                 }
 
                 $qb
@@ -176,7 +178,7 @@ class ApiRegionsController extends AbstractController
                          NormalizerInterface $normalizer): JsonResponse
     {
         $region = $em->getRepository(Region::class)
-            ->find($request->get('id'));
+            ->find($request->attributes->get('id'));
 
         $result = $normalizer->normalize($region, null, [
             'groups' => ['id', 'region', 'region_type', 'language', 'location'],
@@ -238,7 +240,7 @@ class ApiRegionsController extends AbstractController
     {
 
         $region = $em->getRepository(Region::class)
-            ->find($request->get('id'));
+            ->find($request->attributes->get('id'));
 
         $payload = json_decode($request->getContent(), true);
 
@@ -280,7 +282,7 @@ class ApiRegionsController extends AbstractController
     {
 
         $region = $em->getRepository(Region::class)
-            ->find($request->get('id'));
+            ->find($request->attributes->get('id'));
 
         $regionService->deleteRegion($region);
 
@@ -342,7 +344,7 @@ class ApiRegionsController extends AbstractController
     public function regionsGeojson(Request $request, EntityManagerInterface $em,
                          NormalizerInterface $normalizer, CacheInterface $cache, string $nodeJs): JsonResponse
     {
-        $geojson = $cache->get('regions.geojson.'.md5($request->get('type')).'.'.$request->getLocale(), function (ItemInterface $item) use ($cache, $em, $request, $normalizer, $nodeJs) {
+        $geojson = $cache->get('regions.geojson.'.md5($request->attributes->get('type')).'.'.$request->getLocale(), function (ItemInterface $item) use ($cache, $em, $request, $normalizer, $nodeJs) {
 
             $item->expiresAt(new \DateTime('+720 days'));
 
@@ -356,7 +358,7 @@ class ApiRegionsController extends AbstractController
 
             $regions = $em->getRepository(Region::class)
                 ->findBy([
-                    'type' => $request->get('type'),
+                    'type' => $request->attributes->get('type'),
                     'isPublic' => true,
                 ]);
 

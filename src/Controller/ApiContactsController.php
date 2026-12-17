@@ -34,6 +34,8 @@ use App\Entity\Topic;
 #[Route(path: '/api/v1/contacts', name: 'api_contacts_')]
 class ApiContactsController extends AbstractController
 {
+    use QueryParameterTrait;
+
     #[Route(path: '', name: 'index', methods: ['GET'])]
     #[OA\Parameter(
         name: 'ids[]',
@@ -144,31 +146,31 @@ class ApiContactsController extends AbstractController
             $qb->andWhere('c.isPublic = TRUE');
         }
 
-        if ($request->get('ids') && !is_array($request->get('ids'))) {
+        if ($this->queryParam($request, 'ids') && !is_array($this->queryParam($request, 'ids'))) {
             $qb
                 ->andWhere('c.id IN (:ids)')
-                ->setParameter('ids', array_map('trim', explode(',', $request->get('ids'))))
+                ->setParameter('ids', array_map('trim', explode(',', $this->queryParam($request, 'ids'))))
             ;
         }
 
-        if ($request->get('ids') && is_array($request->get('ids'))) {
+        if ($this->queryParam($request, 'ids') && is_array($this->queryParam($request, 'ids'))) {
             $qb
                 ->andWhere('c.id IN (:ids)')
-                ->setParameter('ids', $request->get('ids'))
+                ->setParameter('ids', $this->queryParam($request, 'ids'))
             ;
         }
 
-        if ($request->get('term')) {
+        if ($this->queryParam($request, 'term')) {
             $qb
                 ->andWhere('(c.id LIKE :term OR c.companyName LIKE :term OR c.firstName LIKE :term OR c.lastName LIKE :term OR c.translations LIKE :term OR c.gender LIKE :term OR c.street LIKE :term OR c.zipCode LIKE :term OR c.city LIKE :term OR c.email LIKE :term OR c.phone LIKE :term OR c.linkedIn LIKE :term OR c.website LIKE :term OR c.description LIKE :term)')
-                ->setParameter('term', '%' . $request->get('term') . '%');
+                ->setParameter('term', '%' . $this->queryParam($request, 'term') . '%');
         }
 
-        if ($request->get('type') && is_array($request->get('type')) && count($request->get('type'))) {
+        if ($this->queryParam($request, 'type') && is_array($this->queryParam($request, 'type')) && count($this->queryParam($request, 'type'))) {
 
             $typeQuery = [];
 
-            foreach ($request->get('type') as $key => $type) {
+            foreach ($this->queryParam($request, 'type') as $key => $type) {
 
                 $typeQuery[] = 'c.type = :type' . $key;
 
@@ -180,11 +182,11 @@ class ApiContactsController extends AbstractController
                 ->andWhere(implode(' OR ', $typeQuery));
         }
 
-        if ($request->get('status') && is_array($request->get('status')) && count($request->get('status'))) {
+        if ($this->queryParam($request, 'status') && is_array($this->queryParam($request, 'status')) && count($this->queryParam($request, 'status'))) {
 
             $statusQuery = [];
 
-            foreach ($request->get('status') as $key => $status) {
+            foreach ($this->queryParam($request, 'status') as $key => $status) {
 
                 $statusQuery[] = 'c.isPublic = :isPublic' . $key;
 
@@ -196,14 +198,14 @@ class ApiContactsController extends AbstractController
                 ->andWhere(implode(' OR ', $statusQuery));
         }
 
-        if ($request->get('contactGroup') && is_array($request->get('contactGroup')) && count($request->get('contactGroup'))) {
+        if ($this->queryParam($request, 'contactGroup') && is_array($this->queryParam($request, 'contactGroup')) && count($this->queryParam($request, 'contactGroup'))) {
 
             $contactGroupQuery = [];
 
             $qb
                 ->leftJoin('c.contactGroups', 'contactGroup');
 
-            foreach ($request->get('contactGroup') as $key => $contactGroup) {
+            foreach ($this->queryParam($request, 'contactGroup') as $key => $contactGroup) {
 
                 $contactGroupQuery[] = 'contactGroup.name = :contactGroup' . $key . ' OR contactGroup.id = :contactGroupId' . $key;
 
@@ -217,11 +219,11 @@ class ApiContactsController extends AbstractController
                 ->andWhere(implode(' OR ', $contactGroupQuery));
         }
 
-        if ($request->get('state') && is_array($request->get('state')) && count($request->get('state'))) {
+        if ($this->queryParam($request, 'state') && is_array($this->queryParam($request, 'state')) && count($this->queryParam($request, 'state'))) {
 
             $stateQuery = [];
 
-            foreach ($request->get('state') as $key => $state) {
+            foreach ($this->queryParam($request, 'state') as $key => $state) {
 
                 $stateQuery[] = 'state' . $key . '.name = :state' . $key . ' OR state' . $key . '.id = :stateId' . $key;
 
@@ -236,11 +238,11 @@ class ApiContactsController extends AbstractController
                 ->andWhere(implode(' OR ', $stateQuery));
         }
 
-        if ($request->get('country') && is_array($request->get('country')) && count($request->get('country'))) {
+        if ($this->queryParam($request, 'country') && is_array($this->queryParam($request, 'country')) && count($this->queryParam($request, 'country'))) {
 
             $countryQuery = [];
 
-            foreach ($request->get('country') as $key => $country) {
+            foreach ($this->queryParam($request, 'country') as $key => $country) {
 
                 $countryQuery[] = 'country' . $key . '.name = :country' . $key . ' OR country' . $key . '.id = :countryId' . $key;
 
@@ -255,11 +257,11 @@ class ApiContactsController extends AbstractController
                 ->andWhere(implode(' OR ', $countryQuery));
         }
 
-        if ($request->get('language') && is_array($request->get('language')) && count($request->get('language'))) {
+        if ($this->queryParam($request, 'language') && is_array($this->queryParam($request, 'language')) && count($this->queryParam($request, 'language'))) {
 
             $languageQuery = [];
 
-            foreach ($request->get('language') as $key => $language) {
+            foreach ($this->queryParam($request, 'language') as $key => $language) {
 
                 $languageQuery[] = 'language' . $key . '.name = :language' . $key . ' OR language' . $key . '.id = :languageId' . $key;
 
@@ -274,17 +276,17 @@ class ApiContactsController extends AbstractController
                 ->andWhere(implode(' OR ', $languageQuery));
         }
 
-        if ($request->get('limit')) {
-            $qb->setMaxResults($request->get('limit'));
+        if ($this->queryParam($request, 'limit')) {
+            $qb->setMaxResults($this->queryParam($request, 'limit'));
         }
 
-        if ($request->get('offset')) {
-            $qb->setFirstResult($request->get('offset'));
+        if ($this->queryParam($request, 'offset')) {
+            $qb->setFirstResult($this->queryParam($request, 'offset'));
         }
 
-        if ($request->get('orderBy') && is_array($request->get('orderBy')) && count($request->get('orderBy'))) {
+        if ($this->queryParam($request, 'orderBy') && is_array($this->queryParam($request, 'orderBy')) && count($this->queryParam($request, 'orderBy'))) {
 
-            foreach ($request->get('orderBy') as $key => $orderBy) {
+            foreach ($this->queryParam($request, 'orderBy') as $key => $orderBy) {
 
                 if (!in_array($orderBy, ['id', 'createdAt', 'updatedAt', 'firstName', 'lastName', 'companyName', 'type'])) {
                     continue;
@@ -293,11 +295,11 @@ class ApiContactsController extends AbstractController
                 $direction = 'ASC';
 
                 if (
-                    $request->get('orderDirection') && is_array($request->get('orderDirection')) &&
-                    count($request->get('orderDirection')) && array_key_exists($key, $request->get('orderDirection')) &&
-                    in_array($request->get('orderDirection')[$key], ['ASC', 'DESC'])
+                    $this->queryParam($request, 'orderDirection') && is_array($this->queryParam($request, 'orderDirection')) &&
+                    count($this->queryParam($request, 'orderDirection')) && array_key_exists($key, $this->queryParam($request, 'orderDirection')) &&
+                    in_array($this->queryParam($request, 'orderDirection')[$key], ['ASC', 'DESC'])
                 ) {
-                    $direction = $request->get('orderDirection')[$key];
+                    $direction = $this->queryParam($request, 'orderDirection')[$key];
                 }
 
                 $qb
@@ -332,7 +334,7 @@ class ApiContactsController extends AbstractController
         NormalizerInterface $normalizer
     ): JsonResponse {
         $contact = $em->getRepository(Contact::class)
-            ->find($request->get('id'));
+            ->find($request->attributes->get('id'));
 
         if (!$this->isGranted('ROLE_EDITOR') && !$contact->getIsPublic()) {
             throw $this->createNotFoundException();
@@ -399,7 +401,7 @@ class ApiContactsController extends AbstractController
         ContactService $contactService
     ): JsonResponse {
         $contact = $em->getRepository(Contact::class)
-            ->find($request->get('id'));
+            ->find($request->attributes->get('id'));
 
         $payload = json_decode($request->getContent(), true);
 
@@ -440,7 +442,7 @@ class ApiContactsController extends AbstractController
         ContactService $contactService
     ): JsonResponse {
         $contact = $em->getRepository(Contact::class)
-            ->find($request->get('id'));
+            ->find($request->attributes->get('id'));
 
         $success = $contactService->deleteContact($contact);
 
@@ -489,25 +491,25 @@ class ApiContactsController extends AbstractController
             ->from(Contact::class, 'c')
         ;
 
-        if ($request->get('ids') && !is_array($request->get('ids'))) {
+        if ($this->queryParam($request, 'ids') && !is_array($this->queryParam($request, 'ids'))) {
             $qb
                 ->andWhere('c.id IN (:ids)')
-                ->setParameter('ids', array_map('trim', explode(',', $request->get('ids'))))
+                ->setParameter('ids', array_map('trim', explode(',', $this->queryParam($request, 'ids'))))
             ;
         }
 
-        if ($request->get('ids') && is_array($request->get('ids'))) {
+        if ($this->queryParam($request, 'ids') && is_array($this->queryParam($request, 'ids'))) {
             $qb
                 ->andWhere('c.id IN (:ids)')
-                ->setParameter('ids', $request->get('ids'))
+                ->setParameter('ids', $this->queryParam($request, 'ids'))
             ;
         }
 
-        if ($request->get('type') && is_array($request->get('type')) && count($request->get('type'))) {
+        if ($this->queryParam($request, 'type') && is_array($this->queryParam($request, 'type')) && count($this->queryParam($request, 'type'))) {
 
             $typeQuery = [];
 
-            foreach ($request->get('type') as $key => $type) {
+            foreach ($this->queryParam($request, 'type') as $key => $type) {
 
                 $typeQuery[] = 'c.type = :type' . $key;
 
@@ -701,17 +703,17 @@ class ApiContactsController extends AbstractController
             ->from(ContactGroup::class, 'c')
         ;
 
-        if ($request->get('contactGroupIds') && !is_array($request->get('contactGroupIds'))) {
+        if ($this->queryParam($request, 'contactGroupIds') && !is_array($this->queryParam($request, 'contactGroupIds'))) {
             $qb
                 ->andWhere('c.id IN (:contactGroupIds)')
-                ->setParameter('contactGroupIds', array_map('trim', explode(',', $request->get('contactGroupIds'))))
+                ->setParameter('contactGroupIds', array_map('trim', explode(',', $this->queryParam($request, 'contactGroupIds'))))
             ;
         }
 
-        if ($request->get('contactGroupIds') && is_array($request->get('contactGroupIds'))) {
+        if ($this->queryParam($request, 'contactGroupIds') && is_array($this->queryParam($request, 'contactGroupIds'))) {
             $qb
                 ->andWhere('c.id IN (:contactGroupIds)')
-                ->setParameter('contactGroupIds', $request->get('contactGroupIds'))
+                ->setParameter('contactGroupIds', $this->queryParam($request, 'contactGroupIds'))
             ;
         }
 
@@ -775,9 +777,9 @@ class ApiContactsController extends AbstractController
 
                 $contacts = $currentContactGroup->getContacts();
 
-                if ($request->get('ids')) {
+                if ($this->queryParam($request, 'ids')) {
                     $contacts = array_filter($currentContactGroup->getContacts(), function ($contact) use ($request) {
-                        return in_array($contact->getId(), $request->get('ids'));
+                        return in_array($contact->getId(), $this->queryParam($request, 'ids'));
                     });
                 }
 

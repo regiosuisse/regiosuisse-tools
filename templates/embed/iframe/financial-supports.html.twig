@@ -20,14 +20,14 @@
     <div id="app"></div>
 
     <style>
-        {% if app.request.get('primaryColor') and app.request.get('primaryColor') starts with '#' %}
+        {% if app.request.query.get('primaryColor') and app.request.query.get('primaryColor') starts with '#' %}
             #app .embed-financial-supports {
-                --{{ env.INSTANCE_ID }}-primary-color: {{ app.request.get('primaryColor') }};
+                --{{ env.INSTANCE_ID }}-primary-color: {{ app.request.query.get('primaryColor') }};
             }
         {% endif %}
-        {% if app.request.get('secondaryColor') and app.request.get('primaryColor') starts with '#' %}
+        {% if app.request.query.get('secondaryColor') and app.request.query.get('primaryColor') starts with '#' %}
             #app .embed-financial-supports {
-                --{{ env.INSTANCE_ID }}-secondary-color: {{ app.request.get('secondaryColor') }};
+                --{{ env.INSTANCE_ID }}-secondary-color: {{ app.request.query.get('secondaryColor') }};
             }
         {% endif %}
     </style>

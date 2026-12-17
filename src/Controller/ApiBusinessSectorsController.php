@@ -51,7 +51,7 @@ class ApiBusinessSectorsController extends AbstractController
     public function find(Request $request, EntityManagerInterface $em, NormalizerInterface $normalizer): JsonResponse
     {
         $businessSector = $em->getRepository(BusinessSector::class)
-            ->find($request->get('id'));
+            ->find($request->attributes->get('id'));
 
         $result = $normalizer->normalize($businessSector, null, [
             'groups' => ['id', 'business_sector'],

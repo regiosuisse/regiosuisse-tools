@@ -53,7 +53,7 @@ class ApiProjectCollectionsController extends AbstractController
     public function find(Request $request, EntityManagerInterface $em, NormalizerInterface $normalizer): JsonResponse
     {
         $projectCollection = $em->getRepository(ProjectCollection::class)
-            ->find($request->get('id'));
+            ->find($request->attributes->get('id'));
 
         $result = $normalizer->normalize($projectCollection, null, [
             'groups' => ['id', 'project_collection'],
@@ -106,7 +106,7 @@ class ApiProjectCollectionsController extends AbstractController
                            ProjectCollectionService $projectCollectionService): JsonResponse
     {
         $projectCollection = $em->getRepository(ProjectCollection::class)
-            ->find($request->get('id'));
+            ->find($request->attributes->get('id'));
         
         $payload = json_decode($request->getContent(), true);
         
@@ -140,7 +140,7 @@ class ApiProjectCollectionsController extends AbstractController
                            ProjectCollectionService $projectCollectionService): JsonResponse
     {
         $projectCollection = $em->getRepository(ProjectCollection::class)
-            ->find($request->get('id'));
+            ->find($request->attributes->get('id'));
         
         $projectCollectionService->deleteProjectCollection($projectCollection);
         
@@ -168,7 +168,7 @@ class ApiProjectCollectionsController extends AbstractController
     {
         $projectCollection = $em
             ->getRepository(ProjectCollection::class)
-            ->find($request->get('id'));
+            ->find($request->attributes->get('id'));
         
         if(!$projectCollection) {
             throw $this->createNotFoundException();

@@ -20,6 +20,8 @@ use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
 #[Route(path: '/api/v1/logs', name: 'api_logs_')]
 class ApiLogsController extends AbstractController
 {
+    use QueryParameterTrait;
+
 
     #[Route(path: '/pixel', name: 'pixel', methods: ['GET'])]
     #[OA\Parameter(
@@ -37,7 +39,7 @@ class ApiLogsController extends AbstractController
     #[OA\Tag(name: 'Logs')]
     public function pixel(Request $request, LogService $logService): Response
     {
-        $payload = json_decode($request->get('d'), true);
+        $payload = json_decode($this->queryParam($request, 'd'), true);
 
         $response = new Response();
         $response->setContent(base64_decode('R0lGODlhAQABAJAAAP8AAAAAACH5BAUQAAAALAAAAAABAAEAAAICBAEAOw=='));
@@ -166,59 +168,59 @@ class ApiLogsController extends AbstractController
             ->from(Log::class, 'e')
         ;
 
-        if($request->get('term')) {
+        if($this->queryParam($request, 'term')) {
             $qb
                 ->andWhere('(e.message LIKE :term OR e.data LIKE :term OR e.message LIKE :term OR e.meta LIKE :term)')
-                ->setParameter('term', '%'.$request->get('term').'%');
+                ->setParameter('term', '%'.$this->queryParam($request, 'term').'%');
         }
 
-        if($request->get('createdAtFrom') || $request->get('createdAtTo')) {
+        if($this->queryParam($request, 'createdAtFrom') || $this->queryParam($request, 'createdAtTo')) {
             $qb
                 ->andWhere('e.createdAt >= :createdAtFrom AND e.createdAt <= :createdAtTo')
-                ->setParameter('createdAtFrom', $request->get('createdAtFrom') ?? '2020-01-01 00:00:00')
-                ->setParameter('createdAtTo', $request->get('createdAtTo') ?? (new \DateTime('now'))->format('Y-m-d H:i:s'));
+                ->setParameter('createdAtFrom', $this->queryParam($request, 'createdAtFrom') ?? '2020-01-01 00:00:00')
+                ->setParameter('createdAtTo', $this->queryParam($request, 'createdAtTo') ?? (new \DateTime('now'))->format('Y-m-d H:i:s'));
             ;
         }
 
-        if($request->get('type') && !is_array($request->get('type'))) {
+        if($this->queryParam($request, 'type') && !is_array($this->queryParam($request, 'type'))) {
             $qb
                 ->andWhere('e.type = :type')
-                ->setParameter('type', $request->get('type'))
+                ->setParameter('type', $this->queryParam($request, 'type'))
             ;
         }
 
-        if($request->get('type') && is_array($request->get('type'))) {
+        if($this->queryParam($request, 'type') && is_array($this->queryParam($request, 'type'))) {
             $qb
                 ->andWhere('e.type IN (:types)')
-                ->setParameter('types', $request->get('type'))
+                ->setParameter('types', $this->queryParam($request, 'type'))
             ;
         }
 
-        if($request->get('context') && !is_array($request->get('context'))) {
+        if($this->queryParam($request, 'context') && !is_array($this->queryParam($request, 'context'))) {
             $qb
                 ->andWhere('e.context = :context')
-                ->setParameter('context', $request->get('context'))
+                ->setParameter('context', $this->queryParam($request, 'context'))
             ;
         }
 
-        if($request->get('context') && is_array($request->get('context'))) {
+        if($this->queryParam($request, 'context') && is_array($this->queryParam($request, 'context'))) {
             $qb
                 ->andWhere('e.context IN (:contexts)')
-                ->setParameter('contexts', $request->get('context'))
+                ->setParameter('contexts', $this->queryParam($request, 'context'))
             ;
         }
 
-        if($request->get('limit')) {
-            $qb->setMaxResults($request->get('limit'));
+        if($this->queryParam($request, 'limit')) {
+            $qb->setMaxResults($this->queryParam($request, 'limit'));
         }
 
-        if($request->get('offset')) {
-            $qb->setFirstResult($request->get('offset'));
+        if($this->queryParam($request, 'offset')) {
+            $qb->setFirstResult($this->queryParam($request, 'offset'));
         }
 
-        if($request->get('orderBy') && is_array($request->get('orderBy')) && count($request->get('orderBy'))) {
+        if($this->queryParam($request, 'orderBy') && is_array($this->queryParam($request, 'orderBy')) && count($this->queryParam($request, 'orderBy'))) {
 
-            foreach($request->get('orderBy') as $key => $orderBy) {
+            foreach($this->queryParam($request, 'orderBy') as $key => $orderBy) {
 
                 if(!in_array($orderBy, ['id', 'createdAt'])) {
                     continue;
@@ -226,10 +228,10 @@ class ApiLogsController extends AbstractController
 
                 $direction = 'ASC';
 
-                if($request->get('orderDirection') && is_array($request->get('orderDirection')) &&
-                    count($request->get('orderDirection')) && array_key_exists($key, $request->get('orderDirection')) &&
-                    in_array($request->get('orderDirection')[$key], ['ASC', 'DESC'])) {
-                    $direction = $request->get('orderDirection')[$key];
+                if($this->queryParam($request, 'orderDirection') && is_array($this->queryParam($request, 'orderDirection')) &&
+                    count($this->queryParam($request, 'orderDirection')) && array_key_exists($key, $this->queryParam($request, 'orderDirection')) &&
+                    in_array($this->queryParam($request, 'orderDirection')[$key], ['ASC', 'DESC'])) {
+                    $direction = $this->queryParam($request, 'orderDirection')[$key];
                 }
 
                 $qb
@@ -268,7 +270,7 @@ class ApiLogsController extends AbstractController
                          NormalizerInterface $normalizer): JsonResponse
     {
         $log = $em->getRepository(Log::class)
-            ->find($request->get('id'));
+            ->find($request->attributes->get('id'));
 
         $result = $normalizer->normalize($log, null, [
             'groups' => ['id', 'log'],
@@ -320,7 +322,7 @@ class ApiLogsController extends AbstractController
                            NormalizerInterface $normalizer, LogService $logService): JsonResponse
     {
         $log = $em->getRepository(Log::class)
-            ->find($request->get('id'));
+            ->find($request->attributes->get('id'));
 
         $payload = json_decode($request->getContent(), true);
 
@@ -353,7 +355,7 @@ class ApiLogsController extends AbstractController
     public function delete(Request $request, EntityManagerInterface $em, LogService $logService): JsonResponse
     {
         $log = $em->getRepository(Log::class)
-            ->find($request->get('id'));
+            ->find($request->attributes->get('id'));
 
         $logService->deleteLog($log);
 

@@ -51,7 +51,7 @@ class ApiGeographicRegionsController extends AbstractController
     public function find(Request $request, EntityManagerInterface $em, NormalizerInterface $normalizer): JsonResponse
     {
         $geographicRegion = $em->getRepository(GeographicRegion::class)
-            ->find($request->get('id'));
+            ->find($request->attributes->get('id'));
 
         $result = $normalizer->normalize($geographicRegion, null, [
             'groups' => ['id', 'geographic_region'],

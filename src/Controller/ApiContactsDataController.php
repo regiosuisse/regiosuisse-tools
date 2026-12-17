@@ -26,6 +26,8 @@ use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 #[Route(path: '/api/v1/contacts-data', name: 'api_contacts_data_')]
 class ApiContactsDataController extends AbstractController
 {
+    use QueryParameterTrait;
+
     
     #[Route(path: '/{contactType}', name: 'index', methods: ['GET'])]
     #[OA\Parameter(
@@ -139,33 +141,33 @@ class ApiContactsDataController extends AbstractController
             ->distinct()
         ;
 
-        if($request->get('ids') && !is_array($request->get('ids'))) {
+        if($this->queryParam($request, 'ids') && !is_array($this->queryParam($request, 'ids'))) {
             $qb
                 ->andWhere('c.id IN (:ids)')
-                ->setParameter('ids', array_map('trim', explode(',', $request->get('ids'))))
+                ->setParameter('ids', array_map('trim', explode(',', $this->queryParam($request, 'ids'))))
             ;
         }
 
-        if($request->get('ids') && is_array($request->get('ids'))) {
+        if($this->queryParam($request, 'ids') && is_array($this->queryParam($request, 'ids'))) {
             $qb
                 ->andWhere('c.id IN (:ids)')
-                ->setParameter('ids', $request->get('ids'))
+                ->setParameter('ids', $this->queryParam($request, 'ids'))
             ;
         }
 
-        if($request->get('term')) {
-            foreach(explode(' ', (string)$request->get('term')) as $key => $term) {
+        if($this->queryParam($request, 'term')) {
+            foreach(explode(' ', (string)$this->queryParam($request, 'term')) as $key => $term) {
                 $qb
                     ->andWhere('(c.id LIKE :term'.$key.' OR c.companyName LIKE :term'.$key.' OR c.firstName LIKE :term'.$key.' OR c.lastName LIKE :term'.$key.' OR c.translations LIKE :term'.$key.' OR c.gender LIKE :term'.$key.' OR c.street LIKE :term'.$key.' OR c.zipCode LIKE :term'.$key.' OR c.city LIKE :term'.$key.' OR c.email LIKE :term'.$key.' OR c.phone LIKE :term'.$key.' OR c.linkedIn LIKE :term'.$key.' OR c.website LIKE :term'.$key.' OR c.description LIKE :term'.$key.')')
                     ->setParameter('term'.$key, '%'.$term.'%');
             }
         }
 
-        if($request->get('type') && is_array($request->get('type')) && count($request->get('type'))) {
+        if($this->queryParam($request, 'type') && is_array($this->queryParam($request, 'type')) && count($this->queryParam($request, 'type'))) {
 
             $typeQuery = [];
 
-            foreach($request->get('type') as $key => $type) {
+            foreach($this->queryParam($request, 'type') as $key => $type) {
 
                 $typeQuery[] = 'c.type = :type'.$key;
 
@@ -180,11 +182,11 @@ class ApiContactsDataController extends AbstractController
 
         }
 
-        if($request->get('status') && is_array($request->get('status')) && count($request->get('status'))) {
+        if($this->queryParam($request, 'status') && is_array($this->queryParam($request, 'status')) && count($this->queryParam($request, 'status'))) {
 
             $statusQuery = [];
 
-            foreach($request->get('status') as $key => $status) {
+            foreach($this->queryParam($request, 'status') as $key => $status) {
 
                 $statusQuery[] = 'c.isPublic = :isPublic'.$key;
 
@@ -211,7 +213,7 @@ class ApiContactsDataController extends AbstractController
         ];
 
         foreach ($filters as $requestKey => $config) {
-            $values = $request->get($requestKey);
+            $values = $this->queryParam($request, $requestKey);
 
             if (!is_array($values)) {
                 continue;
@@ -250,7 +252,7 @@ class ApiContactsDataController extends AbstractController
             $qb->andWhere($orX);
         }
 
-        $topics = $request->get('topic');
+        $topics = $this->queryParam($request, 'topic');
 
         if (is_array($topics)) {
             $topics = array_values(array_unique(array_filter(
@@ -286,17 +288,17 @@ class ApiContactsDataController extends AbstractController
             }
         }
 
-        if($request->get('limit')) {
-            $qb->setMaxResults($request->get('limit'));
+        if($this->queryParam($request, 'limit')) {
+            $qb->setMaxResults($this->queryParam($request, 'limit'));
         }
 
-        if($request->get('offset')) {
-            $qb->setFirstResult($request->get('offset'));
+        if($this->queryParam($request, 'offset')) {
+            $qb->setFirstResult($this->queryParam($request, 'offset'));
         }
 
-        if($request->get('orderBy') && is_array($request->get('orderBy')) && count($request->get('orderBy'))) {
+        if($this->queryParam($request, 'orderBy') && is_array($this->queryParam($request, 'orderBy')) && count($this->queryParam($request, 'orderBy'))) {
 
-            foreach($request->get('orderBy') as $key => $orderBy) {
+            foreach($this->queryParam($request, 'orderBy') as $key => $orderBy) {
 
                 if(!in_array($orderBy, ['id', 'createdAt', 'updatedAt', 'firstName', 'lastName', 'companyName', 'type'])) {
                     continue;
@@ -304,10 +306,10 @@ class ApiContactsDataController extends AbstractController
 
                 $direction = 'ASC';
 
-                if($request->get('orderDirection') && is_array($request->get('orderDirection')) &&
-                    count($request->get('orderDirection')) && array_key_exists($key, $request->get('orderDirection')) &&
-                    in_array($request->get('orderDirection')[$key], ['ASC', 'DESC'])) {
-                    $direction = $request->get('orderDirection')[$key];
+                if($this->queryParam($request, 'orderDirection') && is_array($this->queryParam($request, 'orderDirection')) &&
+                    count($this->queryParam($request, 'orderDirection')) && array_key_exists($key, $this->queryParam($request, 'orderDirection')) &&
+                    in_array($this->queryParam($request, 'orderDirection')[$key], ['ASC', 'DESC'])) {
+                    $direction = $this->queryParam($request, 'orderDirection')[$key];
                 }
 
                 $qb
