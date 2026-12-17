@@ -81,6 +81,13 @@
                                 this.items[index].loading = false;
                             }
                             this.$emit('changed', this.items);
+                        }).catch((error) => {
+                            const index = this.items.findIndex(i => i.loading && i.name === file.name);
+                            if (index !== -1) {
+                                this.items.splice(index, 1);
+                            }
+                            alert('Die Datei "'+file.name+'" konnte nicht hochgeladen werden.'
+                                + (error.response?.data?.error ? ' ('+error.response.data.error+')' : ''));
                         });
                     };
                 }

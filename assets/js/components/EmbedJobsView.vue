@@ -35,28 +35,28 @@
             </div>
 
             <template v-if="job.location">
-                <h3>{{ $t('Ort', locale) }}</h3>
+                <h3>{{ $t('Ort', {}, { locale: locale }) }}</h3>
                 <p>{{ translateField(job, 'location', locale) }}</p>
             </template>
 
             <template v-if="job.employer">
-                <h3>{{ $t('Arbeitgeber', locale) }}</h3>
+                <h3>{{ $t('Arbeitgeber', {}, { locale: locale }) }}</h3>
                 <p>{{ translateField(job, 'employer', locale) }}</p>
             </template>
 
             <template v-if="contactHTML">
-                <h3>{{ $t('Kontakt', locale) }}</h3>
+                <h3>{{ $t('Kontakt', {}, { locale: locale }) }}</h3>
                 <p v-html="contactHTML"></p>
             </template>
 
             <template v-if="linksHTML">
-                <h3>{{ $t('Links', locale) }}</h3>
+                <h3>{{ $t('Links', {}, { locale: locale }) }}</h3>
                 <p v-html="linksHTML"></p>
             </template>
 
             <template class="embed-jobs-view-content-downloads" v-if="translateField(job, 'files', locale)?.length">
 
-                <h4>{{ $t('Downloads', locale) }}</h4>
+                <h4>{{ $t('Downloads', {}, { locale: locale }) }}</h4>
 
                 <div class="embed-jobs-view-content-downloads-download" v-for="(file, index) in translateField(job, 'files', locale)">
 
@@ -70,9 +70,9 @@
 
             <div class="embed-jobs-view-sidebar-meta" v-if="job?.createdAt">
                 <p>
-                    {{ $t('Erfasst von regiosuisse am', locale)}}: {{ $helpers.formatDate(job.createdAt) }}
+                    {{ $t('Erfasst von regiosuisse am', {}, { locale: locale })}}: {{ $helpers.formatDate(job.createdAt) }}
                     <template v-if="job?.updatedAt">
-                        <br>{{ $t('Zuletzt aktualisiert am', locale)}}: {{ $helpers.formatDate(job.updatedAt) }}
+                        <br>{{ $t('Zuletzt aktualisiert am', {}, { locale: locale })}}: {{ $helpers.formatDate(job.updatedAt) }}
                     </template>
                 </p>
             </div>

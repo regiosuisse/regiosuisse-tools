@@ -1,0 +1,26 @@
+diff --git a/node_modules/v-calendar/dist/cjs/index.js b/node_modules/v-calendar/dist/cjs/index.js
+index 014828f..f3d237b 100644
+--- a/node_modules/v-calendar/dist/cjs/index.js
++++ b/node_modules/v-calendar/dist/cjs/index.js
+@@ -3043,6 +3043,8 @@ class DateRangeContext {
+   render(data2, range, days) {
+     var _a, _b, _c, _d;
+     let result = null;
++    if (!days || !days.length)
++      return result;
+     const startDayIndex = days[0].dayIndex;
+     const endDayIndex = days[days.length - 1].dayIndex;
+     if (range.hasRepeat) {
+diff --git a/node_modules/v-calendar/dist/es/index.js b/node_modules/v-calendar/dist/es/index.js
+index 606eda0..0832535 100644
+--- a/node_modules/v-calendar/dist/es/index.js
++++ b/node_modules/v-calendar/dist/es/index.js
+@@ -3041,6 +3041,8 @@ class DateRangeContext {
+   render(data2, range, days) {
+     var _a, _b, _c, _d;
+     let result = null;
++    if (!days || !days.length)
++      return result;
+     const startDayIndex = days[0].dayIndex;
+     const endDayIndex = days[days.length - 1].dayIndex;
+     if (range.hasRepeat) {

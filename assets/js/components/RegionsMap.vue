@@ -1,10 +1,10 @@
 <template>
     <div class="embed-regions-content-map-container" :id="'random-'+random" ref="mapContainer" :class="{'is-loading': isLoading}"></div>
     <div class="embed-regions-content-map-container-popup" v-if="hoverCity">
-        <strong>{{ $t('Gemeinde', locale) }}:</strong> {{ hoverCity?.name }}<br>
+        <strong>{{ $t('Gemeinde', {}, { locale: locale }) }}:</strong> {{ hoverCity?.name }}<br>
         <template v-if="hoverRegions.length">
-            <strong v-if="hoverRegions.length < 2">{{ $t('Region', locale) }}:</strong>
-            <strong v-else>{{ $t('Regionen', locale) }}:</strong>
+            <strong v-if="hoverRegions.length < 2">{{ $t('Region', {}, { locale: locale }) }}:</strong>
+            <strong v-else>{{ $t('Regionen', {}, { locale: locale }) }}:</strong>
             <template v-for="(hoverRegion, index) in hoverRegions">
                 <template v-if="index"> / </template>
                 {{ translateField(hoverRegion, 'name', locale) }}
@@ -15,12 +15,12 @@
         <div v-if="templateHook('regionsMapLegendBefore', locale, geoJson, regionsGeoJson)" v-html="templateHook('regionsMapLegendBefore', locale, geoJson, regionsGeoJson)"></div>
         <div class="embed-regions-content-map-container-legend-row">
             <div class="embed-regions-content-map-container-legend-row-thumb" ref="legendMultiRegion"></div>
-            <div class="embed-regions-content-map-container-legend-row-label">{{ $t('Mehreren Regionen zugehörig', locale) }}</div>
+            <div class="embed-regions-content-map-container-legend-row-label">{{ $t('Mehreren Regionen zugehörig', {}, { locale: locale }) }}</div>
         </div>
         <div v-if="templateHook('regionsMapLegendAfter', locale, geoJson, regionsGeoJson)" v-html="templateHook('regionsMapLegendAfter', locale, geoJson, regionsGeoJson)"></div>
     </div>
     <transition name="embed-regions-overlay" mode="out-in">
-        <div class="embed-regions-content-map-container-loader" v-if="isLoading">{{ $t('Karte wird geladen...', locale) }}</div>
+        <div class="embed-regions-content-map-container-loader" v-if="isLoading">{{ $t('Karte wird geladen...', {}, { locale: locale }) }}</div>
     </transition>
 </template>
 

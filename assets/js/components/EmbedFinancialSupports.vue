@@ -4,10 +4,10 @@
 
         <div class="embed-financial-supports-search">
 
-            <label class="embed-financial-supports-sr-only" :for="`${$env.INSTANCE_ID}-financial-supports`">{{ $t('Suchbegriff', locale) }}</label>
+            <label class="embed-financial-supports-sr-only" :for="`${$env.INSTANCE_ID}-financial-supports`">{{ $t('Suchbegriff', {}, { locale: locale }) }}</label>
 
             <div class="embed-financial-supports-search-input">
-                <input type="text" :placeholder="$t('Suchbegriff', locale)" v-model="term"
+                <input type="text" :placeholder="$t('Suchbegriff', {}, { locale: locale })" v-model="term"
                        :class="{'has-value': term}"
                        :id="`${$env.INSTANCE_ID}-financial-supports-search`"
                        @change="changeSearchTerm()"
@@ -26,7 +26,7 @@
                         :aria-expanded="activeFilterSelect === 'projectType' ? 'true' : 'false'"
                         :aria-controls="`${$env.INSTANCE_ID}-filter-projectType`"
                         @click.stop="clickFilterSelect('projectType')">
-                    {{ $t('Projekttyp', locale) }}
+                    {{ $t('Projekttyp', {}, { locale: locale }) }}
                     <span class="embed-financial-supports-filters-select-label-count"
                           v-if="filters.find(f => f.type === 'projectType')">{{ filters.filter(f => f.type === 'projectType').length }}</span>
                 </button>
@@ -39,7 +39,7 @@
                     <div class="embed-financial-supports-filters-select-options"
                          :id="`${$env.INSTANCE_ID}-filter-projectType`"
                          role="group"
-                         :aria-label="$t('Projekttyp', locale)"
+                         :aria-label="$t('Projekttyp', {}, { locale: locale })"
                          v-if="activeFilterSelect === 'projectType'">
 
                         <button class="embed-financial-supports-filters-select-options-item"
@@ -62,7 +62,7 @@
                         :aria-expanded="activeFilterSelect === 'beneficiary' ? 'true' : 'false'"
                         :aria-controls="`${$env.INSTANCE_ID}-filter-beneficiary`"
                         @click.stop="clickFilterSelect('beneficiary')">
-                    {{ $t('Begünstigte', locale) }}
+                    {{ $t('Begünstigte', {}, { locale: locale }) }}
                     <span class="embed-financial-supports-filters-select-label-count"
                           v-if="filters.find(f => f.type === 'beneficiary')">{{ filters.filter(f => f.type === 'beneficiary').length }}</span>
                 </button>
@@ -75,7 +75,7 @@
                     <div class="embed-financial-supports-filters-select-options"
                          :id="`${$env.INSTANCE_ID}-filter-beneficiary`"
                          role="group"
-                         :aria-label="$t('Begünstigte', locale)"
+                         :aria-label="$t('Begünstigte', {}, { locale: locale })"
                          v-if="activeFilterSelect === 'beneficiary'">
 
                         <button class="embed-financial-supports-filters-select-options-item"
@@ -98,7 +98,7 @@
                         :aria-expanded="activeFilterSelect === 'topic' ? 'true' : 'false'"
                         :aria-controls="`${$env.INSTANCE_ID}-filter-topic`"
                         @click.stop="clickFilterSelect('topic')">
-                    {{ $t('Thema', locale) }}
+                    {{ $t('Thema', {}, { locale: locale }) }}
                     <span class="embed-financial-supports-filters-select-label-count"
                          v-if="filters.find(f => f.type === 'topic')">{{ filters.filter(f => f.type === 'topic').length }}</span>
                 </button>
@@ -111,7 +111,7 @@
                     <div class="embed-financial-supports-filters-select-options"
                          :id="`${$env.INSTANCE_ID}-filter-topic`"
                          role="group"
-                         :aria-label="$t('Thema', locale)"
+                         :aria-label="$t('Thema', {}, { locale: locale })"
                          v-if="activeFilterSelect === 'topic'">
 
                         <button class="embed-financial-supports-filters-select-options-item"
@@ -134,7 +134,7 @@
                         :aria-expanded="activeFilterSelect === 'instrument' ? 'true' : 'false'"
                         :aria-controls="`${$env.INSTANCE_ID}-filter-instrument`"
                         @click.stop="clickFilterSelect('instrument')">
-                    {{ $t('Unterstützungsarten', locale) }}
+                    {{ $t('Unterstützungsarten', {}, { locale: locale }) }}
                     <span class="embed-financial-supports-filters-select-label-count"
                           v-if="filters.find(f => f.type === 'instrument')">{{ filters.filter(f => f.type === 'instrument').length }}</span>
                 </button>
@@ -147,7 +147,7 @@
                     <div class="embed-financial-supports-filters-select-options"
                          :id="`${$env.INSTANCE_ID}-filter-instrument`"
                          role="group"
-                         :aria-label="$t('Unterstützungsarten', locale)"
+                         :aria-label="$t('Unterstützungsarten', {}, { locale: locale })"
                          v-if="activeFilterSelect === 'instrument'">
 
                         <button class="embed-financial-supports-filters-select-options-item"
@@ -170,7 +170,7 @@
                         :aria-expanded="activeFilterSelect === 'geographicRegion' ? 'true' : 'false'"
                         :aria-controls="`${$env.INSTANCE_ID}-filter-geographicRegion`"
                         @click.stop="clickFilterSelect('geographicRegion')">
-                    {{ $t('Geographische Region', locale) }}
+                    {{ $t('Geographische Region', {}, { locale: locale }) }}
                     <span class="embed-financial-supports-filters-select-label-count"
                           v-if="filters.find(f => f.type === 'geographicRegion')">{{ filters.filter(f => f.type === 'geographicRegion').length }}</span>
                 </button>
@@ -183,7 +183,7 @@
                     <div class="embed-financial-supports-filters-select-options"
                          :id="`${$env.INSTANCE_ID}-filter-geographicRegion`"
                          role="group"
-                         :aria-label="$t('Geographische Region', locale)"
+                         :aria-label="$t('Geographische Region', {}, { locale: locale })"
                          v-if="activeFilterSelect === 'geographicRegion'">
 
                         <button class="embed-financial-supports-filters-select-options-item"
@@ -206,7 +206,7 @@
                         :aria-expanded="activeFilterSelect === 'state' ? 'true' : 'false'"
                         :aria-controls="`${$env.INSTANCE_ID}-filter-state`"
                         @click.stop="clickFilterSelect('state')">
-                    {{ $t('Kantonale Finanzhilfen', locale) }}
+                    {{ $t('Kantonale Finanzhilfen', {}, { locale: locale }) }}
                     <span class="embed-financial-supports-filters-select-label-count"
                           v-if="filters.find(f => f.type === 'state')">{{ filters.filter(f => f.type === 'state').length }}</span>
                 </button>
@@ -219,7 +219,7 @@
                     <div class="embed-financial-supports-filters-select-options"
                          :id="`${$env.INSTANCE_ID}-filter-state`"
                          role="group"
-                         :aria-label="$t('Kantonale Finanzhilfen', locale)"
+                         :aria-label="$t('Kantonale Finanzhilfen', {}, { locale: locale })"
                          v-if="activeFilterSelect === 'state'">
 
                         <button class="embed-financial-supports-filters-select-options-item"
@@ -241,7 +241,7 @@
                 <button class="embed-financial-supports-filters-list-item"
                         v-for="filter in filters"
                         :data-filter-type="filter.type"
-                        :aria-label="`${$t('Filter entfernen', locale)}: ${translateField(filter.entity, 'name', locale)}`"
+                        :aria-label="`${$t('Filter entfernen', {}, { locale: locale })}: ${translateField(filter.entity, 'name', locale)}`"
                         @click.stop="clickToggleFilter(filter)">{{ translateField(filter.entity, 'name', locale) }}</button>
 
             </div>

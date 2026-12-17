@@ -89,32 +89,32 @@
             </div>
 
             <template v-if="event.location">
-                <h3>{{ $t('Terminort', locale) }}</h3>
+                <h3>{{ $t('Terminort', {}, { locale: locale }) }}</h3>
                 <p>{{ translateField(event, 'location', locale) }}</p>
             </template>
 
             <template v-if="event.organizer">
-                <h3>{{ $t('Veranstalter', locale) }}</h3>
+                <h3>{{ $t('Veranstalter', {}, { locale: locale }) }}</h3>
                 <p>{{ translateField(event, 'organizer', locale) }}</p>
             </template>
 
             <template v-if="contactHTML">
-                <h3>{{ $t('Kontakt', locale) }}</h3>
+                <h3>{{ $t('Kontakt', {}, { locale: locale }) }}</h3>
                 <p v-html="contactHTML"></p>
             </template>
 
             <template v-if="languagesHTML">
-                <h3>{{ $t('Durchführungssprache', locale) }}</h3>
+                <h3>{{ $t('Durchführungssprache', {}, { locale: locale }) }}</h3>
                 <p v-html="languagesHTML"></p>
             </template>
 
             <template v-if="linksHTML">
-                <h3>{{ $t('Links', locale) }}</h3>
+                <h3>{{ $t('Links', {}, { locale: locale }) }}</h3>
                 <p v-html="linksHTML"></p>
             </template>
 
             <template v-if="translateField(event, 'files', locale)?.length">
-                <h3>{{ $t('Downloads', locale) }}</h3>
+                <h3>{{ $t('Downloads', {}, { locale: locale }) }}</h3>
                 <p>
                     <template v-for="(file, index) in translateField(event, 'files', locale)">
                         <a :href="$env.HOST+'/api/v1/files/download/'+file.id+'.'+file.extension" download>
@@ -127,27 +127,27 @@
             <div class="embed-events-view-sidebar-actions">
 
                 <p v-if="translateField(event, 'registration', locale)">
-                    <a :href="'mailto:'+event.registration" class="embed-events-view-button" v-if="/\S+@\S+\.\S+/.test(translateField(event, 'registration', locale))">{{ $t('Zur Anmeldung', locale) }}</a>
-                    <a :href="translateField(event, 'registration', locale)" target="_blank" class="embed-events-view-button" v-else>{{ $t('Zur Anmeldung', locale) }}</a>
+                    <a :href="'mailto:'+event.registration" class="embed-events-view-button" v-if="/\S+@\S+\.\S+/.test(translateField(event, 'registration', locale))">{{ $t('Zur Anmeldung', {}, { locale: locale }) }}</a>
+                    <a :href="translateField(event, 'registration', locale)" target="_blank" class="embed-events-view-button" v-else>{{ $t('Zur Anmeldung', {}, { locale: locale }) }}</a>
                 </p>
 
                 <p>
-                    <a :href="$env.HOST+'/api/v1/events/'+locale+'/'+event.id+'.ics'" class="embed-events-view-button" download>{{ $t('In meine Agenda eintragen', locale) }}</a>
+                    <a :href="$env.HOST+'/api/v1/events/'+locale+'/'+event.id+'.ics'" class="embed-events-view-button" download>{{ $t('In meine Agenda eintragen', {}, { locale: locale }) }}</a>
                 </p>
 
                 <p v-if="event.id">
                     <a :href="$env.HOST+'/api/v1/events/export/'+event.id+'-'+locale+'.pdf'"
                        class="embed-events-view-button"
-                       target="_blank">{{ $t('Drucken', locale) }}</a>
+                       target="_blank">{{ $t('Drucken', {}, { locale: locale }) }}</a>
                 </p>
 
             </div>
 
             <div class="embed-events-view-sidebar-meta" v-if="event?.createdAt">
                 <p>
-                    {{ $t('Erfasst von regiosuisse am', locale)}}: {{ $helpers.formatDate(event.createdAt) }}
+                    {{ $t('Erfasst von regiosuisse am', {}, { locale: locale })}}: {{ $helpers.formatDate(event.createdAt) }}
                     <template v-if="event?.updatedAt">
-                        <br>{{ $t('Zuletzt aktualisiert am', locale)}}: {{ $helpers.formatDate(event.updatedAt) }}
+                        <br>{{ $t('Zuletzt aktualisiert am', {}, { locale: locale })}}: {{ $helpers.formatDate(event.updatedAt) }}
                     </template>
                 </p>
             </div>

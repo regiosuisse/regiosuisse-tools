@@ -16,32 +16,32 @@
                  v-html="translateField(financialSupport, 'description', locale)"></div>
 
             <div class="embed-financial-supports-view-content-text">
-                <h2>{{ $t('Kurzbeschrieb', locale) }}</h2>
+                <h2>{{ $t('Kurzbeschrieb', {}, { locale: locale }) }}</h2>
                 <div v-html="translateField(financialSupport, 'additionalInformation', locale)"></div>
             </div>
 
             <div class="embed-financial-supports-view-content-text">
-                <h2>{{ $t('Teilnahmekriterien', locale) }}</h2>
+                <h2>{{ $t('Teilnahmekriterien', {}, { locale: locale }) }}</h2>
                 <div v-html="translateField(financialSupport, 'inclusionCriteria', locale)"></div>
             </div>
 
             <div class="embed-financial-supports-view-content-text">
-                <h2>{{ $t('Ausschlusskriterien', locale) }}</h2>
+                <h2>{{ $t('Ausschlusskriterien', {}, { locale: locale }) }}</h2>
                 <div v-html="translateField(financialSupport, 'exclusionCriteria', locale)"></div>
             </div>
 
             <div class="embed-financial-supports-view-content-text">
-                <h2>{{ $t('Finanzierung', locale) }}</h2>
+                <h2>{{ $t('Finanzierung', {}, { locale: locale }) }}</h2>
                 <div v-html="translateField(financialSupport, 'financingRatio', locale)"></div>
             </div>
 
             <div class="embed-financial-supports-view-content-text">
-                <h2>{{ $t('Gesuchstellung', locale) }}</h2>
+                <h2>{{ $t('Gesuchstellung', {}, { locale: locale }) }}</h2>
                 <div v-html="translateField(financialSupport, 'application', locale)"></div>
             </div>
 
             <div class="embed-financial-supports-view-content-contacts" v-if="translateField(financialSupport, 'contacts', locale)">
-                <h2>{{ $t('Kontakt', locale) }}</h2>
+                <h2>{{ $t('Kontakt', {}, { locale: locale }) }}</h2>
                 <div class="embed-financial-supports-view-content-contacts-contact" v-for="contact in translateField(financialSupport, 'contacts', locale)">
                     <p>
                         <template v-if="contact.name">
@@ -90,7 +90,7 @@
 
             <div class="embed-financial-supports-view-sidebar-section"
                  v-if="translateField(financialSupport, 'links', locale)?.length">
-                <h3>{{ $t('Mehr Informationen', locale) }}</h3>
+                <h3>{{ $t('Mehr Informationen', {}, { locale: locale }) }}</h3>
                 <p>
                     <template v-for="(link, index) in translateField(financialSupport, 'links', locale)">
                         <a :href="link.value"
@@ -103,7 +103,7 @@
 
             <div class="embed-financial-supports-view-sidebar-section"
                       v-if="financialSupport.authorities?.length">
-                <h3>{{ $t('Förderstelle', locale) }}</h3>
+                <h3>{{ $t('Förderstelle', {}, { locale: locale }) }}</h3>
                 <p>
                     <template v-for="authority in financialSupport.authorities.map(e => getAuthorityById(e.id)).filter(e => e)">{{ translateField(authority, 'name', locale) }}<br></template>
                 </p>
@@ -111,7 +111,7 @@
 
             <div class="embed-financial-supports-view-sidebar-section"
                  v-if="financialSupport.beneficiaries?.length">
-                <h3>{{ $t('Begünstigte', locale) }}</h3>
+                <h3>{{ $t('Begünstigte', {}, { locale: locale }) }}</h3>
                 <p>
                     <template v-for="beneficiary in financialSupport.beneficiaries.map(e => getBeneficiaryById(e.id)).filter(e => e)">{{ translateField(beneficiary, 'name', locale) }}<br></template>
                 </p>
@@ -119,7 +119,7 @@
 
             <div class="embed-financial-supports-view-sidebar-section"
                  v-if="financialSupport.topics?.length">
-                <h3>{{ $t('Thema', locale) }}</h3>
+                <h3>{{ $t('Thema', {}, { locale: locale }) }}</h3>
                 <p>
                     <template v-for="topic in financialSupport.topics.map(e => getTopicById(e.id)).filter(e => e)">{{ translateField(topic, 'name', locale) }}<br></template>
                 </p>
@@ -127,7 +127,7 @@
 
             <div class="embed-financial-supports-view-sidebar-section"
                  v-if="financialSupport.projectTypes?.length">
-                <h3>{{ $t('Projekttyp', locale) }}</h3>
+                <h3>{{ $t('Projekttyp', {}, { locale: locale }) }}</h3>
                 <p>
                     <template v-for="projectType in financialSupport.projectTypes.map(e => getProjectTypeById(e.id)).filter(e => e)">{{ translateField(projectType, 'name', locale) }}<br></template>
                 </p>
@@ -135,7 +135,7 @@
 
             <div class="embed-financial-supports-view-sidebar-section"
                  v-if="financialSupport.instruments?.length">
-                <h3>{{ $t('Unterstützungsarten', locale) }}</h3>
+                <h3>{{ $t('Unterstützungsarten', {}, { locale: locale }) }}</h3>
                 <p>
                     <template v-for="instrument in financialSupport.instruments.map(e => getInstrumentById(e.id)).filter(e => e)">{{ translateField(instrument, 'name', locale) }}<br></template>
                 </p>
@@ -143,7 +143,7 @@
 
             <div class="embed-financial-supports-view-sidebar-section"
                  v-if="financialSupport.geographicRegions?.length">
-                <h3>{{ $t('Geographische Region', locale) }}</h3>
+                <h3>{{ $t('Geographische Region', {}, { locale: locale }) }}</h3>
                 <p>
                     <template v-for="geographicRegion in financialSupport.geographicRegions.map(e => getGeographicRegionById(e.id)).filter(e => e)">{{ translateField(geographicRegion, 'name', locale) }}<br></template>
                 </p>
@@ -152,14 +152,14 @@
             <div class="embed-financial-supports-view-sidebar-section" v-if="financialSupport.id">
                 <a :href="$env.HOST+'/api/v1/financial-supports/export/'+financialSupport.id+'-'+locale+'.pdf'"
                    class="embed-financial-supports-button"
-                   target="_blank">{{ $t('Drucken', locale) }}</a>
+                   target="_blank">{{ $t('Drucken', {}, { locale: locale }) }}</a>
             </div>
 
             <div class="embed-financial-supports-view-sidebar-meta" v-if="financialSupport?.createdAt">
                 <p>
-                    {{ $t('Erfasst von regiosuisse am', locale)}}: {{ $helpers.formatDate(financialSupport.createdAt) }}
+                    {{ $t('Erfasst von regiosuisse am', {}, { locale: locale })}}: {{ $helpers.formatDate(financialSupport.createdAt) }}
                     <template v-if="financialSupport?.updatedAt">
-                        <br>{{ $t('Zuletzt aktualisiert am', locale)}}: {{ $helpers.formatDate(financialSupport.updatedAt) }}
+                        <br>{{ $t('Zuletzt aktualisiert am', {}, { locale: locale })}}: {{ $helpers.formatDate(financialSupport.updatedAt) }}
                     </template>
                 </p>
             </div>

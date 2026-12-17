@@ -3,11 +3,11 @@
     <div class="embed-projects-map-container-legend" v-if="topics.length">
         <div class="embed-projects-map-container-legend-row" v-for="(mainTopic, id) in mainTopics">
             <div class="embed-projects-map-container-legend-row-thumb" :style="{ background: mainTopic.color }"></div>
-            <div class="embed-projects-map-container-legend-row-label">{{ $t(translateField(mainTopic, 'name', locale), locale) }}</div>
+            <div class="embed-projects-map-container-legend-row-label">{{ $t(translateField(mainTopic, 'name', locale), {}, { locale: locale }) }}</div>
         </div>
     </div>
     <transition name="embed-regions-overlay" mode="out-in">
-        <div class="embed-projects-map-container-loader" v-if="isLoading">{{ $t('Karte wird geladen...', locale) }}</div>
+        <div class="embed-projects-map-container-loader" v-if="isLoading">{{ $t('Karte wird geladen...', {}, { locale: locale }) }}</div>
     </transition>
 </template>
 

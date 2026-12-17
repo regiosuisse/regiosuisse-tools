@@ -6,10 +6,10 @@
 
         <div class="embed-projects-search">
 
-            <label class="embed-projects-sr-only" :for="`${$env.INSTANCE_ID}-projects-search`">{{ $t('Suchbegriff', locale) }}</label>
+            <label class="embed-projects-sr-only" :for="`${$env.INSTANCE_ID}-projects-search`">{{ $t('Suchbegriff', {}, { locale: locale }) }}</label>
 
             <div class="embed-projects-search-input">
-                <input type="text" :placeholder="$t('Suchbegriff', locale)" v-model="term"
+                <input type="text" :placeholder="$t('Suchbegriff', {}, { locale: locale })" v-model="term"
                        :class="{'has-value': term}"
                        :id="`${$env.INSTANCE_ID}-projects-search`"
                        @change="changeSearchTerm()"
@@ -23,12 +23,12 @@
                     data-filter-type="map"
                     @click="clickToggleMap()"
                     :aria-pressed="isMapEnabled ? 'true' : 'false'"
-                    :aria-label="$t('Karte anzeigen (NRP und Interreg)', locale)"
+                    :aria-label="$t('Karte anzeigen (NRP und Interreg)', {}, { locale: locale })"
             >
                 <span class="embed-projects-search-toggle-button"
                       :class="{ 'is-active': isMapEnabled }"></span>
                 <span class="embed-projects-search-toggle-label"
-                      :class="{ 'is-active': isMapEnabled }">{{ $t('Karte anzeigen (NRP und Interreg)', locale) }}</span>
+                      :class="{ 'is-active': isMapEnabled }">{{ $t('Karte anzeigen (NRP und Interreg)', {}, { locale: locale }) }}</span>
                 <span v-if="templateHook('mapToggleAfter', null)" v-html="templateHook('mapToggleAfter', null)"></span>
             </button>
 
@@ -41,7 +41,7 @@
                 <button class="embed-projects-filters-select-label"
                         :aria-expanded="activeFilterSelect === 'state' ? 'true' : 'false'"
                         :aria-controls="`${$env.INSTANCE_ID}-filter-state`"
-                        @click.stop="clickFilterSelect('state')">{{ $t('Kanton', locale) }}</button>
+                        @click.stop="clickFilterSelect('state')">{{ $t('Kanton', {}, { locale: locale }) }}</button>
 
                 <div class="embed-projects-filters-select-icon"
                      :class="{'is-active': activeFilterSelect === 'state'}"></div>
@@ -51,7 +51,7 @@
                     <div class="embed-projects-filters-select-options"
                          :id="`${$env.INSTANCE_ID}-filter-state`"
                          role="group"
-                         :aria-label="$t('Kanton', locale)"
+                         :aria-label="$t('Kanton', {}, { locale: locale })"
                          v-if="activeFilterSelect === 'state'">
 
                         <button class="embed-projects-filters-select-options-item"
@@ -74,7 +74,7 @@
                 <button class="embed-projects-filters-select-label"
                         :aria-expanded="activeFilterSelect === 'topic' ? 'true' : 'false'"
                         :aria-controls="`${$env.INSTANCE_ID}-filter-topic`"
-                        @click.stop="clickFilterSelect('topic')">{{ $t('Thema', locale) }}</button>
+                        @click.stop="clickFilterSelect('topic')">{{ $t('Thema', {}, { locale: locale }) }}</button>
 
                 <div class="embed-projects-filters-select-icon"
                      :class="{'is-active': activeFilterSelect === 'topic'}"></div>
@@ -84,7 +84,7 @@
                     <div class="embed-projects-filters-select-options"
                          :id="`${$env.INSTANCE_ID}-filter-topic`"
                          role="group"
-                         :aria-label="$t('Thema', locale)"
+                         :aria-label="$t('Thema', {}, { locale: locale })"
                          v-if="activeFilterSelect === 'topic'">
 
                         <button class="embed-projects-filters-select-options-item"
@@ -107,7 +107,7 @@
                 <button class="embed-projects-filters-select-label"
                         :aria-expanded="activeFilterSelect === 'program' ? 'true' : 'false'"
                         :aria-controls="`${$env.INSTANCE_ID}-filter-program`"
-                        @click.stop="clickFilterSelect('program')">{{ $t('Programm', locale) }}</button>
+                        @click.stop="clickFilterSelect('program')">{{ $t('Programm', {}, { locale: locale }) }}</button>
 
                 <div class="embed-projects-filters-select-icon"
                      :class="{'is-active': activeFilterSelect === 'program'}"></div>
@@ -117,7 +117,7 @@
                     <div class="embed-projects-filters-select-options"
                          :id="`${$env.INSTANCE_ID}-filter-program`"
                          role="group"
-                         :aria-label="$t('Programm', locale)"
+                         :aria-label="$t('Programm', {}, { locale: locale })"
                          v-if="activeFilterSelect === 'program'">
 
                         <button class="embed-projects-filters-select-options-item"
@@ -145,7 +145,7 @@
                 <button class="embed-projects-filters-select-label"
                         :aria-expanded="activeFilterSelect === 'startDate' ? 'true' : 'false'"
                         :aria-controls="`${$env.INSTANCE_ID}-filter-startDate`"
-                        @click.stop="clickFilterSelect('startDate')">{{ $t('Projektstart', locale) }}</button>
+                        @click.stop="clickFilterSelect('startDate')">{{ $t('Projektstart', {}, { locale: locale }) }}</button>
 
                 <div class="embed-projects-filters-select-icon"
                      :class="{'is-active': activeFilterSelect === 'startDate'}"></div>
@@ -155,7 +155,7 @@
                     <div class="embed-projects-filters-select-options"
                          :id="`${$env.INSTANCE_ID}-filter-startDate`"
                          role="group"
-                         :aria-label="$t('Projektstart', locale)"
+                         :aria-label="$t('Projektstart', {}, { locale: locale })"
                          v-if="activeFilterSelect === 'startDate'">
 
                         <button class="embed-projects-filters-select-options-item"
@@ -178,7 +178,7 @@
                 <button class="embed-projects-filters-select-label"
                         :aria-expanded="activeFilterSelect === 'instrument' ? 'true' : 'false'"
                         :aria-controls="`${$env.INSTANCE_ID}-filter-instrument`"
-                        @click.stop="clickFilterSelect('instrument')">{{ $t('Finanzierung', locale) }}</button>
+                        @click.stop="clickFilterSelect('instrument')">{{ $t('Finanzierung', {}, { locale: locale }) }}</button>
 
                 <div class="embed-projects-filters-select-icon"
                      :class="{'is-active': activeFilterSelect === 'instrument'}"></div>
@@ -188,7 +188,7 @@
                     <div class="embed-projects-filters-select-options"
                          :id="`${$env.INSTANCE_ID}-filter-instrument`"
                          role="group"
-                         :aria-label="$t('Finanzierung', locale)"
+                         :aria-label="$t('Finanzierung', {}, { locale: locale })"
                          v-if="activeFilterSelect === 'instrument'">
 
                         <button class="embed-projects-filters-select-options-item"
@@ -211,7 +211,7 @@
                 <button class="embed-projects-filters-select-label"
                         :aria-expanded="activeFilterSelect === 'cooperation' ? 'true' : 'false'"
                         :aria-controls="`${$env.INSTANCE_ID}-filter-cooperation`"
-                        @click.stop="clickFilterSelect('cooperation')">{{ $t('Kooperation', locale) }}</button>
+                        @click.stop="clickFilterSelect('cooperation')">{{ $t('Kooperation', {}, { locale: locale }) }}</button>
 
                 <div class="embed-projects-filters-select-icon"
                      :class="{'is-active': activeFilterSelect === 'cooperation'}"></div>
@@ -221,7 +221,7 @@
                     <div class="embed-projects-filters-select-options"
                          :id="`${$env.INSTANCE_ID}-filter-cooperation`"
                          role="group"
-                         :aria-label="$t('Kooperation', locale)"
+                         :aria-label="$t('Kooperation', {}, { locale: locale })"
                          v-if="activeFilterSelect === 'cooperation'">
 
                         <button class="embed-projects-filters-select-options-item"
@@ -243,7 +243,7 @@
 
                 <button class="embed-projects-filters-list-item"
                         v-for="filter in filters"
-                        :aria-label="`${$t('Filter entfernen', locale)}: ${translateField(filter.entity, 'name', locale)}`"
+                        :aria-label="`${$t('Filter entfernen', {}, { locale: locale })}: ${translateField(filter.entity, 'name', locale)}`"
                         @click.stop="clickToggleFilter(filter)">{{ translateField(filter.entity, 'name', locale) }}</button>
 
             </div>
@@ -332,11 +332,11 @@
 
             <div class="embed-projects-actions-item" v-if="!isLoadedFully">
 
-                <button class="embed-projects-button" @click="clickLoadMore()" v-if="!isLoadingMore">{{ $t('Mehr Projekte laden', locale) }}</button>
+                <button class="embed-projects-button" @click="clickLoadMore()" v-if="!isLoadingMore">{{ $t('Mehr Projekte laden', {}, { locale: locale }) }}</button>
                 <button class="embed-projects-button is-disabled"
                         disabled="true"
                         aria-disabled="true"
-                        v-else>{{ $t('Projekte werden geladen...', locale) }}</button>
+                        v-else>{{ $t('Projekte werden geladen...', {}, { locale: locale }) }}</button>
 
             </div>
 

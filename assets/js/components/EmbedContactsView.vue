@@ -13,7 +13,7 @@
                 <div class="embed-contacts-view-links" v-if="contact.type === 'person'&& officialEmployment?.id && officialEmployment?.company?.id">
 
                     <template v-if="contact.phone">
-                        {{ $t('Tel.', locale) }}: <a :href="'tel:'+contact.phone">{{ contact.phone }}</a><br>
+                        {{ $t('Tel.', {}, { locale: locale }) }}: <a :href="'tel:'+contact.phone">{{ contact.phone }}</a><br>
                     </template>
 
                     <div class="embed-contacts-view-links-icons">
@@ -42,7 +42,7 @@
                 </div>
 
                 <!--div class="embed-contacts-view-content-text" v-if="topicsHTML">
-                    <strong>{{ $t('Thema', locale) }}:</strong><br>
+                    <strong>{{ $t('Thema', {}, { locale: locale }) }}:</strong><br>
                     <div class="embed-contacts-view-content-description" v-html="topicsHTML"></div><br>
                 </div-->
 
@@ -69,7 +69,7 @@
 
                         <div class="embed-contacts-view-links">
 
-                            {{ $t('Tel.', locale) }}: <a :href="'tel:'+officialEmployment.company.phone">{{ officialEmployment.company.phone }}</a><br>
+                            {{ $t('Tel.', {}, { locale: locale }) }}: <a :href="'tel:'+officialEmployment.company.phone">{{ officialEmployment.company.phone }}</a><br>
 
                             <div class="embed-contacts-view-links-icons">
                                 <a v-if="officialEmployment.company.email" class="contact-link" :href="'mailto:'+officialEmployment.company.email" target="_blank">
@@ -109,7 +109,7 @@
                         <div class="embed-contacts-view-links">
 
                             <template v-if="contact.phone">
-                                {{ $t('Tel.', locale) }}: <a :href="'tel:'+contact.phone">{{ contact.phone }}</a><br>
+                                {{ $t('Tel.', {}, { locale: locale }) }}: <a :href="'tel:'+contact.phone">{{ contact.phone }}</a><br>
                             </template>
 
                             <div class="embed-contacts-view-links-icons">
@@ -138,16 +138,16 @@
 
                 <div class="embed-contacts-view-content-meta" v-if="contact?.createdAt">
                     <p>
-                        {{ $t('Erfasst von regiosuisse am', locale)}}: {{ $helpers.formatDate(contact.createdAt) }}
+                        {{ $t('Erfasst von regiosuisse am', {}, { locale: locale })}}: {{ $helpers.formatDate(contact.createdAt) }}
                         <template v-if="contact?.updatedAt">
-                            <br>{{ $t('Zuletzt aktualisiert am', locale)}}: {{ $helpers.formatDate(contact.updatedAt) }}
+                            <br>{{ $t('Zuletzt aktualisiert am', {}, { locale: locale })}}: {{ $helpers.formatDate(contact.updatedAt) }}
                         </template>
                     </p>
                 </div>
 
                 <div class="embed-contacts-view-content-text">
 
-                    <button type="button" class="embed-contacts-button" @click="clickDownloadVCard">{{ $t('Als Kontakt speichern', locale) }}</button>
+                    <button type="button" class="embed-contacts-button" @click="clickDownloadVCard">{{ $t('Als Kontakt speichern', {}, { locale: locale }) }}</button>
 
                 </div>
 

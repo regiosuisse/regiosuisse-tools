@@ -2,7 +2,7 @@
     <div class="embed-events" :class="[$env.INSTANCE_ID+'-events', {'is-responsive': responsive}]" @click.stop="clickInside">
         <div class="embed-events-search">
             <div class="embed-events-search-input">
-                <input type="text" :placeholder="$t('Suchbegriff', locale)" v-model="term"
+                <input type="text" :placeholder="$t('Suchbegriff', {}, { locale: locale })" v-model="term"
                        :class="{'has-value': term}"
                        @change="changeSearchTerm()"
                        @keyup="$event.keyCode === 13 ? changeSearchTerm() : null">
@@ -14,7 +14,7 @@
 
             <div class="embed-events-filters-select" data-filter-type="topics">
                 <div class="embed-events-filters-select-label"
-                     @click.stop="clickFilterSelect('topic')">{{ $t('Thema', locale) }}</div>
+                     @click.stop="clickFilterSelect('topic')">{{ $t('Thema', {}, { locale: locale }) }}</div>
 
                 <div class="embed-events-filters-select-icon"
                      :class="{'is-active': activeFilterSelect === 'topic'}"></div>
@@ -34,7 +34,7 @@
 
             <div class="embed-events-filters-select" data-filter-type="languages">
                 <div class="embed-events-filters-select-label"
-                     @click.stop="clickFilterSelect('language')">{{ $t('Durchführungssprache', locale) }}</div>
+                     @click.stop="clickFilterSelect('language')">{{ $t('Durchführungssprache', {}, { locale: locale }) }}</div>
 
                 <div class="embed-events-filters-select-icon"
                      :class="{'is-active': activeFilterSelect === 'language'}"></div>
@@ -54,7 +54,7 @@
 
             <div class="embed-events-filters-select" data-filter-type="locations">
                 <div class="embed-events-filters-select-label"
-                     @click.stop="clickFilterSelect('location')">{{ $t('Durchführungsort', locale) }}</div>
+                     @click.stop="clickFilterSelect('location')">{{ $t('Durchführungsort', {}, { locale: locale }) }}</div>
 
                 <div class="embed-events-filters-select-icon"
                      :class="{'is-active': activeFilterSelect === 'location'}"></div>
@@ -87,30 +87,30 @@
                     data-filter-type="type"
                     @click="clickToggleType()"
                     :aria-pressed="type === 'regiosuisse' ? 'true' : 'false'"
-                    :aria-label="$t('Nur regiosuisse-Veranstaltungen anzeigen', locale)"
+                    :aria-label="$t('Nur regiosuisse-Veranstaltungen anzeigen', {}, { locale: locale })"
             >
                 <span class="embed-events-filters-toggle-button"
                       :class="{ 'is-active': type === 'regiosuisse' }"></span>
                 <span class="embed-events-filters-toggle-label"
-                      :class="{ 'is-active': type === 'regiosuisse' }">{{ $t('Nur regiosuisse-Veranstaltungen anzeigen', locale) }}</span>
+                      :class="{ 'is-active': type === 'regiosuisse' }">{{ $t('Nur regiosuisse-Veranstaltungen anzeigen', {}, { locale: locale }) }}</span>
             </button>
 
             <button class="embed-events-filters-toggle"
                     data-filter-type="type"
                     @click="clickToggleArchive()"
                     :aria-pressed="archive ? 'true' : 'false'"
-                    :aria-label="$t('Vergangene Veranstaltungen anzeigen', locale)"
+                    :aria-label="$t('Vergangene Veranstaltungen anzeigen', {}, { locale: locale })"
             >
                 <span class="embed-events-filters-toggle-button"
                       :class="{ 'is-active': archive }"></span>
                 <span class="embed-events-filters-toggle-label"
-                      :class="{ 'is-active': archive }">{{ $t('Vergangene Veranstaltungen anzeigen', locale) }}</span>
+                      :class="{ 'is-active': archive }">{{ $t('Vergangene Veranstaltungen anzeigen', {}, { locale: locale }) }}</span>
             </button>
             
         </div>
 
         <div class="embed-events-filterbar">
-            <button class="button primary add-event-button" @click="showEventModal = true">{{ $t('event.submit', locale) }}</button>
+            <button class="button primary add-event-button" @click="showEventModal = true">{{ $t('event.submit', {}, { locale: locale }) }}</button>
         </div>
 
         <transition name="embed-events-list" mode="out-in">
@@ -160,8 +160,8 @@
 
         <div class="embed-events-actions" v-if="!isLoading">
             <div class="embed-events-actions-item" v-if="!isLoadedFully">
-                <a class="embed-events-button" @click="clickLoadMore()" v-if="!isLoadingMore">{{ $t('Mehr Einträge laden', locale) }}</a>
-                <a class="embed-events-button is-disabled" v-else>{{ $t('Einträge werden geladen...', locale) }}</a>
+                <a class="embed-events-button" @click="clickLoadMore()" v-if="!isLoadingMore">{{ $t('Mehr Einträge laden', {}, { locale: locale }) }}</a>
+                <a class="embed-events-button is-disabled" v-else>{{ $t('Einträge werden geladen...', {}, { locale: locale }) }}</a>
             </div>
         </div>
 
@@ -176,23 +176,23 @@
             <div class="event-form-modal">
                 <div class="event-form-header">
                     <img :src="$env.THEME_LOGO" alt="regiosuisse Logo" class="regiosuisse-logo">
-                    <h3 class="modal-title">{{ $t('event.submit.new', locale) }}</h3>
+                    <h3 class="modal-title">{{ $t('event.submit.new', {}, { locale: locale }) }}</h3>
                     <p class="header-description">
-                        {{ $t('event.submit.description', locale) }}
+                        {{ $t('event.submit.description', {}, { locale: locale }) }}
                     </p>
                 </div>
                 <form @submit.prevent="submitEvent" class="event-form">
                     <div class="event-form-columns">
                         <div class="event-form-column">
                             <div class="form-group">
-                                <label for="eventTitle">{{ $t('event.title', locale) }}</label>
-                                <small class="help-text">{{ $t('event.title.help', locale) }}</small>
+                                <label for="eventTitle">{{ $t('event.title', {}, { locale: locale }) }}</label>
+                                <small class="help-text">{{ $t('event.title.help', {}, { locale: locale }) }}</small>
                                 <input id="eventTitle" class="form-control" v-model="newEvent.title" required />
                             </div>
 
                             <div class="form-group">
-                                <label for="eventLocation">{{ $t('event.location', locale) }}</label>
-                                <small class="help-text">{{ $t('event.location.help', locale) }}</small>
+                                <label for="eventLocation">{{ $t('event.location', {}, { locale: locale }) }}</label>
+                                <small class="help-text">{{ $t('event.location.help', {}, { locale: locale }) }}</small>
                                 <tag-selector id="eventLocation"
                                     :locale="locale"
                                     :model="newEvent.locations"
@@ -203,8 +203,8 @@
                             </div>
 
                             <div class="form-group">
-                                <label for="eventTopics">{{ $t('event.topics', locale) }}</label>
-                                <small class="help-text">{{ $t('event.topics.help', locale) }}</small>
+                                <label for="eventTopics">{{ $t('event.topics', {}, { locale: locale }) }}</label>
+                                <small class="help-text">{{ $t('event.topics.help', {}, { locale: locale }) }}</small>
                                 <tag-selector id="eventTopics"
                                     :locale="locale"
                                     :model="newEvent.topics"
@@ -214,8 +214,8 @@
                             </div>
 
                             <div class="form-group">
-                                <label for="eventLanguages">{{ $t('event.languages', locale) }}</label>
-                                <small class="help-text">{{ $t('event.languages.help', locale) }}</small>
+                                <label for="eventLanguages">{{ $t('event.languages', {}, { locale: locale }) }}</label>
+                                <small class="help-text">{{ $t('event.languages.help', {}, { locale: locale }) }}</small>
                                 <tag-selector id="eventLanguages"
                                     :locale="locale"
                                     :model="newEvent.languages"
@@ -227,29 +227,29 @@
                         
                         <div class="event-form-column">
                             <div class="form-group">
-                                <label>{{ $t('event.contact', locale) }}</label>
-                                <small class="help-text">{{ $t('event.contact.help', locale) }}</small>
+                                <label>{{ $t('event.contact', {}, { locale: locale }) }}</label>
+                                <small class="help-text">{{ $t('event.contact.help', {}, { locale: locale }) }}</small>
                                 <div class="contact-fields">
                                     <div class="form-group">
-                                        <label for="contactName">{{ $t('event.contact.name', locale) }}</label>
+                                        <label for="contactName">{{ $t('event.contact.name', {}, { locale: locale }) }}</label>
                                         <input id="contactName" class="form-control" v-model="newEvent.contactInfo.name" />
                                     </div>
                                     <div class="form-group">
-                                        <label for="contactEmail">{{ $t('event.contact.email', locale) }}</label>
+                                        <label for="contactEmail">{{ $t('event.contact.email', {}, { locale: locale }) }}</label>
                                         <input id="contactEmail" type="email" class="form-control" v-model="newEvent.contactInfo.email" required />
                                     </div>
                                     <div class="form-group">
-                                        <label for="contactPhone">{{ $t('event.contact.phone', locale) }}</label>
+                                        <label for="contactPhone">{{ $t('event.contact.phone', {}, { locale: locale }) }}</label>
                                         <input id="contactPhone" class="form-control" v-model="newEvent.contactInfo.phone" />
                                     </div>
                                     <div class="form-group">
-                                        <label for="eventVenueLocation">{{ $t('event.venue_location', locale) }}</label>
-                                        <small class="help-text">{{ $t('event.venue_location.help', locale) }}</small>
+                                        <label for="eventVenueLocation">{{ $t('event.venue_location', {}, { locale: locale }) }}</label>
+                                        <small class="help-text">{{ $t('event.venue_location.help', {}, { locale: locale }) }}</small>
                                         <input id="eventVenueLocation" class="form-control" v-model="newEvent.location" />
                                     </div>
                                     <div class="form-group">
-                                        <label for="eventOrganizer">{{ $t('event.organizer', locale) }}</label>
-                                        <small class="help-text">{{ $t('event.organizer.help', locale) }}</small>
+                                        <label for="eventOrganizer">{{ $t('event.organizer', {}, { locale: locale }) }}</label>
+                                        <small class="help-text">{{ $t('event.organizer.help', {}, { locale: locale }) }}</small>
                                         <input id="eventOrganizer" class="form-control" v-model="newEvent.organizer" />
                                     </div>
                                 </div>
@@ -261,19 +261,19 @@
 
                     <!-- Registration link full width -->
                     <div class="form-group">
-                        <label for="eventRegistration">{{ $t('event.registration', locale) }}</label>
-                        <small class="help-text">{{ $t('event.registration.help', locale) }}</small>
+                        <label for="eventRegistration">{{ $t('event.registration', {}, { locale: locale }) }}</label>
+                        <small class="help-text">{{ $t('event.registration.help', {}, { locale: locale }) }}</small>
                         <input id="eventRegistration" type="url" class="form-control" v-model="newEvent.registration" />
                     </div>
 
                     <!-- New row for date, description and links -->
                     <div class="event-form-section">
                         <div class="form-group">
-                            <label>{{ $t('event.date', locale) }}</label>
-                            <small class="help-text">{{ $t('event.date.help', locale) }}</small>
+                            <label>{{ $t('event.date', {}, { locale: locale }) }}</label>
+                            <small class="help-text">{{ $t('event.date.help', {}, { locale: locale }) }}</small>
                             <div class="date-time-fields">
                                 <div class="date-time-field">
-                                    <label>{{ $t('event.start', locale) }}</label>
+                                    <label>{{ $t('event.start', {}, { locale: locale }) }}</label>
                                     <date-picker mode="dateTime" :is24hr="true" v-model="newEvent.startDate" :locale="'de'">
                                         <template v-slot="{ inputValue, inputEvents }">
                                             <input type="text" 
@@ -284,7 +284,7 @@
                                     </date-picker>
                                 </div>
                                 <div class="date-time-field">
-                                    <label>{{ $t('event.end', locale) }}</label>
+                                    <label>{{ $t('event.end', {}, { locale: locale }) }}</label>
                                     <date-picker mode="dateTime" :is24hr="true" v-model="newEvent.endDate" :locale="'de'">
                                         <template v-slot="{ inputValue, inputEvents }">
                                             <input type="text" 
@@ -298,44 +298,32 @@
                         </div>
 
                         <div class="form-group">
-                            <label for="eventDescription">{{ $t('event.description', locale) }}</label>
-                            <small class="help-text">{{ $t('event.description.help', locale) }}</small>
+                            <label for="eventDescription">{{ $t('event.description', {}, { locale: locale }) }}</label>
+                            <small class="help-text">{{ $t('event.description.help', {}, { locale: locale }) }}</small>
                             <textarea id="eventDescription" class="form-control" rows="5" v-model="newEvent.description" required></textarea>
                         </div>
 
                         <div class="form-group">
-                            <label>{{ $t('event.links', locale) }}</label>
-                            <small class="help-text">{{ $t('event.links.help', locale) }}</small>
+                            <label>{{ $t('event.links', {}, { locale: locale }) }}</label>
+                            <small class="help-text">{{ $t('event.links.help', {}, { locale: locale }) }}</small>
                             <div class="links-list">
                                 <div v-for="(link, index) in newEvent.links" :key="index" class="link-item">
-                                    <input type="text" class="form-control" v-model="link.label" :placeholder="$t('event.links.label', locale)">
+                                    <input type="text" class="form-control" v-model="link.label" :placeholder="$t('event.links.label', {}, { locale: locale })">
                                     <input type="text" class="form-control" v-model="link.value" placeholder="URL">
                                     <button type="button" class="button error" @click="removeLink(index)">
-                                        <span class="material-icons">{{ $t('job.links.remove', locale) }}</span>
+                                        <span class="material-icons">{{ $t('job.links.remove', {}, { locale: locale }) }}</span>
                                     </button>
                                 </div>
                             </div>
-                            <button type="button" class="button primary" @click="addLink">{{ $t('event.links.add', locale) }}</button>
+                            <button type="button" class="button primary" @click="addLink">{{ $t('event.links.add', {}, { locale: locale }) }}</button>
                         </div>
-                    </div>
-                     <!-- Dokumente  -->
-                    <div class="form-group documents-section">
-                        <label>{{ $t('event.files', locale) }}</label>
-                        <small class="help-text">{{ $t('event.files.help', locale) }}</small>
-                        <file-selector 
-                            :items="newEvent.files"
-                            :addLabel="$t('event.files.upload', locale)"
-                            :cancel-label="$t('event.cancel', locale)"
-                            :allowedTypes="'.pdf,.jpg,.jpeg,.png'"
-                            @changed="updateFiles">
-                        </file-selector>
                     </div>
 
                     <hr class="form-section-divider">
 
                     <div class="event-form-footer">
-                        <button type="button" class="button warning" @click="showEventModal = false">{{ $t('event.cancel', locale) }}</button>
-                        <button type="submit" class="button primary">{{ $t('event.save', locale) }}</button>
+                        <button type="button" class="button warning" @click="showEventModal = false">{{ $t('event.cancel', {}, { locale: locale }) }}</button>
+                        <button type="submit" class="button primary">{{ $t('event.save', {}, { locale: locale }) }}</button>
                     </div>
                 </form>
             </div>
@@ -349,7 +337,6 @@ import { translateField } from '../utils/filters';
 import EmbedEventsView from './EmbedEventsView';
 import {track, trackDevice, trackPageView} from '../utils/logger';
 import EventModal from './EventModal.vue';
-import FileSelector from './FileSelector.vue';
 import TagSelector from './TagSelector.vue';
 import { DatePicker } from 'v-calendar';
 import 'v-calendar/dist/style.css';
@@ -359,7 +346,6 @@ export default {
     components: {
         EmbedEventsView,
         EventModal,
-        FileSelector,
         TagSelector,
         DatePicker,
     },
@@ -819,7 +805,7 @@ export default {
             if (!this.newEvent.contactInfo.email) {
                 this.modal = {
                     type: 'error',
-                    message: this.$t('event.error.email_required', this.locale)
+                    message: this.$t('event.error.email_required', {}, { locale: this.locale })
                 };
                 return;
             }
@@ -879,12 +865,15 @@ export default {
                     // Show success message
                     this.modal = {
                         type: 'success',
-                        message: this.$t('event.success.created', this.locale)
+                        message: this.$t('event.success.created', {}, { locale: this.locale })
                     };
                     
                     // Open the new event in a new tab if there's a redirect URL
+                    // Leaving for the confirmation page: don't reload the list, the browser would cancel that
+                    // request mid-flight (Safari reports it as an unhandled "AxiosError: Network Error")
                     if (response.redirectUrl) {
                         window.location.href = response.redirectUrl;
+                        return;
                     }
                     
                     // Reset form
@@ -918,13 +907,9 @@ export default {
                 .catch(error => {
                     this.modal = {
                         type: 'error',
-                        message: error.response?.data?.error || this.$t('event.error.general', this.locale)
+                        message: error.response?.data?.error || this.$t('event.error.general', {}, { locale: this.locale })
                     };
                 });
-        },
-
-        updateFiles(files) {
-            this.newEvent.files = files;
         },
 
         addLink() {

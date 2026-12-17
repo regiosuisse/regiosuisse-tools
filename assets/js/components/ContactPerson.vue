@@ -985,6 +985,7 @@
 <script>
 import { mapState, mapGetters } from "vuex";
 import ClassicEditor from '../utils/ckeditor';
+import { withTranslations } from '../utils/translations';
 import TagSelector from "./TagSelector";
 import SingleSelector from "./SingleSelector";
 import Modal from "./Modal";
@@ -1298,7 +1299,7 @@ export default {
 
         this.originalContactGroups = [...this.contact.contactGroups];
 
-        this.contact.employments = contactsData.employments;
+        this.contact.employments = contactsData.employments.map((employment) => withTranslations(employment));
 
         this.contact.officialEmployment =
           this.contact.employments.find(
@@ -1639,11 +1640,12 @@ export default {
       return deleted;
     },
     ensureTranslations() {
-      if (!this.contact.translations) {
+      // empty objects are stored as empty JSON arrays; values set on an array are dropped when saving
+      if (!this.contact.translations || Array.isArray(this.contact.translations)) {
         this.contact.translations = { fr: {}, it: {} };
       }
       ['fr', 'it'].forEach(lang => {
-        if (!this.contact.translations[lang]) {
+        if (!this.contact.translations[lang] || Array.isArray(this.contact.translations[lang])) {
           this.contact.translations[lang] = {};
         }
         // Ensure all translatable fields exist

@@ -35,13 +35,13 @@
             </div>
 
             <template v-if="linksHTML">
-                <h3>{{ $t('Links', locale) }}</h3>
+                <h3>{{ $t('Links', {}, { locale: locale }) }}</h3>
                 <p v-html="linksHTML"></p>
             </template>
 
             <template class="embed-posts-view-content-downloads" v-if="translateField(post, 'files', locale)?.length">
 
-                <h4>{{ $t('Downloads', locale) }}</h4>
+                <h4>{{ $t('Downloads', {}, { locale: locale }) }}</h4>
 
                 <div class="embed-posts-view-content-downloads-download" v-for="(file, index) in translateField(post, 'files', locale)">
 

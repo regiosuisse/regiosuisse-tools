@@ -7,7 +7,7 @@
         <div class="embed-regions-search">
 
             <div class="embed-regions-search-input">
-                <input type="text" :placeholder="viewMode === 'city' ? selectedCity.name : $t('Nach Gemeinde suchen', locale)" v-model="term"
+                <input type="text" :placeholder="viewMode === 'city' ? selectedCity.name : $t('Nach Gemeinde suchen', {}, { locale: locale })" v-model="term"
                        :class="{'has-value': (term || viewMode === 'city')}">
                 <div class="embed-regions-search-input-icon" @click.stop="viewMode = 'map'" v-if="!term && viewMode === 'city'"></div>
                 <div class="embed-regions-search-input-icon" @click.stop="term = null" v-else></div>
@@ -17,13 +17,13 @@
                             {{ city.name }}
                     </button>
                     <div v-if="!searchResultItems.length">
-                        <em>{{ $t('Keine Ergebnisse', locale) }}</em>
+                        <em>{{ $t('Keine Ergebnisse', {}, { locale: locale }) }}</em>
                     </div>
                 </div>
             </div>
 
             <div class="embed-regions-search-input" v-if="viewMode === 'city'">
-                <button class="embed-regions-button" @click="viewMode = 'map'">{{ $t('Zurück zur Kartenansicht', locale) }}</button>
+                <button class="embed-regions-button" @click="viewMode = 'map'">{{ $t('Zurück zur Kartenansicht', {}, { locale: locale }) }}</button>
             </div>
 
         </div>
@@ -43,11 +43,11 @@
                             <div v-if="region.description" v-html="translateField(region, 'description', locale)"></div>
 
                             <p v-if="translateField(region, 'url', locale)">
-                                <a :href="translateField(region, 'url', locale)" target="_blank">{{ $t('Mehr Informationen zur Region', locale) }}</a>
+                                <a :href="translateField(region, 'url', locale)" target="_blank">{{ $t('Mehr Informationen zur Region', {}, { locale: locale }) }}</a>
                             </p>
 
                             <p>
-                                <strong>{{ $t('Gemeinden in dieser Region', locale) }}:</strong><br>
+                                <strong>{{ $t('Gemeinden in dieser Region', {}, { locale: locale }) }}:</strong><br>
                                 <template v-for="(city, idx) in region.cities.slice(0, showRegionCities[region.id] ? 1000 : 10)">
                                     {{ idx === 0 ? '' : ', ' }}
                                     {{ getCityById(city.id)?.name }}
@@ -57,10 +57,10 @@
                             <p v-if="region.cities.length > 10">
                                 <button v-if="!showRegionCities[region.id]"
                                         @click="showRegionCities[region.id] = true"
-                                        class="embed-regions-button">{{ $t('Weitere {count} Gemeinden anzeigen', locale, {count: region.cities.length - 10}) }}</button>
+                                        class="embed-regions-button">{{ $t('Weitere {count} Gemeinden anzeigen', {count: region.cities.length - 10}, { locale: locale }) }}</button>
                                 <button v-else-if="showRegionCities[region.id]"
                                         @click="showRegionCities[region.id] = false"
-                                        class="embed-regions-button">{{ $t('Weniger anzeigen', locale) }}</button>
+                                        class="embed-regions-button">{{ $t('Weniger anzeigen', {}, { locale: locale }) }}</button>
                             </p>
 
                         </div>
@@ -70,10 +70,10 @@
                             <div class="embed-regions-content-context-data-column-contact" v-if="!region.contacts.length">
                                 <div class="embed-regions-content-context-data-column-contact-content">
                                     <p class="embed-regions-content-context-data-column-contact-content-description">
-                                        <strong>{{ $t('Leider wurden keine Kontakte gefunden.', locale) }}</strong><br>
+                                        <strong>{{ $t('Leider wurden keine Kontakte gefunden.', {}, { locale: locale }) }}</strong><br>
                                     </p>
                                     <p class="embed-regions-content-context-data-column-contact-content-description">
-                                        <span v-html="$t('Versuchen Sie es in der <a href=\'https://regiosuisse.ch/adressen\'>Expertendatenbank</a>.', locale)"></span>
+                                        <span v-html="$t('Versuchen Sie es in der <a href=\'https://regiosuisse.ch/adressen\'>Expertendatenbank</a>.', {}, { locale: locale })"></span>
                                     </p>
                                 </div>
                             </div>
@@ -129,7 +129,7 @@
                         <button class="embed-regions-content-context-nav-item"
                                 v-for="rt in regionTypes"
                                 @click="clickRegionType(rt.id)"
-                                :class="{'active': regionType === rt.id}">{{ $t(rt.name, locale) }}</button>
+                                :class="{'active': regionType === rt.id}">{{ $t(rt.name, {}, { locale: locale }) }}</button>
 
                     </div>
 
@@ -142,19 +142,19 @@
                             <div v-if="selectedRegion.description" v-html="translateField(selectedRegion, 'description', locale)"></div>
 
                             <p v-if="translateField(selectedRegion, 'url', locale)">
-                                <a :href="translateField(selectedRegion, 'url', locale)" target="_blank">{{ $t('Mehr Informationen zur Region', locale) }}</a>
+                                <a :href="translateField(selectedRegion, 'url', locale)" target="_blank">{{ $t('Mehr Informationen zur Region', {}, { locale: locale }) }}</a>
                             </p>
 
                             <p>
-                                <strong>{{ $t('Gemeinden in dieser Region', locale) }}:</strong><br>
+                                <strong>{{ $t('Gemeinden in dieser Region', {}, { locale: locale }) }}:</strong><br>
                                 <template v-for="(city, idx) in selectedRegion.cities.slice(0, showRegionCities[selectedRegion.id] ? 1000 : 10)">
                                     {{ idx === 0 ? '' : ', ' }}
                                     {{ getCityById(city.id)?.name }}
                                 </template>
                                 <template v-if="selectedRegion.cities.length > 10">
                                     /
-                                    <a v-if="!showRegionCities[selectedRegion.id]" @click="showRegionCities[selectedRegion.id] = true">{{ $t('Weitere {count} Gemeinden anzeigen', locale, {count: selectedRegion.cities.length - 10}) }}</a>
-                                    <a v-else-if="showRegionCities[selectedRegion.id]" @click="showRegionCities[selectedRegion.id] = false">{{ $t('Weniger anzeigen', locale) }}</a>
+                                    <a v-if="!showRegionCities[selectedRegion.id]" @click="showRegionCities[selectedRegion.id] = true">{{ $t('Weitere {count} Gemeinden anzeigen', {count: selectedRegion.cities.length - 10}, { locale: locale }) }}</a>
+                                    <a v-else-if="showRegionCities[selectedRegion.id]" @click="showRegionCities[selectedRegion.id] = false">{{ $t('Weniger anzeigen', {}, { locale: locale }) }}</a>
                                 </template>
                             </p>
 
@@ -166,10 +166,10 @@
                             <div class="embed-regions-content-context-data-column-contact" v-if="!selectedRegion.contacts.length">
                                 <div class="embed-regions-content-context-data-column-contact-content">
                                     <p class="embed-regions-content-context-data-column-contact-content-description">
-                                        <strong>{{ $t('Leider wurden keine Kontakte gefunden.', locale) }}</strong><br>
+                                        <strong>{{ $t('Leider wurden keine Kontakte gefunden.', {}, { locale: locale }) }}</strong><br>
                                     </p>
                                     <p class="embed-regions-content-context-data-column-contact-content-description">
-                                        <span v-html="$t('Versuchen Sie es in der <a href=\'https://regiosuisse.ch/adressen\'>Expertendatenbank</a>.', locale)"></span>
+                                        <span v-html="$t('Versuchen Sie es in der <a href=\'https://regiosuisse.ch/adressen\'>Expertendatenbank</a>.', {}, { locale: locale })"></span>
                                     </p>
                                 </div>
                             </div>

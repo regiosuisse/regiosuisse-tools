@@ -10,7 +10,7 @@
 
                 <div class="embed-circular-economy-projects-content-filter-section" v-if="types.includes('project')">
                     <div class="embed-circular-economy-projects-content-filter-section-label">
-                        {{ $t('Kategorie', locale) }}
+                        {{ $t('Kategorie', {}, { locale: locale }) }}
                     </div>
                     <div class="embed-circular-economy-projects-content-filter-section-options">
                         <button class="embed-circular-economy-projects-content-filter-section-options-option"
@@ -24,7 +24,7 @@
 
                 <div class="embed-circular-economy-projects-content-filter-section" v-if="types.includes('project')">
                     <div class="embed-circular-economy-projects-content-filter-section-label">
-                        {{ $t('Finanzierung', locale) }}
+                        {{ $t('Finanzierung', {}, { locale: locale }) }}
                     </div>
                     <div class="embed-circular-economy-projects-content-filter-section-options">
                         <button class="embed-circular-economy-projects-content-filter-section-options-option"
@@ -38,7 +38,7 @@
 
                 <div class="embed-circular-economy-projects-content-filter-section" v-if="types.includes('project')">
                     <div class="embed-circular-economy-projects-content-filter-section-label">
-                        {{ $t('Sektor / Branche', locale) }}
+                        {{ $t('Sektor / Branche', {}, { locale: locale }) }}
                     </div>
                     <div class="embed-circular-economy-projects-content-filter-section-options">
                         <button class="embed-circular-economy-projects-content-filter-section-options-option"
@@ -52,7 +52,7 @@
 
                 <div class="embed-circular-economy-projects-content-filter-section" v-if="types.includes('project')">
                     <div class="embed-circular-economy-projects-content-filter-section-label">
-                        {{ $t('Geographische Region', locale) }}
+                        {{ $t('Geographische Region', {}, { locale: locale }) }}
                     </div>
                     <div class="embed-circular-economy-projects-content-filter-section-options">
                         <button class="embed-circular-economy-projects-content-filter-section-options-option"
@@ -66,7 +66,7 @@
 
                 <div class="embed-circular-economy-projects-content-filter-section" v-if="types.includes('exemplary')">
                     <div class="embed-circular-economy-projects-content-filter-section-label">
-                        {{ $t('Handlungsebene', locale) }}
+                        {{ $t('Handlungsebene', {}, { locale: locale }) }}
                     </div>
                     <div class="embed-circular-economy-projects-content-filter-section-options">
                         <button class="embed-circular-economy-projects-content-filter-section-options-option"
@@ -80,7 +80,7 @@
 
                 <div class="embed-circular-economy-projects-content-filter-section" v-if="types.includes('exemplary')">
                     <div class="embed-circular-economy-projects-content-filter-section-label">
-                        {{ $t('Thematischer Bereich', locale) }}
+                        {{ $t('Thematischer Bereich', {}, { locale: locale }) }}
                     </div>
                     <div class="embed-circular-economy-projects-content-filter-section-options">
                         <button class="embed-circular-economy-projects-content-filter-section-options-option"
@@ -94,7 +94,7 @@
 
                 <div class="embed-circular-economy-projects-content-filter-section" v-if="types.includes('exemplary')">
                     <div class="embed-circular-economy-projects-content-filter-section-label">
-                        {{ $t('Handlungsfelder', locale) }}
+                        {{ $t('Handlungsfelder', {}, { locale: locale }) }}
                     </div>
                     <div class="embed-circular-economy-projects-content-filter-section-options">
                         <button class="embed-circular-economy-projects-content-filter-section-options-option"
@@ -108,7 +108,7 @@
 
                 <div class="embed-circular-economy-projects-content-filter-section" v-if="types.includes('exemplary')">
                     <div class="embed-circular-economy-projects-content-filter-section-label">
-                        {{ $t('Art der betroffenen öffentlichen Politik', locale) }}
+                        {{ $t('Art der betroffenen öffentlichen Politik', {}, { locale: locale }) }}
                     </div>
                     <div class="embed-circular-economy-projects-content-filter-section-options">
                         <button class="embed-circular-economy-projects-content-filter-section-options-option"
@@ -122,7 +122,7 @@
 
                 <div class="embed-circular-economy-projects-content-filter-section" v-if="types.includes('exemplary')">
                     <div class="embed-circular-economy-projects-content-filter-section-label">
-                        {{ $t('Einzubindende Akteurinnen und Akteure', locale) }}
+                        {{ $t('Einzubindende Akteurinnen und Akteure', {}, { locale: locale }) }}
                     </div>
                     <div class="embed-circular-economy-projects-content-filter-section-options">
                         <button class="embed-circular-economy-projects-content-filter-section-options-option"
@@ -213,7 +213,7 @@
                         <div class="embed-circular-economy-projects-content-project-attributes-attribute"
                              v-if="(translateField(project, 'files', locale) || []).length">
 
-                            <div class="embed-circular-economy-projects-content-project-attributes-attribute-label">{{ $t('Downloads', locale) }}</div>
+                            <div class="embed-circular-economy-projects-content-project-attributes-attribute-label">{{ $t('Downloads', {}, { locale: locale }) }}</div>
 
                             <div class="embed-circular-economy-projects-content-project-attributes-attribute-values">
                                 <div class="embed-circular-economy-projects-content-project-attributes-attribute-values-value"
@@ -229,7 +229,7 @@
                         <div class="embed-circular-economy-projects-content-project-attributes-attribute"
                              v-if="(translateField(project, 'links', locale) || []).length">
 
-                            <div class="embed-circular-economy-projects-content-project-attributes-attribute-label">{{ $t('Links', locale) }}</div>
+                            <div class="embed-circular-economy-projects-content-project-attributes-attribute-label">{{ $t('Links', {}, { locale: locale }) }}</div>
 
                             <div class="embed-circular-economy-projects-content-project-attributes-attribute-values">
                                 <div class="embed-circular-economy-projects-content-project-attributes-attribute-values-value"
@@ -243,7 +243,7 @@
                         <div class="embed-circular-economy-projects-content-project-attributes-attribute"
                              v-if="project.topics?.length">
 
-                            <div class="embed-circular-economy-projects-content-project-attributes-attribute-label">{{ $t('Kategorie', locale) }}</div>
+                            <div class="embed-circular-economy-projects-content-project-attributes-attribute-label">{{ $t('Kategorie', {}, { locale: locale }) }}</div>
 
                             <div class="embed-circular-economy-projects-content-project-attributes-attribute-values">
                                 <div class="embed-circular-economy-projects-content-project-attributes-attribute-values-value"
@@ -257,7 +257,7 @@
                         <div class="embed-circular-economy-projects-content-project-attributes-attribute"
                              v-if="project.instruments?.length">
 
-                            <div class="embed-circular-economy-projects-content-project-attributes-attribute-label">{{ $t('Finanzierung', locale) }}</div>
+                            <div class="embed-circular-economy-projects-content-project-attributes-attribute-label">{{ $t('Finanzierung', {}, { locale: locale }) }}</div>
 
                             <div class="embed-circular-economy-projects-content-project-attributes-attribute-values">
                                 <div class="embed-circular-economy-projects-content-project-attributes-attribute-values-value"
@@ -271,7 +271,7 @@
                         <div class="embed-circular-economy-projects-content-project-attributes-attribute"
                              v-if="project.businessSectors?.length">
 
-                            <div class="embed-circular-economy-projects-content-project-attributes-attribute-label">{{ $t('Sektor / Branche', locale) }}</div>
+                            <div class="embed-circular-economy-projects-content-project-attributes-attribute-label">{{ $t('Sektor / Branche', {}, { locale: locale }) }}</div>
 
                             <div class="embed-circular-economy-projects-content-project-attributes-attribute-values">
                                 <div class="embed-circular-economy-projects-content-project-attributes-attribute-values-value"
@@ -285,7 +285,7 @@
                         <div class="embed-circular-economy-projects-content-project-attributes-attribute"
                              v-if="project.geographicRegions?.length">
 
-                            <div class="embed-circular-economy-projects-content-project-attributes-attribute-label">{{ $t('Geographische Region', locale) }}</div>
+                            <div class="embed-circular-economy-projects-content-project-attributes-attribute-label">{{ $t('Geographische Region', {}, { locale: locale }) }}</div>
 
                             <div class="embed-circular-economy-projects-content-project-attributes-attribute-values">
                                 <div class="embed-circular-economy-projects-content-project-attributes-attribute-values-value"
@@ -299,7 +299,7 @@
                         <div class="embed-circular-economy-projects-content-project-attributes-attribute"
                              v-if="project.tags.map(e => getTagById(e.id)).filter(e => e?.context === 'circularEconomyProject:hierarchy')?.length">
 
-                            <div class="embed-circular-economy-projects-content-project-attributes-attribute-label">{{ $t('Handlungsebene', locale) }}</div>
+                            <div class="embed-circular-economy-projects-content-project-attributes-attribute-label">{{ $t('Handlungsebene', {}, { locale: locale }) }}</div>
 
                             <div class="embed-circular-economy-projects-content-project-attributes-attribute-values">
                                 <div class="embed-circular-economy-projects-content-project-attributes-attribute-values-value"
@@ -313,7 +313,7 @@
                         <div class="embed-circular-economy-projects-content-project-attributes-attribute"
                              v-if="project.tags.map(e => getTagById(e.id)).filter(e => e?.context === 'circularEconomyProject:topic')?.length">
 
-                            <div class="embed-circular-economy-projects-content-project-attributes-attribute-label">{{ $t('Thematischer Bereich', locale) }}</div>
+                            <div class="embed-circular-economy-projects-content-project-attributes-attribute-label">{{ $t('Thematischer Bereich', {}, { locale: locale }) }}</div>
 
                             <div class="embed-circular-economy-projects-content-project-attributes-attribute-values">
                                 <div class="embed-circular-economy-projects-content-project-attributes-attribute-values-value"
@@ -327,7 +327,7 @@
                         <div class="embed-circular-economy-projects-content-project-attributes-attribute"
                              v-if="project.tags.map(e => getTagById(e.id)).filter(e => e?.context === 'circularEconomyProject:action')?.length">
 
-                            <div class="embed-circular-economy-projects-content-project-attributes-attribute-label">{{ $t('Handlungsfelder', locale) }}</div>
+                            <div class="embed-circular-economy-projects-content-project-attributes-attribute-label">{{ $t('Handlungsfelder', {}, { locale: locale }) }}</div>
 
                             <div class="embed-circular-economy-projects-content-project-attributes-attribute-values">
                                 <div class="embed-circular-economy-projects-content-project-attributes-attribute-values-value"
@@ -341,7 +341,7 @@
                         <div class="embed-circular-economy-projects-content-project-attributes-attribute"
                              v-if="project.tags.map(e => getTagById(e.id)).filter(e => e?.context === 'circularEconomyProject:policy')?.length">
 
-                            <div class="embed-circular-economy-projects-content-project-attributes-attribute-label">{{ $t('Art der betroffenen öffentlichen Politik', locale) }}</div>
+                            <div class="embed-circular-economy-projects-content-project-attributes-attribute-label">{{ $t('Art der betroffenen öffentlichen Politik', {}, { locale: locale }) }}</div>
 
                             <div class="embed-circular-economy-projects-content-project-attributes-attribute-values">
                                 <div class="embed-circular-economy-projects-content-project-attributes-attribute-values-value"
@@ -355,7 +355,7 @@
                         <div class="embed-circular-economy-projects-content-project-attributes-attribute"
                              v-if="project.tags.map(e => getTagById(e.id)).filter(e => e?.context === 'circularEconomyProject:actor')?.length">
 
-                            <div class="embed-circular-economy-projects-content-project-attributes-attribute-label">{{ $t('Einzubindende Akteurinnen und Akteure', locale) }}</div>
+                            <div class="embed-circular-economy-projects-content-project-attributes-attribute-label">{{ $t('Einzubindende Akteurinnen und Akteure', {}, { locale: locale }) }}</div>
 
                             <div class="embed-circular-economy-projects-content-project-attributes-attribute-values">
                                 <div class="embed-circular-economy-projects-content-project-attributes-attribute-values-value"

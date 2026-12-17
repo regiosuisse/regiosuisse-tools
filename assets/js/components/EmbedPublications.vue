@@ -5,7 +5,7 @@
         <div class="embed-publications-search">
 
             <div class="embed-publications-search-input">
-                <input type="text" :placeholder="$t('Suchbegriff', locale)" v-model="term"
+                <input type="text" :placeholder="$t('Suchbegriff', {}, { locale: locale })" v-model="term"
                        :class="{'has-value': term}"
                        @change="changeSearchTerm()"
                        @keyup="$event.keyCode === 13 ? changeSearchTerm() : null">
@@ -19,7 +19,7 @@
             <div class="embed-publications-filters-select" data-filter-type="topics">
 
                 <div class="embed-publications-filters-select-label"
-                     @click.stop="clickFilterSelect('topic')">{{ $t('Thema', locale) }}</div>
+                     @click.stop="clickFilterSelect('topic')">{{ $t('Thema', {}, { locale: locale }) }}</div>
 
                 <div class="embed-publications-filters-select-icon"
                      :class="{'is-active': activeFilterSelect === 'topic'}"></div>
@@ -44,7 +44,7 @@
             <div class="embed-publications-filters-select" data-filter-type="geographicRegions">
 
                 <div class="embed-publications-filters-select-label"
-                     @click.stop="clickFilterSelect('geographicRegion')">{{ $t('Geographische Region', locale) }}</div>
+                     @click.stop="clickFilterSelect('geographicRegion')">{{ $t('Geographische Region', {}, { locale: locale }) }}</div>
 
                 <div class="embed-publications-filters-select-icon"
                      :class="{'is-active': activeFilterSelect === 'geographicRegion'}"></div>
@@ -69,7 +69,7 @@
             <div class="embed-publications-filters-select" data-filter-type="languages">
 
                 <div class="embed-publications-filters-select-label"
-                     @click.stop="clickFilterSelect('language')">{{ $t('Sprache', locale) }}</div>
+                     @click.stop="clickFilterSelect('language')">{{ $t('Sprache', {}, { locale: locale }) }}</div>
 
                 <div class="embed-publications-filters-select-icon"
                      :class="{'is-active': activeFilterSelect === 'language'}"></div>
@@ -94,7 +94,7 @@
             <div class="embed-publications-filters-select" data-filter-type="years">
 
                 <div class="embed-publications-filters-select-label"
-                     @click.stop="clickFilterSelect('year')">{{ $t('Jahr', locale) }}</div>
+                     @click.stop="clickFilterSelect('year')">{{ $t('Jahr', {}, { locale: locale }) }}</div>
 
                 <div class="embed-publications-filters-select-icon"
                      :class="{'is-active': activeFilterSelect === 'year'}"></div>
@@ -119,7 +119,7 @@
             <div class="embed-publications-filters-select" data-filter-type="types">
 
                 <div class="embed-publications-filters-select-label"
-                     @click.stop="clickFilterSelect('type')">{{ $t('Typ', locale) }}</div>
+                     @click.stop="clickFilterSelect('type')">{{ $t('Typ', {}, { locale: locale }) }}</div>
 
                 <div class="embed-publications-filters-select-icon"
                      :class="{'is-active': activeFilterSelect === 'type'}"></div>
@@ -144,7 +144,7 @@
             <div class="embed-publications-filters-select" data-filter-type="licenseTypes">
 
                 <div class="embed-publications-filters-select-label"
-                     @click.stop="clickFilterSelect('licenseType')">{{ $t('Lizenz', locale) }}</div>
+                     @click.stop="clickFilterSelect('licenseType')">{{ $t('Lizenz', {}, { locale: locale }) }}</div>
 
                 <div class="embed-publications-filters-select-icon"
                      :class="{'is-active': activeFilterSelect === 'licenseType'}"></div>
@@ -177,7 +177,7 @@
         </div>
 
         <div class="embed-publications-filterbar">
-            <button class="button primary add-publication-button" @click="showPublicationModal = true">{{ $t('publication.submit', locale) }}</button>
+            <button class="button primary add-publication-button" @click="showPublicationModal = true">{{ $t('publication.submit', {}, { locale: locale }) }}</button>
         </div>
 
         <transition name="embed-publications-list" mode="out-in">
@@ -200,40 +200,40 @@
                         <div class="embed-publications-list-item-content-attributes">
 
                             <div class="embed-publications-list-item-content-attributes-item">
-                                <p><strong>{{ $t('Typ', locale) }}</strong></p>
-                                <p v-if="publication.type === 'project'">{{ $t('Projekt', locale) }}</p>
-                                <p v-else>{{ $t('Publikation', locale) }}</p>
+                                <p><strong>{{ $t('Typ', {}, { locale: locale }) }}</strong></p>
+                                <p v-if="publication.type === 'project'">{{ $t('Projekt', {}, { locale: locale }) }}</p>
+                                <p v-else>{{ $t('Publikation', {}, { locale: locale }) }}</p>
                             </div>
 
                             <div class="embed-publications-list-item-content-attributes-item">
-                                <p><strong>{{ $t('Autor:innen', locale) }}</strong></p>
+                                <p><strong>{{ $t('Autor:innen', {}, { locale: locale }) }}</strong></p>
                                 <p v-html="publication.authors.map(e => e.name).join('<br>') || '-'"></p>
                             </div>
 
                             <div class="embed-publications-list-item-content-attributes-item">
-                                <p><strong>{{ $t('Organisation / Institution', locale) }}</strong></p>
+                                <p><strong>{{ $t('Organisation / Institution', {}, { locale: locale }) }}</strong></p>
                                 <p v-html="publication.organizations.map(e => e.name).join('<br>') || '-'"></p>
                             </div>
 
                             <div class="embed-publications-list-item-content-attributes-item" v-if="publication.startDate === publication.endDate">
-                                <p><strong>{{ $t('Jahr', locale) }}</strong></p>
+                                <p><strong>{{ $t('Jahr', {}, { locale: locale }) }}</strong></p>
                                 <p>{{ $helpers.formatDate(publication.startDate, 'YYYY') || '-' }}</p>
                             </div>
 
                             <div class="embed-publications-list-item-content-attributes-item" v-else-if="publication.startDate && publication.endDate">
-                                <p><strong>{{ $t('Zeitraum', locale) }}</strong></p>
+                                <p><strong>{{ $t('Zeitraum', {}, { locale: locale }) }}</strong></p>
                                 <p>{{ $helpers.formatDateRange(publication.startDate, publication.endDate, 'YYYY') || '-' }}</p>
                             </div>
 
                             <div class="embed-publications-list-item-content-attributes-item" v-else>
-                                <p><strong>{{ $t('Jahr', locale) }}</strong></p>
+                                <p><strong>{{ $t('Jahr', {}, { locale: locale }) }}</strong></p>
                                 <p>-</p>
                             </div>
 
                             <div class="embed-publications-list-item-content-attributes-item">
-                                <p><strong>{{ $t('Lizenz', locale) }}</strong></p>
+                                <p><strong>{{ $t('Lizenz', {}, { locale: locale }) }}</strong></p>
                                 <p v-if="publication.licenseType !== 'Other'">
-                                    <a :href="licenseTypes.find(e => e.type === publication.licenseType).url" target="_blank" @click.stop>
+                                    <a :href="licenseTypes.find(e => e.type === publication.licenseType)?.url" target="_blank" @click.stop>
                                         {{ translateField(licenseTypes.find(e => e.type === publication.licenseType), 'name', locale) || '-' }}
                                     </a>
                                 </p>
@@ -246,7 +246,7 @@
                             </div>
 
                             <div class="embed-publications-list-item-content-attributes-item">
-                                <p><strong>{{ $t('Nutzungsbedingungen', locale) }}</strong></p>
+                                <p><strong>{{ $t('Nutzungsbedingungen', {}, { locale: locale }) }}</strong></p>
                                 <p v-if="publication.licenseType !== 'Other'">
                                     {{ translateField(licenseTypes.find(e => e.type === publication.licenseType), 'attribution', locale) || '-' }}
                                 </p>
@@ -254,17 +254,17 @@
                             </div>
 
                             <div class="embed-publications-list-item-content-attributes-item">
-                                <p><strong>{{ $t('Rechte-Inhaber:in', locale) }}</strong></p>
+                                <p><strong>{{ $t('Rechte-Inhaber:in', {}, { locale: locale }) }}</strong></p>
                                 <p>{{ translateField(publication, 'rightsHolder', locale) || '-' }}</p>
                             </div>
 
                             <div class="embed-publications-list-item-content-attributes-item">
-                                <p><strong>{{ $t('Tags', locale) }}</strong></p>
+                                <p><strong>{{ $t('Tags', {}, { locale: locale }) }}</strong></p>
                                 <p>{{ (translateField(publication, 'keywords', locale) || '').split(',').map(e => e.trim()).join(', ') || '-' }}</p>
                             </div>
 
                             <div class="embed-publications-list-item-content-attributes-item" v-if="(publication.files || []).length">
-                                <p><strong>{{ $t('Zusatzdokumente', locale) }}</strong></p>
+                                <p><strong>{{ $t('Zusatzdokumente', {}, { locale: locale }) }}</strong></p>
                                 <p>
                                     <template v-for="file in (publication.files || [])">
                                         <a :href="$env.HOST+'/api/v1/files/download/'+file.id+'.'+file.extension" :download="file.name + '.' + file.extension" @click.stop>{{ file.name }}</a><br>
@@ -290,42 +290,42 @@
             <div class="publication-form-modal">
                 <div class="publication-form-header">
                     <img :src="$env.THEME_LOGO" alt="regiosuisse Logo" class="regiosuisse-logo">
-                    <h3 class="modal-title">{{ $t('publication.submit.new', locale) }}</h3>
+                    <h3 class="modal-title">{{ $t('publication.submit.new', {}, { locale: locale }) }}</h3>
                     <p class="header-description">
-                        {{ $t('publication.submit.description', locale) }}
+                        {{ $t('publication.submit.description', {}, { locale: locale }) }}
                     </p>
                 </div>
                 <form @submit.prevent="submitPublication" class="publication-form">
                     <div class="publication-form-columns">
                         <div class="publication-form-column">
                             <div class="form-group">
-                                <label for="publicationTitle">{{ $t('publication.title', locale) }}</label>
-                                <small class="help-text">{{ $t('publication.title.help', locale) }}</small>
+                                <label for="publicationTitle">{{ $t('publication.title', {}, { locale: locale }) }}</label>
+                                <small class="help-text">{{ $t('publication.title.help', {}, { locale: locale }) }}</small>
                                 <input id="publicationTitle" class="form-control" v-model="newPublication.title" required />
                             </div>
                             <div class="form-group">
-                                <label for="publicationDescription">{{ $t('publication.description', locale) }}</label>
-                                <small class="help-text">{{ $t('publication.description.help', locale) }}</small>
+                                <label for="publicationDescription">{{ $t('publication.description', {}, { locale: locale }) }}</label>
+                                <small class="help-text">{{ $t('publication.description.help', {}, { locale: locale }) }}</small>
                                 <textarea id="publicationDescription" class="form-control" rows="5" v-model="newPublication.description" required></textarea>
                             </div>
                             <div class="form-group">
-                                <label for="publicationType">{{ $t('publication.type', locale) }}</label>
-                                <small class="help-text">{{ $t('publication.type.help', locale) }}</small>
+                                <label for="publicationType">{{ $t('publication.type', {}, { locale: locale }) }}</label>
+                                <small class="help-text">{{ $t('publication.type.help', {}, { locale: locale }) }}</small>
                                 <select id="publicationType" class="form-control" v-model="newPublication.type" required>
                                     <option :value="'publication'">{{ $t('Publikation') }}</option>
                                     <option :value="'project'">{{ $t('Projekt') }}</option>
                                 </select>
                             </div>
                             <div class="form-group">
-                                <label for="publicationUrl">{{ $t('publication.url', locale) }}</label>
-                                <small class="help-text">{{ $t('publication.url.help', locale) }}</small>
+                                <label for="publicationUrl">{{ $t('publication.url', {}, { locale: locale }) }}</label>
+                                <small class="help-text">{{ $t('publication.url.help', {}, { locale: locale }) }}</small>
                                 <input id="publicationUrl" type="text" class="form-control" v-model="newPublication.url" />
                             </div>
                             <div class="form-group">
-                                <label for="publicationStartDate" v-if="newPublication.type === 'project'">{{ $t('publication.startDate', locale) }}</label>
-                                <label for="publicationStartDate" v-else>{{ $t('publication.publicationDate', locale) }}</label>
-                                <small class="help-text" v-if="newPublication.type === 'project'">{{ $t('publication.startDate.help', locale) }}</small>
-                                <small class="help-text" v-else>{{ $t('publication.publicationDate.help', locale) }}</small>
+                                <label for="publicationStartDate" v-if="newPublication.type === 'project'">{{ $t('publication.startDate', {}, { locale: locale }) }}</label>
+                                <label for="publicationStartDate" v-else>{{ $t('publication.publicationDate', {}, { locale: locale }) }}</label>
+                                <small class="help-text" v-if="newPublication.type === 'project'">{{ $t('publication.startDate.help', {}, { locale: locale }) }}</small>
+                                <small class="help-text" v-else>{{ $t('publication.publicationDate.help', {}, { locale: locale }) }}</small>
                                 <date-picker mode="date" :is24hr="true" v-model="newPublication.startDate" :locale="'de'" @update:modelValue="newPublication.endDate = newPublication.startDate">
                                     <template v-slot="{ inputValue, inputEvents }">
                                         <input type="text"
@@ -337,8 +337,8 @@
                                 </date-picker>
                             </div>
                             <div class="form-group" v-if="newPublication.type === 'project'">
-                                <label for="publicationEndDate">{{ $t('publication.endDate', locale) }}</label>
-                                <small class="help-text">{{ $t('publication.endDate.help', locale) }}</small>
+                                <label for="publicationEndDate">{{ $t('publication.endDate', {}, { locale: locale }) }}</label>
+                                <small class="help-text">{{ $t('publication.endDate.help', {}, { locale: locale }) }}</small>
                                 <date-picker mode="date" :is24hr="true" v-model="newPublication.endDate" :locale="'de'">
                                     <template v-slot="{ inputValue, inputEvents }">
                                         <input type="text"
@@ -350,43 +350,32 @@
                                 </date-picker>
                             </div>
                             <div class="form-group">
-                                <label>{{ $t('publication.files', locale) }}</label>
-                                <small class="help-text">{{ $t('publication.files.help', locale) }}</small>
-                                <file-selector
-                                    :items="newPublication.files"
-                                    :addLabel="$t('publication.files.upload', locale)"
-                                    :cancel-label="$t('publication.cancel', locale)"
-                                    :allowedTypes="'.pdf,.jpg,.jpeg,.png'"
-                                    @changed="updateFiles">
-                                </file-selector>
-                            </div>
-                            <div class="form-group">
-                                <label>{{ $t('publication.authors', locale) }}</label>
-                                <small class="help-text">{{ $t('publication.authors.help', locale) }}</small>
+                                <label>{{ $t('publication.authors', {}, { locale: locale }) }}</label>
+                                <small class="help-text">{{ $t('publication.authors.help', {}, { locale: locale }) }}</small>
                                 <div class="links-list">
                                     <div v-for="(link, index) in newPublication.authors" :key="index" class="link-item">
-                                        <input type="text" class="form-control" v-model="link.name" :placeholder="$t('publication.authors.label', locale)">
-                                        <button type="button" class="button error" @click="newPublication.authors.splice(index, 1)">{{ $t('publication.authors.remove', locale) }}</button>
+                                        <input type="text" class="form-control" v-model="link.name" :placeholder="$t('publication.authors.label', {}, { locale: locale })">
+                                        <button type="button" class="button error" @click="newPublication.authors.splice(index, 1)">{{ $t('publication.authors.remove', {}, { locale: locale }) }}</button>
                                     </div>
                                 </div>
-                                <button type="button" class="button primary" @click="newPublication.authors.push({ name: '' })">{{ $t('publication.authors.add', locale) }}</button>
+                                <button type="button" class="button primary" @click="newPublication.authors.push({ name: '' })">{{ $t('publication.authors.add', {}, { locale: locale }) }}</button>
                             </div>
                             <div class="form-group">
-                                <label>{{ $t('publication.organizations', locale) }}</label>
-                                <small class="help-text">{{ $t('publication.organizations.help', locale) }}</small>
+                                <label>{{ $t('publication.organizations', {}, { locale: locale }) }}</label>
+                                <small class="help-text">{{ $t('publication.organizations.help', {}, { locale: locale }) }}</small>
                                 <div class="links-list">
                                     <div v-for="(link, index) in newPublication.organizations" :key="index" class="link-item">
-                                        <input type="text" class="form-control" v-model="link.name" :placeholder="$t('publication.organizations.label', locale)">
-                                        <button type="button" class="button error" @click="newPublication.organizations.splice(index, 1)">{{ $t('publication.organizations.remove', locale) }}</button>
+                                        <input type="text" class="form-control" v-model="link.name" :placeholder="$t('publication.organizations.label', {}, { locale: locale })">
+                                        <button type="button" class="button error" @click="newPublication.organizations.splice(index, 1)">{{ $t('publication.organizations.remove', {}, { locale: locale }) }}</button>
                                     </div>
                                 </div>
-                                <button type="button" class="button primary" @click="newPublication.organizations.push({ name: '' })">{{ $t('publication.organizations.add', locale) }}</button>
+                                <button type="button" class="button primary" @click="newPublication.organizations.push({ name: '' })">{{ $t('publication.organizations.add', {}, { locale: locale }) }}</button>
                             </div>
                         </div>
                         <div class="publication-form-column">
                             <div class="form-group">
-                                <label for="licenseType">{{ $t('publication.licenseType', locale) }}</label>
-                                <small class="help-text">{{ $t('publication.licenseType.help', locale) }}</small>
+                                <label for="licenseType">{{ $t('publication.licenseType', {}, { locale: locale }) }}</label>
+                                <small class="help-text">{{ $t('publication.licenseType.help', {}, { locale: locale }) }}</small>
                                 <select id="licenseType" class="form-control" v-model="newPublication.licenseType">
                                     <option v-for="licenseType in licenseTypes" :key="licenseType.type" :value="licenseType.type">
                                         {{ licenseType.name }}
@@ -394,30 +383,30 @@
                                 </select>
                             </div>
                             <div class="form-group">
-                                <label for="rightsHolder">{{ $t('publication.rightsHolder', locale) }}</label>
-                                <small class="help-text">{{ $t('publication.rightsHolder.help', locale) }}</small>
+                                <label for="rightsHolder">{{ $t('publication.rightsHolder', {}, { locale: locale }) }}</label>
+                                <small class="help-text">{{ $t('publication.rightsHolder.help', {}, { locale: locale }) }}</small>
                                 <input id="rightsHolder" type="text" class="form-control" v-model="newPublication.rightsHolder" />
                             </div>
                             <div v-if="newPublication.licenseType === 'Other'">
                                 <div class="form-group">
-                                    <label for="licenseName">{{ $t('publication.licenseName', locale) }}</label>
-                                    <small class="help-text">{{ $t('publication.licenseName.help', locale) }}</small>
+                                    <label for="licenseName">{{ $t('publication.licenseName', {}, { locale: locale }) }}</label>
+                                    <small class="help-text">{{ $t('publication.licenseName.help', {}, { locale: locale }) }}</small>
                                     <input id="licenseName" type="text" class="form-control" v-model="newPublication.licenseName" />
                                 </div>
                                 <div class="form-group">
-                                    <label for="licenseUrl">{{ $t('publication.licenseUrl', locale) }}</label>
-                                    <small class="help-text">{{ $t('publication.licenseUrl.help', locale) }}</small>
+                                    <label for="licenseUrl">{{ $t('publication.licenseUrl', {}, { locale: locale }) }}</label>
+                                    <small class="help-text">{{ $t('publication.licenseUrl.help', {}, { locale: locale }) }}</small>
                                     <input id="licenseUrl" type="text" class="form-control" v-model="newPublication.licenseUrl" />
                                 </div>
                                 <div class="form-group">
-                                    <label for="licenseAttribution">{{ $t('publication.licenseAttribution', locale) }}</label>
-                                    <small class="help-text">{{ $t('publication.licenseAttribution.help', locale) }}</small>
+                                    <label for="licenseAttribution">{{ $t('publication.licenseAttribution', {}, { locale: locale }) }}</label>
+                                    <small class="help-text">{{ $t('publication.licenseAttribution.help', {}, { locale: locale }) }}</small>
                                     <input id="licenseAttribution" type="text" class="form-control" v-model="newPublication.licenseAttribution" />
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label for="publicationGeographicRegion">{{ $t('publication.geographicRegion', locale) }}</label>
-                                <small class="help-text">{{ $t('publication.geographicRegion.help', locale) }}</small>
+                                <label for="publicationGeographicRegion">{{ $t('publication.geographicRegion', {}, { locale: locale }) }}</label>
+                                <small class="help-text">{{ $t('publication.geographicRegion.help', {}, { locale: locale }) }}</small>
                                 <tag-selector id="publicationGeographicRegion"
                                               :locale="locale"
                                               :model="newPublication.geographicRegions"
@@ -427,8 +416,8 @@
                                 </tag-selector>
                             </div>
                             <div class="form-group">
-                                <label for="publicationTopic">{{ $t('publication.topic', locale) }}</label>
-                                <small class="help-text">{{ $t('publication.topic.help', locale) }}</small>
+                                <label for="publicationTopic">{{ $t('publication.topic', {}, { locale: locale }) }}</label>
+                                <small class="help-text">{{ $t('publication.topic.help', {}, { locale: locale }) }}</small>
                                 <tag-selector id="publicationTopic"
                                               :locale="locale"
                                               :model="newPublication.topics"
@@ -438,8 +427,8 @@
                                 </tag-selector>
                             </div>
                             <div class="form-group">
-                                <label for="publicationLanguage">{{ $t('publication.language', locale) }}</label>
-                                <small class="help-text">{{ $t('publication.language.help', locale) }}</small>
+                                <label for="publicationLanguage">{{ $t('publication.language', {}, { locale: locale }) }}</label>
+                                <small class="help-text">{{ $t('publication.language.help', {}, { locale: locale }) }}</small>
                                 <tag-selector id="publicationLanguage"
                                               :locale="locale"
                                               :model="newPublication.languages"
@@ -449,21 +438,21 @@
                                 </tag-selector>
                             </div>
                             <div class="form-group">
-                                <label for="publicationKeywords">{{ $t('publication.keywords', locale) }}</label>
-                                <small class="help-text">{{ $t('publication.keywords.help', locale) }}</small>
+                                <label for="publicationKeywords">{{ $t('publication.keywords', {}, { locale: locale }) }}</label>
+                                <small class="help-text">{{ $t('publication.keywords.help', {}, { locale: locale }) }}</small>
                                 <textarea id="publicationKeywords" class="form-control" rows="1" v-model="newPublication.keywords" required></textarea>
                             </div>
                             <div class="form-group">
-                                <label for="publicationEmail">{{ $t('publication.email', locale) }}</label>
-                                <small class="help-text">{{ $t('publication.email.help', locale) }}</small>
+                                <label for="publicationEmail">{{ $t('publication.email', {}, { locale: locale }) }}</label>
+                                <small class="help-text">{{ $t('publication.email.help', {}, { locale: locale }) }}</small>
                                 <input type="email" class="form-control" v-model="newPublication.email" required>
                             </div>
                         </div>
                     </div>
 
                     <div class="modal-actions">
-                        <button type="button" class="button warning" @click="showPublicationModal = false">{{ $t('publication.cancel', locale) }}</button>
-                        <button type="submit" class="button primary">{{ $t('publication.save', locale) }}</button>
+                        <button type="button" class="button warning" @click="showPublicationModal = false">{{ $t('publication.cancel', {}, { locale: locale }) }}</button>
+                        <button type="submit" class="button primary">{{ $t('publication.save', {}, { locale: locale }) }}</button>
                     </div>
                 </form>
             </div>
@@ -480,7 +469,6 @@ import { translateField } from '../utils/filters';
 import {track, trackDevice, trackPageView} from '../utils/logger';
 import PublicationModal from './PublicationModal.vue';
 import TagSelector from './TagSelector';
-import FileSelector from './FileSelector';
 import { DatePicker } from 'v-calendar';
 import 'v-calendar/dist/style.css';
 import {licenseTypes} from '../common/licenseTypes';
@@ -491,7 +479,6 @@ export default {
     components: {
         PublicationModal,
         TagSelector,
-        FileSelector,
         DatePicker,
     },
 
@@ -824,7 +811,7 @@ export default {
             let result = [];
 
             if(publication) {
-                result.push(this.historyPrimaryKey+'='+publication.id+'&name='+encodeURIComponent(translateField(publication, 'name', this.locale)));
+                result.push(this.historyPrimaryKey+'='+publication.id+'&name='+encodeURIComponent(translateField(publication, 'title', this.locale)));
             }
 
             if(this.term) {
@@ -955,10 +942,6 @@ export default {
 
         removeLink(index) {
             this.newPublication.links.splice(index, 1);
-        },
-
-        updateFiles(files) {
-            this.newPublication.files = files;
         },
     },
 

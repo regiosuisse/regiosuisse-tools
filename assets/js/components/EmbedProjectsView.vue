@@ -16,7 +16,7 @@
 
             <div class="embed-projects-view-content-contacts" v-if="translateField(project, 'contacts', locale)?.length">
 
-                <h4>{{ $t('Kontakt', locale) }}</h4>
+                <h4>{{ $t('Kontakt', {}, { locale: locale }) }}</h4>
 
                 <div class="embed-projects-view-content-contacts-contact" v-for="contact in translateField(project, 'contacts', locale)">
 
@@ -89,58 +89,58 @@
             </template>
 
             <template v-if="statesHTML">
-                <h3>{{ $t('Kanton', locale) }}</h3>
+                <h3>{{ $t('Kanton', {}, { locale: locale }) }}</h3>
                 <p v-html="statesHTML"></p>
             </template>
 
             <template v-if="topicsHTML">
-                <h3>{{ $t('Thema', locale) }}</h3>
+                <h3>{{ $t('Thema', {}, { locale: locale }) }}</h3>
                 <p v-html="topicsHTML"></p>
             </template>
 
             <template v-if="programsHTML">
-                <h3>{{ $t('Programm', locale) }}</h3>
+                <h3>{{ $t('Programm', {}, { locale: locale }) }}</h3>
                 <p v-html="programsHTML"></p>
             </template>
 
             <template v-if="project.startDate && project.endDate">
-                <h3>{{ $t('Projektdauer', locale) }}</h3>
+                <h3>{{ $t('Projektdauer', {}, { locale: locale }) }}</h3>
                 <p>{{ $helpers.formatDate(project.startDate) }} - {{ $helpers.formatDate(project.endDate) }}</p>
             </template>
 
             <template v-if="instrumentsHTML">
-                <h3>{{ $t('Finanzierung', locale) }}</h3>
+                <h3>{{ $t('Finanzierung', {}, { locale: locale }) }}</h3>
                 <p v-html="instrumentsHTML"></p>
             </template>
 
             <template v-if="project.projectCosts && parseFloat(project.projectCosts)">
-                <h3>{{ $t('Projektkosten', locale) }}</h3>
+                <h3>{{ $t('Projektkosten', {}, { locale: locale }) }}</h3>
                 <p>{{ $helpers.formatCurrency(project.projectCosts) }}</p>
             </template>
 
             <template v-for="financing in project.financing">
-                <h3 v-if="financing.id === 'costsFederation'">{{ $t('Förderung Bund', locale) }}</h3>
-                <h3 v-if="financing.id === 'costsCanton'">{{ $t('Förderung Kanton(e)', locale) }}</h3>
-                <h3 v-if="financing.id === 'costsExternal'">{{ $t('Finanzierung Dritte', locale) }}</h3>
-                <h3 v-if="financing.id === 'costsEU'">{{ $t('Gesamtkosten EU', locale) }}</h3>
+                <h3 v-if="financing.id === 'costsFederation'">{{ $t('Förderung Bund', {}, { locale: locale }) }}</h3>
+                <h3 v-if="financing.id === 'costsCanton'">{{ $t('Förderung Kanton(e)', {}, { locale: locale }) }}</h3>
+                <h3 v-if="financing.id === 'costsExternal'">{{ $t('Finanzierung Dritte', {}, { locale: locale }) }}</h3>
+                <h3 v-if="financing.id === 'costsEU'">{{ $t('Gesamtkosten EU', {}, { locale: locale }) }}</h3>
                 <p>{{ $helpers.formatCurrency(financing.value) }}</p>
             </template>
 
             <template v-if="linksHTML">
-                <h3>{{ $t('Links', locale) }}</h3>
+                <h3>{{ $t('Links', {}, { locale: locale }) }}</h3>
                 <p v-html="linksHTML"></p>
             </template>
 
             <template v-if="filesHTML">
-                <h3>{{ $t('Downloads', locale) }}</h3>
+                <h3>{{ $t('Downloads', {}, { locale: locale }) }}</h3>
                 <p v-html="filesHTML"></p>
             </template>
 
             <div class="embed-projects-view-sidebar-meta" v-if="project?.createdAt">
                 <p>
-                    {{ $t('Erfasst von regiosuisse am', locale)}}: {{ $helpers.formatDate(project.createdAt) }}
+                    {{ $t('Erfasst von regiosuisse am', {}, { locale: locale })}}: {{ $helpers.formatDate(project.createdAt) }}
                     <template v-if="project?.updatedAt">
-                        <br>{{ $t('Zuletzt aktualisiert am', locale)}}: {{ $helpers.formatDate(project.updatedAt) }}
+                        <br>{{ $t('Zuletzt aktualisiert am', {}, { locale: locale })}}: {{ $helpers.formatDate(project.updatedAt) }}
                     </template>
                 </p>
             </div>

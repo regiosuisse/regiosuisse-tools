@@ -155,6 +155,7 @@
 import { mapGetters, mapState } from 'vuex';
 import draggable from 'vuedraggable';
 import ClassicEditor from '../utils/ckeditor';
+import { withTranslations } from '../utils/translations';
 import Modal from './Modal';
 import TagSelector from "./TagSelector.vue";
 
@@ -412,7 +413,7 @@ export default {
                 this.isLoading = true;
 
                 this.$store.dispatch('contactGroups/load', this.$route.params.id).then(() => {
-                    this.contactGroup = {...this.selectedContactGroup};
+                    this.contactGroup = withTranslations({...this.selectedContactGroup});
                     this.reloadContacts();
                 })
             }
@@ -504,14 +505,17 @@ export default {
             return contactsData;
         },
         translate(property, context) {
+            const fr = context.translations?.fr?.[property];
+            const it = context.translations?.it?.[property];
+
             if(this.locale === 'de') {
-                return context[property] || context.translations.fr[property] || context.translations.it[property];
+                return context[property] || fr || it;
             }
             if(this.locale === 'fr') {
-                return context.translations.fr[property] || context[property] || context.translations.it[property];
+                return fr || context[property] || it;
             }
             if(this.locale === 'it') {
-                return context.translations.it[property] || context.translations.fr[property] || context[property];
+                return it || fr || context[property];
             }
             return context[property];
         },

@@ -5,7 +5,7 @@
         <div class="embed-posts-search">
 
             <div class="embed-posts-search-input">
-                <input type="text" :placeholder="$t('Suchbegriff', locale)" v-model="term"
+                <input type="text" :placeholder="$t('Suchbegriff', {}, { locale: locale })" v-model="term"
                        :class="{'has-value': term}"
                        @change="changeSearchTerm()"
                        @keyup="$event.keyCode === 13 ? changeSearchTerm() : null">
@@ -19,7 +19,7 @@
             <div class="embed-posts-filters-select" data-filter-type="topics">
 
                 <div class="embed-posts-filters-select-label"
-                     @click.stop="clickFilterSelect('topic')">{{ $t('Thema', locale) }}</div>
+                     @click.stop="clickFilterSelect('topic')">{{ $t('Thema', {}, { locale: locale }) }}</div>
 
                 <div class="embed-posts-filters-select-icon"
                      :class="{'is-active': activeFilterSelect === 'topic'}"></div>
@@ -73,7 +73,7 @@
                     <div class="embed-posts-list-item-content">
 
                         <h3 class="embed-posts-list-item-content-title">
-                            {{ translateField(post, 'name', locale) }}
+                            {{ translateField(post, 'title', locale) }}
                         </h3>
 
                         <p class="embed-posts-list-item-content-description">
@@ -309,7 +309,7 @@ export default {
             if(!this.disableTelemetry) {
                 track('Post Navigation', 'Show Post', {
                     id: post.id,
-                    name: translateField(post, 'name', this.locale),
+                    name: translateField(post, 'title', this.locale),
                 });
             }
 
@@ -381,7 +381,7 @@ export default {
             let result = [];
 
             if(post) {
-                result.push(this.historyPrimaryKey+'='+post.id+'&name='+encodeURIComponent(translateField(post, 'name', this.locale)));
+                result.push(this.historyPrimaryKey+'='+post.id+'&name='+encodeURIComponent(translateField(post, 'title', this.locale)));
             }
 
             if(this.term) {

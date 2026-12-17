@@ -5,7 +5,7 @@
         <div class="embed-contacts-search">
 
             <div class="embed-contacts-search-input">
-                <input type="text" :placeholder="$t('Suchbegriff', locale)" v-model="term"
+                <input type="text" :placeholder="$t('Suchbegriff', {}, { locale: locale })" v-model="term"
                        :class="{'has-value': term}"
                        @change="changeSearchTerm()"
                        @keyup="$event.keyCode === 13 ? changeSearchTerm() : null">
@@ -19,7 +19,7 @@
             <div class="embed-contacts-filters-select" data-filter-type="contactGroupsParents">
 
                 <div class="embed-contacts-filters-select-label"
-                     @click.stop="clickFilterSelect('contactGroupsParent')">{{ $t('Akteursebene', locale) }}</div>
+                     @click.stop="clickFilterSelect('contactGroupsParent')">{{ $t('Akteursebene', {}, { locale: locale }) }}</div>
 
                 <div class="embed-contacts-filters-select-icon"
                      :class="{'is-active': activeFilterSelect === 'contactGroupsParent'}"></div>
@@ -46,7 +46,7 @@
                 <div class="embed-contacts-filters-select" data-filter-type="contactGroups" v-if="filters.find(e => e.type === 'contactGroupsParent')">
 
                     <div class="embed-contacts-filters-select-label"
-                         @click.stop="clickFilterSelect('contactGroup')">{{ $t('Kontaktgruppe', locale) }}</div>
+                         @click.stop="clickFilterSelect('contactGroup')">{{ $t('Kontaktgruppe', {}, { locale: locale }) }}</div>
 
                     <div class="embed-contacts-filters-select-icon"
                          :class="{'is-active': activeFilterSelect === 'contactGroup'}"></div>
@@ -73,7 +73,7 @@
             <div class="embed-contacts-filters-select" data-filter-type="topics">
 
                 <div class="embed-contacts-filters-select-label"
-                     @click.stop="clickFilterSelect('topic')">{{ $t('Thema', locale) }}</div>
+                     @click.stop="clickFilterSelect('topic')">{{ $t('Thema', {}, { locale: locale }) }}</div>
 
                 <div class="embed-contacts-filters-select-icon"
                      :class="{'is-active': activeFilterSelect === 'topic'}"></div>
@@ -98,7 +98,7 @@
             <div class="embed-contacts-filters-select" data-filter-type="states">
 
                 <div class="embed-contacts-filters-select-label"
-                     @click.stop="clickFilterSelect('state')">{{ $t('Kanton', locale) }}</div>
+                     @click.stop="clickFilterSelect('state')">{{ $t('Kanton', {}, { locale: locale }) }}</div>
 
                 <div class="embed-contacts-filters-select-icon"
                      :class="{'is-active': activeFilterSelect === 'state'}"></div>
@@ -197,8 +197,8 @@
 
             <div class="embed-contacts-actions-item" v-if="!isLoadedFully">
 
-                <a class="embed-contacts-button" @click="clickLoadMore()" v-if="!isLoadingMore">{{ $t('Mehr Kontakte laden', locale) }}</a>
-                <a class="embed-contacts-button is-disabled" v-else>{{ $t('Kontakte werden geladen...', locale) }}</a>
+                <a class="embed-contacts-button" @click="clickLoadMore()" v-if="!isLoadingMore">{{ $t('Mehr Kontakte laden', {}, { locale: locale }) }}</a>
+                <a class="embed-contacts-button is-disabled" v-else>{{ $t('Kontakte werden geladen...', {}, { locale: locale }) }}</a>
 
             </div>
 

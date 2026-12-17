@@ -5,7 +5,7 @@
         <div class="embed-educations-search">
 
             <div class="embed-educations-search-input">
-                <input type="text" :placeholder="$t('Suchbegriff', locale)" v-model="term"
+                <input type="text" :placeholder="$t('Suchbegriff', {}, { locale: locale })" v-model="term"
                        :class="{'has-value': term}"
                        @change="changeSearchTerm()"
                        @keyup="$event.keyCode === 13 ? changeSearchTerm() : null">
@@ -19,7 +19,7 @@
             <div class="embed-educations-filters-select" data-filter-type="educationTypes">
 
                 <div class="embed-educations-filters-select-label"
-                     @click.stop="clickFilterSelect('educationType')">{{ $t('Art der Weiterbildung', locale) }}</div>
+                     @click.stop="clickFilterSelect('educationType')">{{ $t('Art der Weiterbildung', {}, { locale: locale }) }}</div>
 
                 <div class="embed-educations-filters-select-icon"
                      :class="{'is-active': activeFilterSelect === 'educationType'}"></div>
@@ -44,7 +44,7 @@
             <div class="embed-educations-filters-select" data-filter-type="languages">
 
                 <div class="embed-educations-filters-select-label"
-                     @click.stop="clickFilterSelect('language')">{{ $t('Durchführungssprache', locale) }}</div>
+                     @click.stop="clickFilterSelect('language')">{{ $t('Durchführungssprache', {}, { locale: locale }) }}</div>
 
                 <div class="embed-educations-filters-select-icon"
                      :class="{'is-active': activeFilterSelect === 'language'}"></div>
@@ -69,7 +69,7 @@
             <div class="embed-educations-filters-select" data-filter-type="locations">
 
                 <div class="embed-educations-filters-select-label"
-                     @click.stop="clickFilterSelect('location')">{{ $t('Durchführungsort', locale) }}</div>
+                     @click.stop="clickFilterSelect('location')">{{ $t('Durchführungsort', {}, { locale: locale }) }}</div>
 
                 <div class="embed-educations-filters-select-icon"
                      :class="{'is-active': activeFilterSelect === 'location'}"></div>

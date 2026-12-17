@@ -8,7 +8,7 @@
 
             <div class="embed-regions-filters-select" data-filter-type="topics">
                 <div class="embed-regions-filters-select-label"
-                     @click.stop="clickFilterSelect('topic')">{{ $t('Thema', locale) }}</div>
+                     @click.stop="clickFilterSelect('topic')">{{ $t('Thema', {}, { locale: locale }) }}</div>
 
                 <div class="embed-regions-filters-select-icon"
                      :class="{'is-active': activeFilterSelect === 'topic'}"></div>
@@ -28,7 +28,7 @@
 
             <div class="embed-regions-filters-select" data-filter-type="programs">
                 <div class="embed-regions-filters-select-label"
-                     @click.stop="clickFilterSelect('program')">{{ $t('Programm', locale) }}</div>
+                     @click.stop="clickFilterSelect('program')">{{ $t('Programm', {}, { locale: locale }) }}</div>
 
                 <div class="embed-regions-filters-select-icon"
                      :class="{'is-active': activeFilterSelect === 'program'}"></div>
@@ -48,7 +48,7 @@
 
             <div class="embed-regions-filters-select" data-filter-type="states">
                 <div class="embed-regions-filters-select-label"
-                     @click.stop="clickFilterSelect('state')">{{ $t('Kanton', locale) }}</div>
+                     @click.stop="clickFilterSelect('state')">{{ $t('Kanton', {}, { locale: locale }) }}</div>
 
                 <div class="embed-regions-filters-select-icon"
                      :class="{'is-active': activeFilterSelect === 'state'}"></div>
@@ -2000,8 +2000,8 @@ export default {
                             <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 0 24 24" width="24px"><path d="M0 0h24v24H0z" fill="none"/><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
                         </div>
                         <div class="embed-regions-content-map-marker-overlay">
-                            <p><strong>${project.name}</strong><br>${this.$t('Jahr', this.locale)} ${project.year}</p>
-                            ${project.link ? `<p><a href="${project.link}" target="_blank">${this.$t('Zum Kurzbericht', this.locale)}</a></p>` : ``}
+                            <p><strong>${project.name}</strong><br>${this.$t('Jahr', {}, { locale: this.locale })} ${project.year}</p>
+                            ${project.link ? `<p><a href="${project.link}" target="_blank">${this.$t('Zum Kurzbericht', {}, { locale: this.locale })}</a></p>` : ``}
                         </div>
                     `;
                     if(this.recentProjectIds.includes(project.id)) {

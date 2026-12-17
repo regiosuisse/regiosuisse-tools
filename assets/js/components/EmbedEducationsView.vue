@@ -35,28 +35,28 @@
             </div>
 
             <template v-if="education.location">
-                <h3>{{ $t('Terminort', locale) }}</h3>
+                <h3>{{ $t('Terminort', {}, { locale: locale }) }}</h3>
                 <p>{{ translateField(education, 'location', locale) }}</p>
             </template>
 
             <template v-if="education.organizer">
-                <h3>{{ $t('Veranstalter', locale) }}</h3>
+                <h3>{{ $t('Veranstalter', {}, { locale: locale }) }}</h3>
                 <p>{{ translateField(education, 'organizer', locale) }}</p>
             </template>
 
             <template v-if="contactHTML">
-                <h3>{{ $t('Kontakt', locale) }}</h3>
+                <h3>{{ $t('Kontakt', {}, { locale: locale }) }}</h3>
                 <p v-html="contactHTML"></p>
             </template>
 
             <template v-if="linksHTML">
-                <h3>{{ $t('Links', locale) }}</h3>
+                <h3>{{ $t('Links', {}, { locale: locale }) }}</h3>
                 <p v-html="linksHTML"></p>
             </template>
 
             <template class="embed-educations-view-content-downloads" v-if="translateField(education, 'files', locale)?.length">
 
-                <h4>{{ $t('Downloads', locale) }}</h4>
+                <h4>{{ $t('Downloads', {}, { locale: locale }) }}</h4>
 
                 <div class="embed-educations-view-content-downloads-download" v-for="(file, index) in translateField(education, 'files', locale)">
 
@@ -70,9 +70,9 @@
 
             <div class="embed-educations-view-sidebar-meta" v-if="education?.createdAt">
                 <p>
-                    {{ $t('Erfasst von regiosuisse am', locale)}}: {{ $helpers.formatDate(education.createdAt) }}
+                    {{ $t('Erfasst von regiosuisse am', {}, { locale: locale })}}: {{ $helpers.formatDate(education.createdAt) }}
                     <template v-if="education?.updatedAt">
-                        <br>{{ $t('Zuletzt aktualisiert am', locale)}}: {{ $helpers.formatDate(education.updatedAt) }}
+                        <br>{{ $t('Zuletzt aktualisiert am', {}, { locale: locale })}}: {{ $helpers.formatDate(education.updatedAt) }}
                     </template>
                 </p>
             </div>

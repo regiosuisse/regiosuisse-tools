@@ -225,6 +225,7 @@
 <script>
 import { mapState, mapGetters } from 'vuex';
 import ClassicEditor from '../utils/ckeditor';
+import { withTranslations } from '../utils/translations';
 import TagSelector from './TagSelector';
 import SingleSelector from './SingleSelector.vue';
 import Modal from './Modal';
@@ -416,20 +417,23 @@ export default {
                     params: {ids: [this.$route.params.id]},
                 });
 
-                this.contact = {...contactsData.contacts[0]};
+                this.contact = withTranslations({...contactsData.contacts[0]});
 
-                this.contact.employments = contactsData.employments;
+                this.contact.employments = contactsData.employments.map(employment => withTranslations(employment));
             }
         },
         translate(property, context) {
+            const fr = context.translations?.fr?.[property];
+            const it = context.translations?.it?.[property];
+
             if(this.locale === 'de') {
-                return context[property] || context.translations.fr[property] || context.translations.it[property];
+                return context[property] || fr || it;
             }
             if(this.locale === 'fr') {
-                return context.translations.fr[property] || context[property] || context.translations.it[property];
+                return fr || context[property] || it;
             }
             if(this.locale === 'it') {
-                return context.translations.it[property] || context.translations.fr[property] || context[property];
+                return it || fr || context[property];
             }
             return context[property];
         },
