@@ -60,12 +60,9 @@ services:
     - mysql
 
   maildev:
-    image: maildev/maildev:latest
+    image: maildev/maildev:2.2.1
     container_name: "regiosuisse-tools_maildev"
-    environment:
-      MAILDEV_WEB_PORT: 80
-      MAILDEV_SMTP_PORT: 25
-      MAILDEV_HIDE_EXTENSIONS: STARTTLS
+    command: --web 80 --smtp 25 --hide-extensions STARTTLS
     networks:
     - regiosuisse-tools
     ports:

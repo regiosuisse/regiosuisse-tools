@@ -42,7 +42,8 @@ RUN curl -1sLf 'https://dl.cloudsmith.io/public/symfony/stable/setup.deb.sh' | b
 
 # php configuration
 RUN printf '[PHP]\ndate.timezone = "Europe/Vienna"\n' > /usr/local/etc/php/conf.d/tzone.ini \
-    && printf '[PHP]\nmemory_limit = 1G\n' > /usr/local/etc/php/conf.d/memory_limit.ini
+    && printf '[PHP]\nmemory_limit = 1G\n' > /usr/local/etc/php/conf.d/memory_limit.ini \
+    && printf '[PHP]\n; files are uploaded as base64 JSON: a 30 MB file is a ~40 MB request\npost_max_size = 64M\nupload_max_filesize = 64M\n' > /usr/local/etc/php/conf.d/uploads.ini
 
 RUN git config --global user.email "you@example.com" && git config --global user.name "Your Name"
 
