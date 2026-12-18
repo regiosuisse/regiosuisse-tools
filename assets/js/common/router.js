@@ -17,6 +17,8 @@ import Users from '../components/Users';
 import User from '../components/User';
 import FinancialSupports from '../components/FinancialSupports';
 import FinancialSupport from '../components/FinancialSupport';
+import FinancialSupportCollections from '../components/FinancialSupportCollections';
+import FinancialSupportCollection from '../components/FinancialSupportCollection';
 import Educations from '../components/Educations';
 import Education from '../components/Education';
 import Jobs from '../components/Jobs';
@@ -201,6 +203,21 @@ const routes = [
                 path: 'financial-supports/:id/edit',
                 name: 'financial-supports_edit',
                 component: FinancialSupport,
+            },
+            {
+                path: 'financial-support-collections',
+                name: 'financial-support-collections',
+                component: FinancialSupportCollections,
+            },
+            {
+                path: 'financial-support-collections/add',
+                name: 'financial-support-collections_add',
+                component: FinancialSupportCollection,
+            },
+            {
+                path: 'financial-support-collections/:id/edit',
+                name: 'financial-support-collections_edit',
+                component: FinancialSupportCollection,
             },
             {
                 path: 'contacts/company',

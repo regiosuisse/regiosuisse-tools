@@ -189,6 +189,10 @@ class ApiEventCollectionsController extends AbstractController
                 $event = $em->getRepository(Event::class)
                     ->find($selection['id']);
 
+                if(!$event || !$event->getIsPublic()) {
+                    continue;
+                }
+
                 $result['events'][] = $normalizer->normalize($event, null, [
                     'groups' => ['id', 'event', 'topic', 'language', 'location'],
                 ]);
@@ -202,9 +206,8 @@ class ApiEventCollectionsController extends AbstractController
         $qb = $em
             ->getRepository(Event::class)
             ->createQueryBuilder('event')
-            ->innerJoin('event.topics', 'topic')
-            ->innerJoin('event.languages', 'language')
-            ->innerJoin('event.locations', 'location')
+            ->select('DISTINCT event')
+            ->andWhere('event.isPublic = TRUE')
         ;
 
         $types = [];
@@ -235,17 +238,20 @@ class ApiEventCollectionsController extends AbstractController
             }
 
             if($filter['type'] === 'topic') {
-                $qb->andWhere(':topic'.$key.' = topic.name');
+                $qb->leftJoin('event.topics', 'topic'.$key);
+                $qb->andWhere(':topic'.$key.' = topic'.$key.'.name');
                 $qb->setParameter('topic'.$key, $filter['value']);
             }
 
             if($filter['type'] === 'language') {
-                $qb->andWhere(':language'.$key.' = language.name');
+                $qb->leftJoin('event.languages', 'language'.$key);
+                $qb->andWhere(':language'.$key.' = language'.$key.'.name');
                 $qb->setParameter('language'.$key, $filter['value']);
             }
 
             if($filter['type'] === 'location') {
-                $qb->andWhere(':location'.$key.' = location.name');
+                $qb->leftJoin('event.locations', 'location'.$key);
+                $qb->andWhere(':location'.$key.' = location'.$key.'.name');
                 $qb->setParameter('location'.$key, $filter['value']);
             }
 

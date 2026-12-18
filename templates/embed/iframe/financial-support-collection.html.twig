@@ -1,0 +1,45 @@
+{% extends 'embed/iframe.html.twig' %}
+
+{% block title %}{{ parent() }} | {{ 'Finanzhilfen'|trans }}{% endblock %}
+
+{% block meta %}
+    {{ parent() }}
+    <meta name="robots" content="noindex">
+{% endblock %}
+
+{% block stylesheets %}
+    {{ encore_entry_link_tags('embed-financial-support-collection', null, 'embed-financial-support-collection') }}
+{% endblock %}
+
+{% block javascripts %}
+    {{ encore_entry_script_tags('embed-financial-support-collection', null, 'embed-financial-support-collection') }}
+{% endblock %}
+
+{% block body %}
+
+    <div id="app"></div>
+
+    <style>
+        {% if app.request.query.get('primaryColor') matches '/^#[0-9a-fA-F]{3,8}$/' %}
+            #app .embed-financial-support-collection {
+                --{{ env.INSTANCE_ID }}-primary-color: {{ app.request.query.get('primaryColor') }};
+            }
+        {% endif %}
+        {% if app.request.query.get('secondaryColor') matches '/^#[0-9a-fA-F]{3,8}$/' %}
+            #app .embed-financial-support-collection {
+                --{{ env.INSTANCE_ID }}-secondary-color: {{ app.request.query.get('secondaryColor') }};
+            }
+        {% endif %}
+    </style>
+
+    <script>
+        window.addEventListener('load', function () {
+            {{ env.INSTANCE_ID }}FinancialSupportCollection('#app', {{ app.request.attributes.get('collectionId') }}, {
+                locale: '{{ app.request.locale }}',
+            });
+        });
+    </script>
+
+    {% include 'embed/iframe-resizer.html.twig' with { instanceName: env.INSTANCE_ID ~ 'FinancialSupportCollection' } %}
+
+{% endblock %}

@@ -5,6 +5,7 @@ namespace App\Controller;
 use App\Entity\Project;
 use App\Entity\ProjectCollection;
 use App\Service\ProjectCollectionService;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\EntityManagerInterface;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use Nelmio\ApiDocBundle\Attribute\Security;
@@ -186,6 +187,10 @@ class ApiProjectCollectionsController extends AbstractController
                 $project = $em->getRepository(Project::class)
                     ->find($selection['id']);
 
+                if(!$project || !$project->getIsPublic()) {
+                    continue;
+                }
+
                 $result['projects'][] = $normalizer->normalize($project, null, [
                     'groups' => ['id', 'project', 'topic', 'program', 'instrument', 'state', 'country', 'geographic_region', 'business_sector'],
                 ]);
@@ -198,57 +203,71 @@ class ApiProjectCollectionsController extends AbstractController
 
         $qb = $em->getRepository(Project::class)
             ->createQueryBuilder('project')
-            ->innerJoin('project.topics', 'topic')
-            ->innerJoin('project.programs', 'program')
-            ->innerJoin('project.states', 'state')
-            ->innerJoin('project.instruments', 'instrument')
-            ->innerJoin('project.countries', 'country')
-            ->innerJoin('project.geographicRegions', 'geographicRegion')
-            ->innerJoin('project.businessSectors', 'businessSector')
+            ->select('DISTINCT project')
+            ->andWhere('project.isPublic = TRUE')
         ;
+
+        $startDateQuery = [];
+        $endDateQuery = [];
 
         foreach($projectCollection->getFilters() as $key => $filter) {
 
             if($filter['type'] === 'startDate') {
-                $qb->andWhere('project.startDate = :startDate'.$key);
-                $qb->setParameter('startDate'.$key, date('Y-m-d H:i:s', strtotime($filter['value'].'-01-01 00:00:00')));
+                $startDateQuery[] = '(project.startDate >= :startDateFrom'.$key.' AND project.startDate < :startDateTo'.$key.')';
+                $qb->setParameter('startDateFrom'.$key, new \DateTime($filter['value']), Types::DATETIME_MUTABLE);
+                $qb->setParameter('startDateTo'.$key, (new \DateTime($filter['value']))->modify('+1 year'), Types::DATETIME_MUTABLE);
             }
 
             if($filter['type'] === 'endDate') {
-                $qb->andWhere('project.endDate = :endDate'.$key);
-                $qb->setParameter('endDate'.$key, date('Y-m-d H:i:s', strtotime($filter['value'].'-12-31 23:59:59')));
+                $endDateQuery[] = '(project.endDate >= :endDateFrom'.$key.' AND project.endDate < :endDateTo'.$key.')';
+                $qb->setParameter('endDateFrom'.$key, new \DateTime($filter['value']), Types::DATETIME_MUTABLE);
+                $qb->setParameter('endDateTo'.$key, (new \DateTime($filter['value']))->modify('+1 year'), Types::DATETIME_MUTABLE);
             }
 
             if($filter['type'] === 'topic') {
-                $qb->andWhere(':topic'.$key.' = topic.name');
+                $qb->leftJoin('project.topics', 'topic'.$key);
+                $qb->andWhere(':topic'.$key.' = topic'.$key.'.name');
                 $qb->setParameter('topic'.$key, $filter['value']);
             }
 
             if($filter['type'] === 'state') {
-                $qb->andWhere(':state'.$key.' = state.name');
+                $qb->leftJoin('project.states', 'state'.$key);
+                $qb->andWhere(':state'.$key.' = state'.$key.'.name');
                 $qb->setParameter('state'.$key, $filter['value']);
             }
 
             if($filter['type'] === 'instrument') {
-                $qb->andWhere(':instrument'.$key.' = instrument.name');
+                $qb->leftJoin('project.instruments', 'instrument'.$key);
+                $qb->andWhere(':instrument'.$key.' = instrument'.$key.'.name');
                 $qb->setParameter('instrument'.$key, $filter['value']);
             }
 
             if($filter['type'] === 'program') {
-                $qb->andWhere(':program'.$key.' = program.name');
+                $qb->leftJoin('project.programs', 'program'.$key);
+                $qb->andWhere(':program'.$key.' = program'.$key.'.name');
                 $qb->setParameter('program'.$key, $filter['value']);
             }
 
             if($filter['type'] === 'geographicRegion') {
-                $qb->andWhere(':geographicRegion'.$key.' = geographicRegion.name');
+                $qb->leftJoin('project.geographicRegions', 'geographicRegion'.$key);
+                $qb->andWhere(':geographicRegion'.$key.' = geographicRegion'.$key.'.name');
                 $qb->setParameter('geographicRegion'.$key, $filter['value']);
             }
 
             if($filter['type'] === 'businessSector') {
-                $qb->andWhere(':businessSector'.$key.' = businessSector.name');
+                $qb->leftJoin('project.businessSectors', 'businessSector'.$key);
+                $qb->andWhere(':businessSector'.$key.' = businessSector'.$key.'.name');
                 $qb->setParameter('businessSector'.$key, $filter['value']);
             }
 
+        }
+
+        if(count($startDateQuery)) {
+            $qb->andWhere(implode(' OR ', $startDateQuery));
+        }
+
+        if(count($endDateQuery)) {
+            $qb->andWhere(implode(' OR ', $endDateQuery));
         }
 
         $projects = $qb->getQuery()->getResult();

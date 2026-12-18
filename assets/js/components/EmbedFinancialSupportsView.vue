@@ -151,7 +151,7 @@
 
             <div class="embed-financial-supports-view-sidebar-section" v-if="financialSupport.id">
                 <a :href="$env.HOST+'/api/v1/financial-supports/export/'+financialSupport.id+'-'+locale+'.pdf'"
-                   class="embed-financial-supports-button"
+                   class="embed-financial-supports-button embed-financial-supports-view-button"
                    target="_blank">{{ $t('Drucken', {}, { locale: locale }) }}</a>
             </div>
 
@@ -163,6 +163,8 @@
                     </template>
                 </p>
             </div>
+
+            <div v-if="templateHook('financialSupportSidebarAfter', financialSupport)" v-html="templateHook('financialSupportSidebarAfter', financialSupport)"></div>
 
         </div>
 

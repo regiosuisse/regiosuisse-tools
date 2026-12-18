@@ -147,6 +147,12 @@
                                 <span class="label">Neuen Eintrag erfassen</span>
                             </router-link>
                         </li>
+                        <li v-if="$env.PLUGIN_ENABLE_FINANCIAL_SUPPORT_COLLECTIONS">
+                            <router-link to="/financial-support-collections">
+                                <span class="material-icons">dashboard</span>
+                                <span class="label">Finanzhilfe-Kollektionen</span>
+                            </router-link>
+                        </li>
                     </ul>
                 </li>
                 <li v-if="hasRole('ROLE_EDITOR') && $env.PLUGIN_ENABLE_CONTACTS">

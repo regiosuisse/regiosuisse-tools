@@ -916,7 +916,8 @@ label {
 .embed-educations-view,
 .embed-jobs-view,
 .embed-posts-view,
-.embed-contacts-view {
+.embed-contacts-view,
+.embed-financial-supports-view {
   @include embed-base;
   @include embed-view;
 }
@@ -927,6 +928,8 @@ label {
 .project-collection-component,
 .event-collections-component,
 .event-collection-component,
+.financial-support-collections-component,
+.financial-support-collection-component,
 .interactive-graphics-component,
 .interactive-graphic-component,
 .event-component,
@@ -1472,7 +1475,8 @@ td {
 
 .project-collections-component,
 .interactive-graphics-component,
-.event-collections-component {
+.event-collections-component,
+.financial-support-collections-component {
   display: block;
 
   &-list {
@@ -1545,7 +1549,8 @@ td {
 
 .project-collections-component,
 .interactive-graphics-component,
-.event-collections-component {
+.event-collections-component,
+.financial-support-collections-component {
 
   &-form {
 
@@ -1559,10 +1564,12 @@ td {
 
 .project-collection-component,
 .interactive-graphic-component,
-.event-collection-component {
+.event-collection-component,
+.financial-support-collection-component {
 
   .projects-component,
-  .events-component {
+  .events-component,
+  .financial-supports-component {
     min-height: 0;
     margin: 1em;
     padding: 1em;

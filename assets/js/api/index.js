@@ -20,6 +20,7 @@ import authorities from './modules/authorities';
 import beneficiaries from './modules/beneficiaries';
 import projectTypes from './modules/project-types';
 import financialSupports from './modules/financial-supports';
+import financialSupportCollections from './modules/financial-support-collections';
 import educationTypes from './modules/education-types';
 import educations from './modules/educations';
 import jobs from './modules/jobs';
@@ -58,6 +59,7 @@ export default {
     beneficiaries,
     projectTypes,
     financialSupports,
+    financialSupportCollections,
     educationTypes,
     educations,
     jobs,

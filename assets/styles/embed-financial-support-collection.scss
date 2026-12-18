@@ -1,0 +1,28 @@
+@import 'config';
+@import 'embed-config';
+@import 'mixins';
+@import 'embed-mixins';
+
+.embed-financial-support-collection {
+    @include embed-variables;
+    @include embed-base;
+
+    &-list {
+        @include embed-list;
+
+        &-item {
+            @include embed-list-item;
+        }
+    }
+
+    &-overlay {
+        @include embed-overlay;
+    }
+
+    @include embed-transitions('embed-financial-support-collection');
+}
+
+.embed-financial-supports-view {
+    @include embed-base;
+    @include embed-view;
+}
