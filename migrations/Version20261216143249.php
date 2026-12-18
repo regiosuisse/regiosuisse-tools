@@ -20,6 +20,16 @@ final class Version20261216143249 extends AbstractMigration
     public function up(Schema $schema): void
     {
         // this up() migration is auto-generated, please modify it to your needs
+        $jsonColumns = $this->connection->fetchAllAssociative('SELECT TABLE_NAME, COLUMN_NAME, IS_NULLABLE FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND COLUMN_COMMENT = "(DC2Type:json)"');
+
+        foreach($jsonColumns as $jsonColumn) {
+            $table = $jsonColumn['TABLE_NAME'];
+            $column = $jsonColumn['COLUMN_NAME'];
+            $emptyValue = $jsonColumn['IS_NULLABLE'] === 'YES' ? 'NULL' : "'[]'";
+
+            $this->addSql("UPDATE $table SET $column = $emptyValue WHERE $column = ''");
+        }
+
         $this->addSql('ALTER TABLE pv_authority CHANGE synonyms synonyms JSON NOT NULL, CHANGE translations translations JSON NOT NULL');
         $this->addSql('ALTER TABLE pv_beneficiary CHANGE synonyms synonyms JSON NOT NULL, CHANGE translations translations JSON NOT NULL');
         $this->addSql('ALTER TABLE pv_business_sector CHANGE synonyms synonyms JSON NOT NULL, CHANGE translations translations JSON NOT NULL');
